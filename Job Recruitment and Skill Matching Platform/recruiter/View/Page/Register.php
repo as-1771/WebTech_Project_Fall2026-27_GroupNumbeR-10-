@@ -1,147 +1,92 @@
+<?php // Register.php - Group Repo | JS validation ekhon thakbe, pore PHP validation hobe
+// Controller: ../Controller/RegisterController.php (ekhon faka, pore validation ekhane jabe)
+?>
 <!DOCTYPE html>
-<html>
+<html lang="en-US">
 <head>
-    <title>Recruiter Registration</title>
-    <link rel="stylesheet" href="../../Design/Common.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Recruiter AI Dashboard</title>
+    <link rel="stylesheet" href="../Design/Job-Reqruiter.css">
+    <script src="../JS/Job-Reqruiter.js" defer></script>
 </head>
 <body>
 
-    <div class="topbar">
-        <h3>✔ skillmatch</h3>
-    </div>
+<div class="dashboard-card">
 
-    <div class="page-title">
-        <span class="role">Recruiter</span>
-        <h1>Create your account</h1>
-    </div>
-
-    <form onsubmit="return collect_recruiter()">
-
-        <div class="frame">
-
-            <!-- Personal information -->
-            <fieldset class="section">
-                <legend> Personal information </legend>
-                <table>
-                    <tr>
-                        <td> <label for="FullName"> Full name : </label> </td>
-                        <td>
-                            <input type="text" id="FullName" placeholder="Enter Your Full Name">
-                            <p id="FullNameError"></p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td> <label for="Email"> Email : </label> </td>
-                        <td>
-                            <input type="email" id="Email" placeholder="Enter Your Email">
-                            <p id="EmailError"></p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td> <label for="Phone"> Phone : </label> </td>
-                        <td>
-                            <input type="text" id="Phone" placeholder="01XXXXXXXXX">
-                            <p id="PhoneError"></p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td> <label for="Designation"> Designation : </label> </td>
-                        <td>
-                            <input type="text" id="Designation" placeholder="e.g. HR Manager">
-                            <p id="DesignationError"></p>
-                        </td>
-                    </tr>
-                </table>
-            </fieldset>
-
-            <!-- Company information -->
-            <fieldset class="section">
-                <legend> Company information </legend>
-                <table>
-                    <tr>
-                        <td> <label for="CompanyName"> Company name : </label> </td>
-                        <td>
-                            <input type="text" id="CompanyName" placeholder="Enter Company Name">
-                            <p id="CompanyNameError"></p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td> <label for="CompanyType"> Company type : </label> </td>
-                        <td>
-                            <select id="CompanyType">
-                                <option value=""> Select Type </option>
-                                <option value="Software"> Software </option>
-                                <option value="Bank"> Bank </option>
-                                <option value="Telecom"> Telecom </option>
-                                <option value="NGO"> NGO </option>
-                                <option value="Other"> Other </option>
-                            </select>
-                            <p id="CompanyTypeError"></p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td> <label for="CompanyLocation"> Location : </label> </td>
-                        <td>
-                            <select id="CompanyLocation">
-                                <option value=""> Select Location </option>
-                                <option value="Dhaka"> Dhaka </option>
-                                <option value="Chattogram"> Chattogram </option>
-                                <option value="Khulna"> Khulna </option>
-                                <option value="Sylhet"> Sylhet </option>
-                            </select>
-                            <p id="CompanyLocationError"></p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td> <label for="Website"> Website : </label> </td>
-                        <td>
-                            <input type="text" id="Website" placeholder="www.company.com (optional)">
-                        </td>
-                    </tr>
-                </table>
-            </fieldset>
-
+    <div class="top-header">
+        <div class="header-title">
+            <h2>Create an Account</h2>
+            <p>Register to access Recruiter AI Dashboard</p>
         </div>
+    </div>
 
-        <!-- Account -->
-        <fieldset class="section account">
-            <legend> Account </legend>
-            <table>
-                <tr>
-                    <td> <label for="Username"> Username : </label> </td>
-                    <td>
-                        <input type="text" id="Username" placeholder="Choose a Username">
-                        <p id="UsernameError"></p>
-                    </td>
-                </tr>
-                <tr>
-                    <td> <label for="Password"> Password : </label> </td>
-                    <td>
-                        <input type="password" id="Password" placeholder="At least 6 characters">
-                        <p id="PasswordError"></p>
-                    </td>
-                </tr>
-                <tr>
-                    <td> <label for="ConfirmPassword"> Confirm password : </label> </td>
-                    <td>
-                        <input type="password" id="ConfirmPassword" placeholder="Type Password Again">
-                        <p id="ConfirmPasswordError"></p>
-                    </td>
-                </tr>
-            </table>
+    <form id="registerForm" onsubmit="handleRegisterSubmit(event)" onreset="clearRegisterErrors()" novalidate>
+        <fieldset class="form-fieldset">
+            <legend class="form-legend">Personal Information</legend>
 
-            <button type="submit" class="btn green">Register</button>
-            <button type="reset" class="btn white">Reset</button>
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" class="form-input" placeholder="Enter your full name">
+                <div id="fullNameError" class="error-text"></div>
+            </div>
 
-            <p class="link-text">
-                Already have an account? <a href="../login.html">Login</a> ·
-                <a href="../index.html">← Back</a>
-            </p>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address">
+                <div id="emailError" class="error-text"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="e.g. 017XXXXXXXX">
+                    <div id="phoneError" class="error-text"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="designation">Designation</label>
+                    <input type="text" id="designation" name="designation" class="form-input" placeholder="e.g. HR Manager / Recruiter">
+                    <div id="designationError" class="error-text"></div>
+                </div>
+            </div>
         </fieldset>
 
+        <fieldset class="form-fieldset">
+            <legend class="form-legend">Account</legend>
+
+            <div class="form-group">
+                <label for="username">UserName</label>
+                <input type="text" id="username" name="username" class="form-input" placeholder="Choose a username">
+                <div id="usernameError" class="error-text"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Enter password">
+                    <div id="passwordError" class="error-text"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="Re-enter password">
+                    <div id="confirmPasswordError" class="error-text"></div>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="btn-group">
+            <button type="submit" class="btn-submit">Register</button>
+            <button type="reset" class="btn-reset">Reset</button>
+        </div>
     </form>
 
-    <script src="../../Logic/Common.js"></script>
+    <div class="login-redirect">
+        Already have an account? <a href="Login.html">Back in the login</a>
+    </div>
+
+</div>
 
 </body>
 </html>
