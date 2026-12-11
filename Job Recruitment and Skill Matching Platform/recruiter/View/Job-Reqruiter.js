@@ -440,90 +440,13 @@ function deleteJob(id) {
 /* =========================================
    Register Page Validation (Register.html)
    ========================================= */
-function handleRegisterSubmit(event) {
-    event.preventDefault();
+/* =========================================
+   Register ekhon PHP diye validate hoy.
+   Register er JS validation uthay deya hoise,
+   karon egula form ke atke localStorage e pathaito.
+   Dashboard er sob JS (Candidates / Jobs / Profile) ager motoi ache.
+   ========================================= */
 
-    const fullName = document.getElementById("fullName").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const designation = document.getElementById("designation").value.trim();
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-
-    document.querySelectorAll('.error-text').forEach(el => el.innerText = '');
-
-    let isValid = true;
-
-    if (!fullName) {
-        document.getElementById("fullNameError").innerText = "Please fill the box";
-        isValid = false;
-    }
-
-    if (!email) {
-        document.getElementById("emailError").innerText = "Please fill the box";
-        isValid = false;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        document.getElementById("emailError").innerText = "Please enter a valid email address";
-        isValid = false;
-    }
-
-    if (!phone) {
-        document.getElementById("phoneError").innerText = "Please fill the box";
-        isValid = false;
-    } else if (!/^[0-9+\-\s]{7,15}$/.test(phone)) {
-        document.getElementById("phoneError").innerText = "Please enter a valid phone number";
-        isValid = false;
-    }
-
-    if (!designation) {
-        document.getElementById("designationError").innerText = "Please fill the box";
-        isValid = false;
-    }
-
-    if (!username) {
-        document.getElementById("usernameError").innerText = "Please fill the box";
-        isValid = false;
-    }
-
-    if (!password) {
-        document.getElementById("passwordError").innerText = "Please fill the box";
-        isValid = false;
-    } else if (password.length < 6) {
-        document.getElementById("passwordError").innerText = "Password must be at least 6 characters";
-        isValid = false;
-    }
-
-    if (!confirmPassword) {
-        document.getElementById("confirmPasswordError").innerText = "Please fill the box";
-        isValid = false;
-    } else if (password !== confirmPassword) {
-        document.getElementById("confirmPasswordError").innerText = "Passwords do not match";
-        isValid = false;
-    }
-
-    if (!isValid) {
-        showNotification("Please fix the errors");
-        return;
-    }
-
-    const profileData = {
-        fullName,
-        email,
-        phone,
-        designation,
-        username,
-        password
-    };
-
-    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileData));
-    showNotification("REGISTRATION SUCCESSFUL");
-    document.getElementById("registerForm").reset();
-}
-
-function clearRegisterErrors() {
-    document.querySelectorAll('.error-text').forEach(el => el.innerText = '');
-}
 
 /* =========================================
    Profile Section Display & Per-Field Edit
