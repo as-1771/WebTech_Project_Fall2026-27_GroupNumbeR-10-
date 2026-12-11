@@ -91,19 +91,10 @@ document.addEventListener("DOMContentLoaded", function () {
         regForm.addEventListener("submit", function (event) {
             if (!validateAdminRegistration()) {
                 event.preventDefault();
-            } else {
-                event.preventDefault();
-                
-                let adminData = {
-                    email: document.getElementById("AdminEmail").value.trim(),
-                    phone: document.getElementById("Phone").value.trim(),
-                    username: document.getElementById("Username").value.trim(),
-                    password: document.getElementById("Password").value
-                };
-                localStorage.setItem("adminProfile", JSON.stringify(adminData));
-
-                window.location.href = "Dashboard.html";
             }
+            // CHANGE KORA HOISE EKHANE:
+            // Age valid holeo preventDefault() diye localStorage e save kore Dashboard.html e pathay dito.
+            // Ekhon valid hole ar atkabo na - form ta PHP / RegistrationController.php te jabe, DB te save hobe.
         });
     }
 
@@ -470,7 +461,7 @@ function showJobDetails(jobId) {
                 </tr>
                 <tr>
                     <td colspan="3">
-                        <strong>Job Description:</strong> Seeking creative designers to craft Free Fire style battle royale avatars, 4K thumbnails, YouTube logos, and vertical Shorts visual assets.
+                        <strong>Job Description:</strong> Seeking creative designers to craft 【entity-Free Fire¦canonical_name=Free Fire】 style battle royale avatars, 4K thumbnails, YouTube logos, and vertical Shorts visual assets.
                     </td>
                 </tr>
             </table>
