@@ -46,6 +46,30 @@ if(($_SERVER["REQUEST_METHOD"]?? "")=="POST")
         $confirmpass=$_POST["confirmpass"]?? "";
 
 
+        $FnameError = validateFname($fname);
+        $LnameError = validateLname($lname);
+        $EmailError = validateEmail($email);
+        $PhoneError = validatePhone($phone);
+        $LocError = validateLocation($place);
+        $AboutError = validateAbout($about);
+        $DegreeError = validateDegree($degree, $otherdeg);
+        $InstitutionError = validateInstitution($institution);
+        $PassingYearError = validatePassingYear($passingyear);
+        $CgpaError = validateCgpa($cgpa);
+        $ExperienceError = validateExperience($expr);
+        $SkillError = validateSkill($skill, $otherskills);
+        $UsernameError = validateUsername($username);
+        $PasswordError = validatePassword($password);
+        $ConfirmPasswordError = validateConfirmPassword($password, $confirmpass);
+
+
+        if($FnameError == "" && $LnameError == "" && $EmailError == "" && $PhoneError == "" && $LocError == "" && $AboutError == "" && $DegreeError == "" && $InstitutionError == "" && $PassingYearError == "" && $CgpaError == "" && $ExperienceError == "" && $SkillError == "" && $UsernameError == "" && $PasswordError == "" && $ConfirmPasswordError == "")
+        {
+
+        }
+
+
+
 
 
 
