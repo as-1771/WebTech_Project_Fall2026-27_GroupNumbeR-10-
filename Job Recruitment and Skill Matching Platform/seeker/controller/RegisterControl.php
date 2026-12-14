@@ -19,16 +19,20 @@ if($degree=="Other"){
 
 }
 
+$fname = $lname = $email = $phone = $place = $about = $degree = $otherdeg = $Institution = $PassingYear = $CGPA = $expr = $otherskills = $Username = $Password = $ConfirmPassword = "";
+$skill = [];
+
+$FnameError = $LnameError = $EmailError = $PhoneError = $LocError = $AboutError = $DegreeError = $InstitutionError = $PassingYearError = $CgpaError = $ExperienceError = $SkillError = $UsernameError = $PasswordError = $ConfirmPasswordError = "";
+
+if(($_SERVER["REQUEST_METHOD"]?? "")=="POST")
+    {
+        $fname=trim($_POST["fname"]?? "");
+        $lname=trim($_POST["lname"]?? "");
+        $email=trim($_POST["email"]?? "");
 
 
-$degree=$otherdeg="";
-$DegreeError="";
-if(($_SERVER["REQUEST_METHOD"] ?? "")=="POST"){
-    $degree=trim($_POST("degree") ?? "");
-    $DegreeError=validateDegree($degree);
 
-}
-
+    }
 ?>
 
 
