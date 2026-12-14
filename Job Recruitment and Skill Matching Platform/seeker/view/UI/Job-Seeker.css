@@ -20,8 +20,16 @@ h1, h2, h3, p {
 a {
   color: #3B5BDB;
 }
+.hidden{
+  display: none;
+}
 
-
+.error{
+  color:red;
+}
+.success{
+  color:green;
+}
 /* ---------- 2. Page layout (sidebar + main) ---------- */
 
 .page {
@@ -390,8 +398,7 @@ textarea {
   overflow: hidden;
 }
 
-/* big see-through circle in the corner */
-.circle {
+/* .circle {
   position: absolute;
   right: -60px;
   top: -60px;
@@ -399,7 +406,7 @@ textarea {
   height: 260px;
   border-radius: 50%;
   border: 40px solid rgba(255, 255, 255, 0.08);
-}
+} */
 
 .best-match h2 {
   font-size: 32px;
@@ -1126,6 +1133,356 @@ legend {
 
 
 /* =====================================================
+   MERGED FROM Common.css
+   (landing, login, register and demo pages)
+   Where both files styled the same selector, the
+   Job-Seeker version was kept. Common rules that would
+   clash with Job-Seeker pages are scoped (see notes).
+   ===================================================== */
+
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  background-color: #0F172A;
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h3 {
+  margin: 0;
+}
+
+.topbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin-left: 20px;
+}
+
+.topbar a:hover {
+  color: #FFC078;
+}
+
+
+/* ---------- Heading ---------- */
+
+.header {
+  text-align: center;
+  padding: 50px 20px 30px;
+}
+
+.header h1 {
+  font-size: 40px;
+  margin: 0;
+}
+
+.header p {
+  color: #475569;
+}
+
+
+/* ---------- 4 user cards ---------- */
+
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.card {
+  width: 230px;
+  background-color: white;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.card p {
+  color: #475569;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.card .btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+
+/* ---------- Extra button colours (Common) ---------- */
+
+.blue {
+  background-color: #3B5BDB;
+  color: white;
+}
+
+.green {
+  background-color: #2B8A3E;
+  color: white;
+}
+
+.orange {
+  background-color: #E8590C;
+  color: white;
+}
+
+.dark {
+  background-color: #0F172A;
+  color: white;
+}
+
+.white {
+  background-color: white;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.full {
+  width: 100%;
+  margin-top: 10px;
+}
+
+
+/* ---------- Login and Register box ---------- */
+
+.form-box {
+  width: 440px;
+  background-color: white;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+.form-box h2 {
+  margin: 10px 0 20px;
+}
+
+.role {
+  background-color: #EDF2FF;
+  color: #2541B2;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* scoped so it does not bold the Job-Seeker forms */
+.form-box form,
+body > form {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Common inputs were full width; scoped to the Common pages
+   so the Job-Seeker search row and add-skill row still work */
+.form-box input,
+.form-box select,
+.form-box textarea,
+.section input,
+.section select,
+.section textarea {
+  width: 100%;
+}
+
+
+/* ---------- Registration page ---------- */
+
+/* scoped to direct children of body (Job-Seeker's .page-title
+   and .frame live inside .main) */
+body > .page-title {
+  max-width: 1000px;
+  margin: 40px auto 20px;
+  padding: 0 20px;
+}
+
+body > .page-title h1 {
+  margin: 12px 0 0;
+}
+
+/* Personal + Education side by side */
+body > .frame {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+  gap: 20px;
+}
+
+.section {
+  flex: 1;
+  background-color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 25px;
+  margin: 0 0 20px;
+}
+
+
+/* ---------- Fieldset, legend and form table (Common look) ----------
+   Job-Seeker's fieldset/legend stay the default. The Common
+   pill-style legend is only used inside .section. */
+
+.section fieldset {
+  border: 1px solid #DDE2EC;
+  border-radius: 15px;
+  margin: 0 0 10px;
+  padding: 0 12px 12px;
+  background: transparent;
+}
+
+.section legend {
+  float: none;
+  width: auto;
+  margin-bottom: 0;
+  background-color: #0F172A;
+  color: white;
+  padding: 6px 15px;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 6px;
+  vertical-align: top;
+}
+
+/* first column = labels */
+td:first-child {
+  width: 140px;
+  padding-top: 15px;
+}
+
+/* error / success message under each input */
+td p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  min-height: 16px;
+}
+
+/* checkboxes should not be full width */
+.checks input {
+  width: auto;
+  margin: 6px 4px 6px 0;
+}
+
+.checks {
+  font-weight: normal;
+}
+
+/* Account box below the two boxes */
+.account {
+  max-width: 910px;
+  margin: 20px auto 40px;
+}
+
+.section .btn {
+  padding: 12px 35px;
+  margin-top: 10px;
+}
+
+
+/* ---------- Dashboards (Common) ---------- */
+
+.dashboard {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.dashboard .page-title {
+  padding: 0;
+}
+
+.dashboard .cards {
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.dashboard .card {
+  width: 170px;
+}
+
+.dashboard td:first-child {
+  padding-top: 6px;
+}
+
+/* tables with many rows */
+.data-table th {
+  background-color: #EDF2FF;
+  text-align: left;
+  padding: 10px;
+}
+
+.data-table td {
+  border-bottom: 1px solid #EEF0F5;
+  padding: 10px;
+  font-weight: normal;
+}
+
+.data-table td:first-child {
+  width: auto;
+}
+
+.small-btn {
+  background-color: #3B5BDB;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.small-btn:disabled {
+  background-color: #2B8A3E;
+  cursor: default;
+}
+
+.success {
+  color: green;
+}
+
+.link-text {
+  text-align: center;
+  font-size: 14px;
+}
+
+/* demo account box on the login page */
+.demo {
+  background-color: #FFF4E6;
+  color: #9A3412;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.footer {
+  text-align: center;
+  color: #475569;
+  font-size: 13px;
+  padding: 40px;
+}
+
+
+/* =====================================================
    Mobile phones
    ===================================================== */
 
@@ -1160,5 +1517,31 @@ legend {
 
   .filters {
     flex-wrap: wrap;
+  }
+}
+
+
+/* ---------- Mobile (from Common.css, 700px breakpoint) ---------- */
+
+@media (max-width: 700px) {
+  body > .frame {
+    gap: 0;
+  }
+
+  td:first-child {
+    width: 100px;
+  }
+
+  .data-table {
+    font-size: 13px;
+  }
+
+  .account {
+    margin: 20px;
+  }
+
+  .form-box {
+    width: auto;
+    margin: 30px 20px;
   }
 }
