@@ -103,21 +103,21 @@
                     <tr>
                         <td> <label for="Institution"> Institution : </label> </td>
                         <td>
-                            <input type="text" id="Institution" placeholder="Enter Your University">
+                            <input type="text" name="institution" id="Institution" placeholder="Enter Your University">
                             <p calss="error" id="InstitutionError"><php? echo $InstitutionError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="PassingYear"> Passing year : </label> </td>
                         <td>
-                            <input type="number" id="PassingYear" placeholder="e.g. 2027">
+                            <input type="number" name="passingyear" id="PassingYear" placeholder="e.g. 2027">
                             <p class="error" id="PassingYearError"><?php echo $PassingYearError</p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="CGPA"> CGPA : </label> </td>
                         <td>
-                            <input type="number" id="CGPA" step="0.01" placeholder="e.g. 3.45">
+                            <input type="number" name="cgpa" id="CGPA" step="0.01" placeholder="e.g. 3.45">
                             <p calss="error" id="CGPAError"><?php echo $CgpaError; ?></p>
                         </td>
                     </tr>
@@ -161,21 +161,21 @@
                 <tr>
                     <td> <label for="Username"> Username : </label> </td>
                     <td>
-                        <input type="text" id="Username" placeholder="Choose a Username">
+                        <input type="text" name="username" id="Username" placeholder="Choose a Username">
                         <p calss="error" id="UsernameError"><?php echo $UsernameError; ?></p>
                     </td>
                 </tr>
                 <tr>
                     <td> <label for="Password"> Password : </label> </td>
                     <td>
-                        <input type="password" id="Password" placeholder="At least 6 characters">
+                        <input type="password" name="password" id="Password" placeholder="At least 6 characters">
                         <p calss="error" id="PasswordError"><?php echo $PasswordError; ?></p>
                     </td>
                 </tr>
                 <tr>
                     <td> <label for="ConfirmPassword"> Confirm password : </label> </td>
                     <td>
-                        <input type="password" id="ConfirmPassword" placeholder="Type Password Again">
+                        <input type="password" name="confirmpass" id="ConfirmPassword" placeholder="Type Password Again">
                         <p calss="error" id="ConfirmPasswordError"><?php $ConfirmPasswordError; ?></p>
                     </td>
                 </tr>
