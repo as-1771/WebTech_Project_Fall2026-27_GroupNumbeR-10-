@@ -7,6 +7,16 @@ document.getElementById("Degree").addEventListener("change",function(){
     document.getElementById("Otherdeg").classList.add("hidden");
   }
 });
+document.getElementById("Skills").addEventListener("change",function(){
+  if(this.checked)
+  {
+    document.getElementById("OtherSkills").classList.remove("hidden")
+  }
+  else{
+    document.getElementById("OtherSkills").classList.add("hidden");
+  }
+
+});
 
 
 function collect_data()
@@ -208,7 +218,7 @@ function validateFirstName()
     }
     function valiadateSkills()
     {
-      let skills=document.getElementById("input[name="skill"]");
+      let skills=document.querySelectorAll('input[name="skill[]"]');
       let Error=document.getElementById("SkillError");
       let selectedSkills=[];
       for( let i=0; i<skills.length; i++)
@@ -235,7 +245,7 @@ function validateFirstName()
 
       
     }
-    function validateExperience{
+    function validateExperience(){
       let expr=document.getElementById("Experience").value.trim();
       let Error=document.getElementById("PassingYearError");
       if(expr=="")
@@ -252,7 +262,7 @@ function validateFirstName()
         return true;
       }
     }
-    function valiadteUserName{
+    function valiadteUserName(){
       let username=document.getElementById("Username").value.trim();
       let Error=document.getElementById("UsernameError");
       if(username=="")
@@ -270,7 +280,7 @@ function validateFirstName()
 
       }
     }
-    function validatePassword{
+    function validatePassword(){
       password=document.getElementById("Password").value.trim();
       Error=document.getElementById("PasswordError");
       if(password="")
@@ -287,7 +297,7 @@ function validateFirstName()
         return false;
       }
     }
-    function validateConfirmPassword{
+    function validateConfirmPassword(){
       confirmpass= document.getElementById("ConfirmPassword").value.trim();
       Error=document.getElementById("ConfirmPasswordError");
       if(confirmpass=="")

@@ -2,7 +2,7 @@
 <html>
 <head>
     <title>Job Seeker Registration</title>
-    <link rel="stylesheet" href="../../Design/Common.css">
+    <link rel="stylesheet" href="job-Seeker.css">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
         <h1>Create your account</h1>
     </div>
 
-    <form onsubmit="return collect_data()">
+    <form onsubmit="return collect_data()" action="RegisterControl.php" method="post">
 
         <div class="frame">
 
@@ -26,51 +26,57 @@
                     <tr>
                         <td> <label for="FirstName"> First name : </label> </td>
                         <td>
-                            <input type="text" id="FirstName" placeholder="Enter Your First Name">
-                            <p id="FirstNameError"></p>
+                            <input type="text" id="FirstName" name=fname value="<?php echo htmlspecialchars($fname); ?>" placeholder="Enter Your First Name" >
+                            <p class="error" id="FirstNameError"><?php echo $FnameError; >? </p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="LastName"> Last name : </label> </td>
                         <td>
-                            <input type="text" id="LastName" placeholder="Enter Your Last Name">
-                            <p id="LastNameError"></p>
+                            <input type="text" id="LastName" name="lname" value="<?php echo htmlspecialchars($lname); ?>" placeholder="Enter Your Last Name">
+                            <p class="error" id="LastNameError"><?php echo $LnameError; ?> </p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="Email"> Email : </label> </td>
                         <td>
-                            <input type="email" id="Email" placeholder="Enter Your Email">
-                            <p id="EmailError"></p>
+                            <input type="email" id="Email" name="email" value="<?php echo htmlspecialchars($email); ?>" placeholder="Enter Your Email">
+                            <p class="error" id="EmailError"><?php echo $EmailError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="Phone"> Phone : </label> </td>
                         <td>
-                            <input type="text" id="Phone" placeholder="01XXXXXXXXX">
-                            <p id="PhoneError"></p>
+                            <input type="text" id="Phone" name="phone" value="<?php echo htmlspecialchars($phone); ?>" placeholder="01XXXXXXXXX">
+                            <p calss="error" id="PhoneError"><?php echo $PhoneError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="Location"> Preferred location : </label> </td>
                         <td>
-                            <select id="Location">
+                            <select id="Location" name="place">
                                 <option value=""> Select Location </option>
-                                <option value="Dhaka"> Dhaka </option>
-                                <option value="Chattogram"> Chattogram </option>
-                                <option value="Khulna"> Khulna </option>
-                                <option value="Rajshahi"> Rajshahi </option>
-                                <option value="Sylhet"> Sylhet </option>
-                                <option value="Remote"> Remote </option>
+                                <option value="Dhaka" <?php if($place=="Dhaka") echo "selected"; ?>> Dhaka </option>
+                                <option value="Chattogram" <?php if($place=="Chattogram") echo "selected"; ?>> Chattogram </option>
+                                <option value="Khulna" <?php if($place=="Khulna") echo "selected"; ?>> Khulna </option>
+                                <option value="Rajshahi" <?php if($place=="Rajshahi") echo "selected"; ?>> Rajshahi </option>
+                                <option value="Sylhet" <?php if($place=="Sylhet") echo "selected"; ?>> Sylhet </option>
+                                <option value="Remote" <?php if($place=="Remote") echo "selected"; ?>> Remote </option>
+                                <option value="Barishal" <?php if($place=="Barishal") echo "selected"; ?>> Barishal </option>
+                                <option value="Mymensingh" <?php if($place=="Mymensingh") echo "selected"; ?>> Mymensingh </option>
                             </select>
-                            <p id="LocationError"></p>
+
+                            <p class="error" id="LocationError"><?php echo $LocError; ?></p>
                         </td>
+                        
                     </tr>
                     <tr>
                         <td> <label for="About"> About me : </label> </td>
                         <td>
-                            <textarea id="About" rows="4" style="resize: none;"></textarea>
+                            <textarea  id="About" rows="4" style="resize: none;" name="about" value="<?php echo htmlspecialchars($about); ?>"></textarea>
+                            <p class="error" id="AboutError"><?php echo $AboutError ?></p>
                         </td>
+                        
                     </tr>
                 </table>
             </fieldset>
@@ -82,60 +88,65 @@
                     <tr>
                         <td> <label for="Degree"> Degree : </label> </td>
                         <td>
-                            <select id="Degree">
+                            <select id="Degree" name="degree">
                                 <option value=""> Select Degree </option>
-                                <option value="BSc in CSE"> BSc in Computer Science &amp; Engineering </option>
-                                <option value="BSc in SWE"> BSc in Software Engineering </option>
-                                <option value="BSc in EEE"> BSc in Electrical &amp; Electronic Engineering </option>
-                                <option value="BBA"> BBA </option>
-                                <option value="Other"> Other </option>
+                                <option value="BSc in CSE" <?php if($degree=="BSc in CSE") echo "selected"; ?>> BSc in Computer Science &amp; Engineering </option>
+                                <option value="BSc in SWE" <?php if($degree=="BSc in SWE") echo "selected"; ?>> BSc in Software Engineering </option>
+                                <option value="BSc in EEE" <?php if($degree=="BSc in EEE") echo "selected"; ?>> BSc in Electrical &amp; Electronic Engineering </option>
+                                <option value="BBA" <?php if($degree=="BBA") echo "selected"; ?>> BBA </option>
+                                <option value="Other" <?php if($degree=="Other") echo "selected"; ?>> Other </option>
                             </select>
-                            <p id="DegreeError"></p>
+                            <input type="text" id="Otherdeg" name="otherdeg" value="<?php echo htmlspecialchars($otherdeg); ?>" class="<?php echo if($degree=="Other") ? "" : "hidden"; ?>">
+                            <p class="error" id="DegreeError"><?php echo $DegreeError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="Institution"> Institution : </label> </td>
                         <td>
                             <input type="text" id="Institution" placeholder="Enter Your University">
-                            <p id="InstitutionError"></p>
+                            <p calss="error" id="InstitutionError"><php? echo $InstitutionError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="PassingYear"> Passing year : </label> </td>
                         <td>
                             <input type="number" id="PassingYear" placeholder="e.g. 2027">
-                            <p id="PassingYearError"></p>
+                            <p class="error" id="PassingYearError"><?php echo $PassingYearError</p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="CGPA"> CGPA : </label> </td>
                         <td>
                             <input type="number" id="CGPA" step="0.01" placeholder="e.g. 3.45">
-                            <p id="CGPAError"></p>
+                            <p calss="error" id="CGPAError"><?php echo $CgpaError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="Experience"> Experience : </label> </td>
                         <td>
-                            <select id="Experience">
-                                <option value="Fresher"> Fresher (0 years) </option>
-                                <option value="1 year"> 1 year </option>
-                                <option value="2 years"> 2 years </option>
-                                <option value="3+ years"> 3+ years </option>
+                            <select id="Experience" name="expr">
+                                <option value="Fresher" <?php if($expr=="Fresher") echo "selected"; ?>> Fresher (0 years) </option>
+                                <option value="1 year" <?php if($expr=="1 year") echo "selected"; ?>> 1 year </option>
+                                <option value="2 years" <?php if($expr=="2 years") echo "selected"; ?>> 2 years </option>
+                                <option value="3+ years" <?php if($expr=="3+ years") echo "selected"; ?>> 3+ years </option>
                             </select>
+                            <p id="ExperienceError" class="error" ><?php echp $ExperienceError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label> Skills : </label> </td>
                         <td class="checks">
-                            <input type="checkbox" name="skill" value="HTML"> HTML
-                            <input type="checkbox" name="skill" value="CSS"> CSS
-                            <input type="checkbox" name="skill" value="JavaScript"> JavaScript
-                            <br>
-                            <input type="checkbox" name="skill" value="SQL"> SQL
-                            <input type="checkbox" name="skill" value="Git"> Git
-                            <input type="checkbox" name="skill" value="Python"> Python
-                            <p id="SkillError"></p>
+                        <input type="checkbox" name="skill[]" value="HTML" <?php if(in_array("HTML", $skill)) echo "checked"; ?>> HTML
+                        <input type="checkbox" name="skill[]" value="CSS" <?php if(in_array("CSS", $skill)) echo "checked"; ?>> CSS
+                        <input type="checkbox" name="skill[]" value="JavaScript" <?php if(in_array("JavaScript", $skill)) echo "checked"; ?>> JavaScript
+                        <br>
+                        <input type="checkbox" name="skill[]" value="SQL" <?php if(in_array("SQL", $skill)) echo "checked"; ?>> SQL
+                        <input type="checkbox" name="skill[]" value="Git" <?php if(in_array("Git", $skill)) echo "checked"; ?>> Git
+                        <input type="checkbox" name="skill[]" value="Python" <?php if(in_array("Python", $skill)) echo "checked"; ?>> Python
+                        <input type="checkbox" name="skill[]" value="Others" id="Skills" <?php if(in_array("Others", $skill)) echo "checked"; ?>> Others
+                        <input type="text" id="OtherSkills" name="otherskills" value="<?php echo htmlspecialchars($otherskills); ?>" class="<?php echo in_array("Others", $skill) ? "" : "hidden"; ?>">
+
+                        <p class="error" id="SkillError"><?php echo $SkillError; ?></p>
                         </td>
                     </tr>
                 </table>
@@ -151,21 +162,21 @@
                     <td> <label for="Username"> Username : </label> </td>
                     <td>
                         <input type="text" id="Username" placeholder="Choose a Username">
-                        <p id="UsernameError"></p>
+                        <p calss="error" id="UsernameError"><?php echo $UsernameError; ?></p>
                     </td>
                 </tr>
                 <tr>
                     <td> <label for="Password"> Password : </label> </td>
                     <td>
                         <input type="password" id="Password" placeholder="At least 6 characters">
-                        <p id="PasswordError"></p>
+                        <p calss="error" id="PasswordError"><?php echo $PasswordError; ?></p>
                     </td>
                 </tr>
                 <tr>
                     <td> <label for="ConfirmPassword"> Confirm password : </label> </td>
                     <td>
                         <input type="password" id="ConfirmPassword" placeholder="Type Password Again">
-                        <p id="ConfirmPasswordError"></p>
+                        <p calss="error" id="ConfirmPasswordError"><?php $ConfirmPasswordError; ?></p>
                     </td>
                 </tr>
             </table>
@@ -181,7 +192,7 @@
 
     </form>
 
-    <script src="../../Logic/Common.js"></script>
+    <script src="Job-Seeker.js"></script>
 
 </body>
 </html>
