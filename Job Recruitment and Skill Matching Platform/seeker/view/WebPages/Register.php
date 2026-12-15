@@ -1,3 +1,4 @@
+<?php include "../../Control/RegisterControl.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -15,7 +16,7 @@
         <h1>Create your account</h1>
     </div>
 
-    <form onsubmit="return collect_data()" action="RegisterControl.php" method="post">
+    <form onsubmit="return collect_data()" action="" method="post">
 
         <div class="frame">
 
@@ -26,15 +27,15 @@
                     <tr>
                         <td> <label for="FirstName"> First name : </label> </td>
                         <td>
-                            <input type="text" id="FirstName" name=fname value="<?php echo htmlspecialchars($fname); ?>" placeholder="Enter Your First Name" >
-                            <p class="error" id="FirstNameError"><?php echo $FnameError; >? </p>
+                            <input type="text" id="FirstName" name="fname" value="<?php echo htmlspecialchars($fname); ?>" placeholder="Enter Your First Name">
+                            <p class="error" id="FirstNameError"><?php echo $FnameError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="LastName"> Last name : </label> </td>
                         <td>
                             <input type="text" id="LastName" name="lname" value="<?php echo htmlspecialchars($lname); ?>" placeholder="Enter Your Last Name">
-                            <p class="error" id="LastNameError"><?php echo $LnameError; ?> </p>
+                            <p class="error" id="LastNameError"><?php echo $LnameError; ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -48,7 +49,7 @@
                         <td> <label for="Phone"> Phone : </label> </td>
                         <td>
                             <input type="text" id="Phone" name="phone" value="<?php echo htmlspecialchars($phone); ?>" placeholder="01XXXXXXXXX">
-                            <p calss="error" id="PhoneError"><?php echo $PhoneError; ?></p>
+                            <p class="error" id="PhoneError"><?php echo $PhoneError; ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -65,18 +66,15 @@
                                 <option value="Barishal" <?php if($place=="Barishal") echo "selected"; ?>> Barishal </option>
                                 <option value="Mymensingh" <?php if($place=="Mymensingh") echo "selected"; ?>> Mymensingh </option>
                             </select>
-
                             <p class="error" id="LocationError"><?php echo $LocError; ?></p>
                         </td>
-                        
                     </tr>
                     <tr>
                         <td> <label for="About"> About me : </label> </td>
                         <td>
-                            <textarea  id="About" rows="4" style="resize: none;" name="about" value="<?php echo htmlspecialchars($about); ?>"></textarea>
-                            <p class="error" id="AboutError"><?php echo $AboutError ?></p>
+                            <textarea id="About" rows="4" style="resize: none;" name="about"><?php echo htmlspecialchars($about); ?></textarea>
+                            <p class="error" id="AboutError"><?php echo $AboutError; ?></p>
                         </td>
-                        
                     </tr>
                 </table>
             </fieldset>
@@ -96,29 +94,29 @@
                                 <option value="BBA" <?php if($degree=="BBA") echo "selected"; ?>> BBA </option>
                                 <option value="Other" <?php if($degree=="Other") echo "selected"; ?>> Other </option>
                             </select>
-                            <input type="text" id="Otherdeg" name="otherdeg" value="<?php echo htmlspecialchars($otherdeg); ?>" class="<?php echo if($degree=="Other") ? "" : "hidden"; ?>">
+                            <input type="text" id="Otherdeg" name="otherdeg" value="<?php echo htmlspecialchars($otherdeg); ?>" class="<?php echo $degree=="Other" ? "" : "hidden"; ?>">
                             <p class="error" id="DegreeError"><?php echo $DegreeError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="Institution"> Institution : </label> </td>
                         <td>
-                            <input type="text" name="institution" id="Institution" placeholder="Enter Your University">
-                            <p calss="error" id="InstitutionError"><php? echo $InstitutionError; ?></p>
+                            <input type="text" name="institution" id="Institution" value="<?php echo htmlspecialchars($institution); ?>" placeholder="Enter Your University">
+                            <p class="error" id="InstitutionError"><?php echo $InstitutionError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="PassingYear"> Passing year : </label> </td>
                         <td>
-                            <input type="number" name="passingyear" id="PassingYear" placeholder="e.g. 2027">
-                            <p class="error" id="PassingYearError"><?php echo $PassingYearError</p>
+                            <input type="number" name="passingyear" id="PassingYear" value="<?php echo htmlspecialchars($passingyear); ?>" placeholder="e.g. 2025">
+                            <p class="error" id="PassingYearError"><?php echo $PassingYearError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label for="CGPA"> CGPA : </label> </td>
                         <td>
-                            <input type="number" name="cgpa" id="CGPA" step="0.01" placeholder="e.g. 3.45">
-                            <p calss="error" id="CGPAError"><?php echo $CgpaError; ?></p>
+                            <input type="number" name="cgpa" id="CGPA" step="0.01" value="<?php echo htmlspecialchars($cgpa); ?>" placeholder="e.g. 3.45">
+                            <p class="error" id="CGPAError"><?php echo $CgpaError; ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -130,23 +128,22 @@
                                 <option value="2 years" <?php if($expr=="2 years") echo "selected"; ?>> 2 years </option>
                                 <option value="3+ years" <?php if($expr=="3+ years") echo "selected"; ?>> 3+ years </option>
                             </select>
-                            <p id="ExperienceError" class="error" ><?php echp $ExperienceError; ?></p>
+                            <p class="error" id="ExperienceError"><?php echo $ExperienceError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td> <label> Skills : </label> </td>
                         <td class="checks">
-                        <input type="checkbox" name="skill[]" value="HTML" <?php if(in_array("HTML", $skill)) echo "checked"; ?>> HTML
-                        <input type="checkbox" name="skill[]" value="CSS" <?php if(in_array("CSS", $skill)) echo "checked"; ?>> CSS
-                        <input type="checkbox" name="skill[]" value="JavaScript" <?php if(in_array("JavaScript", $skill)) echo "checked"; ?>> JavaScript
-                        <br>
-                        <input type="checkbox" name="skill[]" value="SQL" <?php if(in_array("SQL", $skill)) echo "checked"; ?>> SQL
-                        <input type="checkbox" name="skill[]" value="Git" <?php if(in_array("Git", $skill)) echo "checked"; ?>> Git
-                        <input type="checkbox" name="skill[]" value="Python" <?php if(in_array("Python", $skill)) echo "checked"; ?>> Python
-                        <input type="checkbox" name="skill[]" value="Others" id="Skills" <?php if(in_array("Others", $skill)) echo "checked"; ?>> Others
-                        <input type="text" id="OtherSkills" name="otherskills" value="<?php echo htmlspecialchars($otherskills); ?>" class="<?php echo in_array("Others", $skill) ? "" : "hidden"; ?>">
-
-                        <p class="error" id="SkillError"><?php echo $SkillError; ?></p>
+                            <input type="checkbox" name="skill[]" value="HTML" <?php if(in_array("HTML", $skill)) echo "checked"; ?>> HTML
+                            <input type="checkbox" name="skill[]" value="CSS" <?php if(in_array("CSS", $skill)) echo "checked"; ?>> CSS
+                            <input type="checkbox" name="skill[]" value="JavaScript" <?php if(in_array("JavaScript", $skill)) echo "checked"; ?>> JavaScript
+                            <br>
+                            <input type="checkbox" name="skill[]" value="SQL" <?php if(in_array("SQL", $skill)) echo "checked"; ?>> SQL
+                            <input type="checkbox" name="skill[]" value="Git" <?php if(in_array("Git", $skill)) echo "checked"; ?>> Git
+                            <input type="checkbox" name="skill[]" value="Python" <?php if(in_array("Python", $skill)) echo "checked"; ?>> Python
+                            <input type="checkbox" name="skill[]" value="Others" id="Skills" <?php if(in_array("Others", $skill)) echo "checked"; ?>> Others
+                            <input type="text" id="OtherSkills" name="otherskills" value="<?php echo htmlspecialchars($otherskills); ?>" class="<?php echo in_array("Others", $skill) ? "" : "hidden"; ?>">
+                            <p class="error" id="SkillError"><?php echo $SkillError; ?></p>
                         </td>
                     </tr>
                 </table>
@@ -161,22 +158,22 @@
                 <tr>
                     <td> <label for="Username"> Username : </label> </td>
                     <td>
-                        <input type="text" name="username" id="Username" placeholder="Choose a Username">
-                        <p calss="error" id="UsernameError"><?php echo $UsernameError; ?></p>
+                        <input type="text" name="username" id="Username" value="<?php echo htmlspecialchars($username); ?>" placeholder="Choose a Username">
+                        <p class="error" id="UsernameError"><?php echo $UsernameError; ?></p>
                     </td>
                 </tr>
                 <tr>
                     <td> <label for="Password"> Password : </label> </td>
                     <td>
-                        <input type="password" name="password" id="Password" placeholder="At least 6 characters">
-                        <p calss="error" id="PasswordError"><?php echo $PasswordError; ?></p>
+                        <input type="password" name="password" id="Password" placeholder="At least 8 characters">
+                        <p class="error" id="PasswordError"><?php echo $PasswordError; ?></p>
                     </td>
                 </tr>
                 <tr>
                     <td> <label for="ConfirmPassword"> Confirm password : </label> </td>
                     <td>
                         <input type="password" name="confirmpass" id="ConfirmPassword" placeholder="Type Password Again">
-                        <p calss="error" id="ConfirmPasswordError"><?php $ConfirmPasswordError; ?></p>
+                        <p class="error" id="ConfirmPasswordError"><?php echo $ConfirmPasswordError; ?></p>
                     </td>
                 </tr>
             </table>

@@ -1,12 +1,11 @@
 <?php
-session_start();
-require once "db.php";
+require_once "db.php";
 
 function validateFname($fname)
 {
     if(!preg_match("/^[a-zA-Z][a-zA-Z .]{1,29}$/", $fname))
         {
-            return "First Name must start with a letter and contain only letters, spaces or dots (2-30 characters)";
+            return "First Name must contain only letters, spaces or dots (2-30 characters)";
         }
     return "";
 }
@@ -15,7 +14,7 @@ function validateLname($lname)
 {
     if(!preg_match("/^[a-zA-Z][a-zA-Z .]{1,29}$/", $lname))
         {
-            return "Last Name must start with a letter and contain only letters, spaces or dots (2-30 characters)";
+            return "Last Name must contain only letters, spaces or dots (2-30 characters)";
         }
     return "";
 }
@@ -40,9 +39,9 @@ function validatePhone($phone)
 
 function validateLocation($place)
 {
-    if(!preg_match("/^[a-zA-Z0-9][a-zA-Z0-9 ,.\/-]{2,99}$/", $place))
+    if($place == "")
         {
-            return "Enter a valid location (3-100 characters)";
+            return "Select a location";
         }
     return "";
 }
@@ -58,9 +57,9 @@ function validateAbout($about)
 
 function validateDegree($degree, $otherdeg)
 {
-    if(!preg_match("/^[a-zA-Z][a-zA-Z .]{1,49}$/", $degree))
+    if($degree == "")
         {
-            return "Select a valid degree";
+            return "Select a degree";
         }
     if($degree == "Other" && !preg_match("/^[a-zA-Z][a-zA-Z .]{1,49}$/", $otherdeg))
         {
@@ -98,9 +97,9 @@ function validateCgpa($cgpa)
 
 function validateExperience($expr)
 {
-    if(!preg_match("/^(?:[0-9]|[1-4][0-9]|50)$/", $expr))
+    if($expr == "")
         {
-            return "Enter experience in years (0-50)";
+            return "Select your experience";
         }
     return "";
 }
@@ -111,9 +110,9 @@ function validateSkill($skill, $otherskills)
         {
             return "Select at least one skill";
         }
-    if(in_array("Other", $skill) && !preg_match("/^[a-zA-Z0-9][a-zA-Z0-9 ,.+#-]{0,99}$/", $otherskills))
+    if(in_array("Others", $skill) && !preg_match("/^[a-zA-Z][a-zA-Z0-9 ,.+#-]{0,49}$/", $otherskills))
         {
-            return "Enter valid other skills";
+            return "Enter a valid skill";
         }
     return "";
 }
@@ -122,7 +121,7 @@ function validateUsername($username)
 {
     if(!preg_match("/^[a-zA-Z][a-zA-Z0-9_]{3,19}$/", $username))
         {
-            return "Username must start with a letter and contain 4-20 letters, numbers or underscores";
+            return "Username must contain 4-20 letters, numbers or underscores";
         }
     return "";
 }
@@ -145,49 +144,30 @@ function validateConfirmPassword($password, $confirmpass)
     return "";
 }
 
-function validateDegree($degree){
-
-    if(degree)
-    if($DegreeError!=""){
-    $_SESSION["DegreeError"]=$DegreeError;
-    $_SESSION["degree"]=$degree;
-    $_SESSION["otherdeg"]=$otherdeg;
-    header("Location:Register.php");
-    exit;
-}
-
-if($degree=="Other"){
-    $degree=$otherdeg;
-}
-
-}
-
 $fname = $lname = $email = $phone = $place = $about = $degree = $otherdeg = $institution = $passingyear = $cgpa = $expr = $otherskills = $username = $password = $confirmpass = "";
 $skill = [];
 
 $FnameError = $LnameError = $EmailError = $PhoneError = $LocError = $AboutError = $DegreeError = $InstitutionError = $PassingYearError = $CgpaError = $ExperienceError = $SkillError = $UsernameError = $PasswordError = $ConfirmPasswordError = "";
 
-
-if(($_SERVER["REQUEST_METHOD"]?? "")=="POST")
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
-        $fname=trim($_POST["fname"]?? "");
-        $lname=trim($_POST["lname"]?? "");
-        $email=trim($_POST["email"]?? "");
-        $phone=trim($_POST["phone"]?? "");
-        $place=$_POST["place"]?? "";
-        $about=trim($_POST["about"]?? "");
-        $degree=$_POST["degree"]?? "";
-        $otherdeg=trim($_POST["otherdeg"]?? "");
-        $institution=trim($_POST["institution"]?? "");
-        $passingyear=trim($_POST["passingyear"]?? "");
-        $cgpa=trim($_POST["cgpa"]?? "");
-        $expr=$_POST["expr"]?? "";
-        $skill=$_POST["skill"]?? [];
-        $otherskills=trim($_POST["otherskills"]?? "");
-        $username=trim($_POST["username"]?? "");
-        $password=$_POST["password"]?? "";
-        $confirmpass=$_POST["confirmpass"]?? "";
-
+        $fname = trim($_POST["fname"] ?? "");
+        $lname = trim($_POST["lname"] ?? "");
+        $email = trim($_POST["email"] ?? "");
+        $phone = trim($_POST["phone"] ?? "");
+        $place = $_POST["place"] ?? "";
+        $about = trim($_POST["about"] ?? "");
+        $degree = $_POST["degree"] ?? "";
+        $otherdeg = trim($_POST["otherdeg"] ?? "");
+        $institution = trim($_POST["institution"] ?? "");
+        $passingyear = trim($_POST["passingyear"] ?? "");
+        $cgpa = trim($_POST["cgpa"] ?? "");
+        $expr = $_POST["expr"] ?? "";
+        $skill = $_POST["skill"] ?? [];
+        $otherskills = trim($_POST["otherskills"] ?? "");
+        $username = trim($_POST["username"] ?? "");
+        $password = $_POST["password"] ?? "";
+        $confirmpass = $_POST["confirmpass"] ?? "";
 
         $FnameError = validateFname($fname);
         $LnameError = validateLname($lname);
@@ -205,18 +185,23 @@ if(($_SERVER["REQUEST_METHOD"]?? "")=="POST")
         $PasswordError = validatePassword($password);
         $ConfirmPasswordError = validateConfirmPassword($password, $confirmpass);
 
-
         if($FnameError == "" && $LnameError == "" && $EmailError == "" && $PhoneError == "" && $LocError == "" && $AboutError == "" && $DegreeError == "" && $InstitutionError == "" && $PassingYearError == "" && $CgpaError == "" && $ExperienceError == "" && $SkillError == "" && $UsernameError == "" && $PasswordError == "" && $ConfirmPasswordError == "")
         {
+            if($degree == "Other")
+            {
+                $degree = $otherdeg;
+            }
 
+            if(in_array("Others", $skill))
+            {
+                $skill[array_search("Others", $skill)] = $otherskills;
+            }
+            $skills = implode(", ", $skill);
+
+            // database insert goes here
+
+            header("Location: ../login.html");
+            exit;
         }
-
-
-
-
-
-
     }
 ?>
-
-
