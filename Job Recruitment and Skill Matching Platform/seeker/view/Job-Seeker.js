@@ -1,53 +1,45 @@
 // ---------- ALL PAGES: login check, name, logout ----------
+// ---------- ALL PAGES: login check, name, logout ----------
 document.getElementById("Degree").addEventListener("change",function(){
-  if(this.value="Other"){
+  if(this.value=="Other"){
     document.getElementById("Otherdeg").classList.remove("hidden");
   }
   else{
     document.getElementById("Otherdeg").classList.add("hidden");
   }
 });
+
 document.getElementById("Skills").addEventListener("change",function(){
   if(this.checked)
   {
-    document.getElementById("OtherSkills").classList.remove("hidden")
+    document.getElementById("OtherSkills").classList.remove("hidden");
   }
   else{
     document.getElementById("OtherSkills").classList.add("hidden");
   }
-
 });
-
 
 function collect_data()
 {
-    let validFirstName = validateFirstName();
-    let validLastName = validateLastName();
-    let validEmail = validateEmail();
-    let validPhone = validatePhone();
-    let validLocation = validateLocation();
-    let validDegree = validateDegree();
-    let validInstitution = validateInstitution();
-    let validYear = validatePassingYear();
-    let validCGPA = validateCGPA();
-    let validSkills = validateSkills();
-    let validUsername = validateUsername();
-    let validPassword = validatePassword();
-    let validConfirm = validateConfirmPassword();
+  let validFirstName = validateFirstName();
+  let validLastName = validateLastName();
+  let validEmail = validateEmail();
+  let validPhone = validatePhone();
+  let validLocation = validateLocation();
+  let validAbout = validateAbout();
+  let validDegree = validateDegree();
+  let validInstitution = validateInstitution();
+  let validPassingYear = validatePassingYear();
+  let validCGPA = validateCGPA();
+  let validExperience = validateExperience();
+  let validSkills = validateSkills();
+  let validUsername = validateUsername();
+  let validPassword = validatePassword();
+  let validConfirmPassword = validateConfirmPassword();
 
-    if(validFirstName && validLastName && validEmail && validPhone &&
-       validLocation && validDegree && validInstitution && validYear &&
-       validCGPA && validSkills && validUsername && validPassword && validConfirm)
-    {
-        saveSeeker();
-
-        alert("Registration Successful");
-
-        localStorage.setItem("selectedRole", "Job Seeker");
-        window.location.href = "../login.html";
-    }
-
-    return false;
+  return validFirstName && validLastName && validEmail && validPhone && validLocation &&
+         validAbout && validDegree && validInstitution && validPassingYear && validCGPA &&
+         validExperience && validSkills && validUsername && validPassword && validConfirmPassword;
 }
 
 function validateFirstName()
@@ -59,266 +51,305 @@ function validateFirstName()
     Error.innerHTML="Enter your First Name";
     Error.classList.add("error");
     Error.classList.remove("success");
-    return false
+    return false;
   }
   else{
     Error.innerHTML="";
     Error.classList.add("success");
-    Error.classList.add("error");
+    Error.classList.remove("error");
     return true;
   }
+}
 
-  function validateLastName(){
-    let LastName=document.getElementById("LastName").value.trim();
-    let Error=document.getElementById("LastNameError");
-    if(LastName=="")
-    {
-      Error.innerHTML="Enter your Last Name";
-      Error.classList.add("error");
-      Error.classList.remove("success");
-      return false;
-
-    }
-    else{
-      Error.innerHTML=="";
-      Error.classList.add("success");
-      Error.classList.remove("error");
-      return true;
-    }
-  }
-  function validateEmail(){
-    let Email=document.getElementById("Email").value.trim();
-    let Error=document.getElementById("EmailError");
-    if(Email=="")
-    {
-      Error.innerHTML="Please Enter the Email";
-      Error.classList.add("error");
-      Error.classList.remove("success");
-      return false;
-    }
-    else{
-      Error.innerHTML="";
-      Error.classList.add("success");
-      Error.classList.remove("error");
-      return true;
-    }
-  }
-  function validatePhone()
+function validateLastName()
+{
+  let LastName=document.getElementById("LastName").value.trim();
+  let Error=document.getElementById("LastNameError");
+  if(LastName=="")
   {
-    let Phone=document.getElementById("Phone").value.trim();
-    let Error=document.getElementById("PhoneError");
-    if(Phone=="")
-    {
-      Error.innerHTML="Please Enter Phone Number";
-      Error.classList.add("error");
-      Error.classList.remove("success");
-      return false;
-    }
-    else{
-      Error.innerHTML="";
-      Error.classList.add("error");
-      Error.classList.remove("success");
-      return true;
-
-    }
-
+    Error.innerHTML="Enter your Last Name";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
   }
-  function validateLocation()
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
+
+function validateEmail()
+{
+  let Email=document.getElementById("Email").value.trim();
+  let Error=document.getElementById("EmailError");
+  if(Email=="")
   {
-    let loc=document.getElementById("Location").value.trim();
-    let Error=document.getElementById("LocationError");
-    if(loc=="")
-    {
-      Error.innerHTML="Please Select LOcation";
-      Error.classList.add("error");
-      Error.classList.remove("success");
-      return false;
-    }
-    else{
-      Error.innerHTML="";
-      Error.classList.add("success");
-      Error.classList.remove("error");
-      return true;
-    }
-  } 
-  function validateDegree()
+    Error.innerHTML="Please Enter the Email";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
+
+function validatePhone()
+{
+  let Phone=document.getElementById("Phone").value.trim();
+  let Error=document.getElementById("PhoneError");
+  if(Phone=="")
   {
-    let Degree=document.getElementById("Degree").value.trim();
-    let Error= document.getElementById("DegreeError");
-    if($Degree=="")
+    Error.innerHTML="Please Enter Phone Number";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
+
+function validateLocation()
+{
+  let Location=document.getElementById("Location").value.trim();
+  let Error=document.getElementById("LocationError");
+  if(Location=="")
+  {
+    Error.innerHTML="Please Select Location";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
+
+function validateAbout()
+{
+  let About=document.getElementById("About").value.trim();
+  let Error=document.getElementById("AboutError");
+  if(About=="")
+  {
+    Error.innerHTML="Please Write About Yourself";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
+
+function validateDegree()
+{
+  let Degree=document.getElementById("Degree").value;
+  let Otherdeg=document.getElementById("Otherdeg").value.trim();
+  let Error=document.getElementById("DegreeError");
+  if(Degree=="")
+  {
+    Error.innerHTML="Please Select Degree";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else if(Degree=="Other" && Otherdeg=="")
+  {
+    Error.innerHTML="Please Enter Your Degree";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
+
+function validateInstitution()
+{
+  let Institution=document.getElementById("Institution").value.trim();
+  let Error=document.getElementById("InstitutionError");
+  if(Institution=="")
+  {
+    Error.innerHTML="Please Enter your Institution";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
+
+function validatePassingYear()
+{
+  let PassingYear=document.getElementById("PassingYear").value.trim();
+  let Error=document.getElementById("PassingYearError");
+  if(PassingYear=="")
+  {
+    Error.innerHTML="Enter your Passing Year";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
+
+function validateCGPA()
+{
+  let CGPA=document.getElementById("CGPA").value.trim();
+  let Error=document.getElementById("CGPAError");
+  if(CGPA=="")
+  {
+    Error.innerHTML="Enter your CGPA";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
+
+function validateExperience()
+{
+  let Experience=document.getElementById("Experience").value.trim();
+  let Error=document.getElementById("ExperienceError");
+  if(Experience=="")
+  {
+    Error.innerHTML="Please Select your Experience";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
+
+function validateSkills()
+{
+  let skills=document.querySelectorAll('input[name="skill[]"]');
+  let OtherSkills=document.getElementById("OtherSkills").value.trim();
+  let Error=document.getElementById("SkillError");
+  let selectedSkills=[];
+  for(let i=0; i<skills.length; i++)
+  {
+    if(skills[i].checked)
     {
-      Error.innerHTML="Please Select Degree";
-      Error.classList.add("error");
-      Error.classList.remove("success");
-      return false; 
-    }
-    else{
-      Error.innerHTML="";
-      Error.classList.add("success");
-      Error.classList.remove("error");
-      return true;
+      selectedSkills.push(skills[i].value);
     }
   }
-  function validateInstitution()
+  if(selectedSkills.length === 0)
   {
-    let Institution= document.getElementById("Institution").value.trim();
-    let Error=document.getElementById("InstitutionError");
-
-    if(Institution=="")
-    {
-      Error.innerHTML="Please Enter your Instutation";
-      Error.classList.add("error");
-      Error.classList.remove("success");
-      return false;
-    }
-    else{
-      Error.innerHTML="";
-      Error.classList.add("success");
-      Error.classList.remove("error");
-      return true;
-    }
+    Error.innerHTML="Please select at least one skill";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
   }
-  function validatePassingYear()
+  else if(selectedSkills.includes("Others") && OtherSkills=="")
   {
-    let PassingYear=document.getElementById("PassingYear").value.trim();
-    let Error=document.getElementById("PassingYearError");
-    if(PassingYear=="")
-    {
-      Error.innerHTML="Enter yout Passing Year";
-      Error.classList.add("error");
-      Error.classList.remove("success");
-      return false;
-
-    }
-    else{
-      Error.innerHTML="";
-      Error.classList.add("success");
-      Error.classList.remove("error");
-      return true;
-
-    }
+    Error.innerHTML="Please Enter Your Skill";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
   }
-    function valiadateCGPA()
-    {
-      let cgpa=document.getElementById("CGPA").value.trim();
-      let Error=document.getElementById("CGPAError");
-      if(cgpa=="")
-      {
-        Error.innerHTML="Enter your CGPA";
-        Error.classList.add("error");
-        Error.classList.remove("success");
-        return false;
-      }
-      else{
-        Error.innerHTML="";
-        Error.classList.add("success");
-        Error.classList.remove("eroor");
-        return true;
-      }
-    }
-    function valiadateSkills()
-    {
-      let skills=document.querySelectorAll('input[name="skill[]"]');
-      let Error=document.getElementById("SkillError");
-      let selectedSkills=[];
-      for( let i=0; i<skills.length; i++)
-      {
-        if(skills[i].checked)
-        {
-          selectedSkills.push(skiils[i].value);
-        }
-      }
-      if(selectedSkills.length === 0)
-      {
-          Error.innerHTML = "Please select at least one skill";
-          Error.classList.add("error");
-          Error.classList.remove("success");
-          return false;
-      }
-      else
-      {
-          Error.innerHTML = "";
-          Error.classList.add("success");
-          Error.classList.remove("error");
-          return true;
-      }
+  else
+  {
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
 
-      
-    }
-    function validateExperience(){
-      let expr=document.getElementById("Experience").value.trim();
-      let Error=document.getElementById("PassingYearError");
-      if(expr=="")
-      {
-        Error.innerHTML="Please enter your experience";
-        Error.classList.add("error");
-        Error.classList.remove("success");
-        return false;
-      }
-      else{
-        Error.innerHTML="";
-        Error.classList.add("success");
-        Error.classList.remove("error");
-        return true;
-      }
-    }
-    function valiadteUserName(){
-      let username=document.getElementById("Username").value.trim();
-      let Error=document.getElementById("UsernameError");
-      if(username=="")
-      {
-        Error.innerHTML="Enter Username";
-        Error.classList.add("error");
-        Error.classList.remove("success");
-        return false;
-      }
-      else{
-        Error.innerHTML="";
-        Error.classList.add("success");
-        Error.classList.remove("error");
-        return true;
+function validateUsername()
+{
+  let Username=document.getElementById("Username").value.trim();
+  let Error=document.getElementById("UsernameError");
+  if(Username=="")
+  {
+    Error.innerHTML="Enter Username";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
 
-      }
-    }
-    function validatePassword(){
-      password=document.getElementById("Password").value.trim();
-      Error=document.getElementById("PasswordError");
-      if(password="")
-      {
-        Error.innerHTML="Enter Your Password";
-        Error.classList.add("error");
-        Error.classList.remove("success")
-        return false;
-      }
-      else{
-        Error.innerHTML="";
-        Error.classList.add("error");
-        Error.classList.remove("success");
-        return false;
-      }
-    }
-    function validateConfirmPassword(){
-      confirmpass= document.getElementById("ConfirmPassword").value.trim();
-      Error=document.getElementById("ConfirmPasswordError");
-      if(confirmpass=="")
-      {
-        Error.innerHTML="Confirm your password";
-        Error.classList.add("error");
-        Error.classList.remove("success");
-        return false;
+function validatePassword()
+{
+  let Password=document.getElementById("Password").value.trim();
+  let Error=document.getElementById("PasswordError");
+  if(Password=="")
+  {
+    Error.innerHTML="Enter Your Password";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
+}
 
-      }
-      else{
-        Error.innerHTML="";
-        Error.classList.add("success");
-        Error.classList.remove("error");
-        return true;
-
-      }
-    }
-
-
-  
+function validateConfirmPassword()
+{
+  let ConfirmPassword=document.getElementById("ConfirmPassword").value.trim();
+  let Error=document.getElementById("ConfirmPasswordError");
+  if(ConfirmPassword=="")
+  {
+    Error.innerHTML="Confirm your password";
+    Error.classList.add("error");
+    Error.classList.remove("success");
+    return false;
+  }
+  else{
+    Error.innerHTML="";
+    Error.classList.add("success");
+    Error.classList.remove("error");
+    return true;
+  }
 }
 
 // function validateFirstName()
