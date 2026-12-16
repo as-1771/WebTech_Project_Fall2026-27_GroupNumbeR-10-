@@ -1,0 +1,117 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+/* Top bar */
+.topbar {
+    background: #0f172a;
+    color: white;
+    padding: 15px 30px;
+}
+
+.topbar h3 {
+    font-size: 20px;
+}
+
+/* Heading */
+.header {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+.header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    width: 260px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+    min-height: 40px;
+}
+
+/* Buttons */
+.btn {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 3px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.btn.blue {
+    background: #2563eb;
+    color: white;
+}
+
+.btn.green {
+    background: #16a34a;
+    color: white;
+}
+
+.btn.orange {
+    background: #ea580c;
+    color: white;
+}
+
+.btn.dark {
+    background: #0f172a;
+    color: white;
+}
+
+.btn.white {
+    background: white;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    margin: 30px 0;
+    font-size: 14px;
+}
