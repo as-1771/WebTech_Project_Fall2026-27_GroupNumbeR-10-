@@ -1,9 +1,9 @@
-<?php include "../../Control/RegisterControl.php"; ?>
+<?php include "../../controller/RegisterControl.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
     <title>Job Seeker Registration</title>
-    <link rel="stylesheet" href="job-Seeker.css">
+    <link rel="stylesheet" href="../UI/job-Seeker.css?v=1">
 </head>
 <body>
 
@@ -189,7 +189,7 @@
 
     </form>
 
-    <script src="Job-Seeker.js"></script>
+    <script src="../Job-Seeker.js"></script>
 
 </body>
 </html>
