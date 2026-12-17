@@ -627,3 +627,14 @@ body {
     font-weight: 600;
     cursor: pointer;
 }
+
+/* Logout Link */
+.logout-link {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.logout-link:hover {
+    text-decoration: underline;
+}
