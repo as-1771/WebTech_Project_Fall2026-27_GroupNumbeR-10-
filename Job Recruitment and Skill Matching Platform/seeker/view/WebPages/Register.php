@@ -16,6 +16,10 @@
         <h1>Create your account</h1>
     </div>
 
+    <?php if($RegisterError!=""){ ?>
+            <div class="warning"><?php echo $RegisterError; ?></div>
+    <?php } ?>
+
     <form onsubmit="return collect_data()" action="" method="post">
 
         <div class="frame">

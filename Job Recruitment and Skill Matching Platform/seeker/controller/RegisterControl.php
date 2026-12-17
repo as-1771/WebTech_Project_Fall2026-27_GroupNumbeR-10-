@@ -148,6 +148,7 @@ $fname = $lname = $email = $phone = $place = $about = $degree = $otherdeg = $ins
 $skill = [];
 
 $FnameError = $LnameError = $EmailError = $PhoneError = $LocError = $AboutError = $DegreeError = $InstitutionError = $PassingYearError = $CgpaError = $ExperienceError = $SkillError = $UsernameError = $PasswordError = $ConfirmPasswordError = "";
+$RegisterError="";
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
@@ -199,6 +200,20 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             $skills = implode(", ", $skill);
 
             // database insert goes here
+             $db=new DataBase();
+            if($db->UserExist($username, $email)) 
+                {
+                    $UserNameError="User Already Exist";
+                }
+            else if($db->CreateUser($fname, $lname, $email, $phone, $place, $about, $degree, $institution, $passingyear, $cgpa, $expr, $skills, $username, $password))
+                {
+                    header("Location:login.html");
+                    exit();
+                }
+            else{
+                $RegisterError="Registration Failed, Please try again!!!";
+                
+            }
 
             header("Location: ../login.html");
             exit;
