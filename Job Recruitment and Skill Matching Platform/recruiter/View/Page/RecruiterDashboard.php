@@ -20,7 +20,7 @@ window.SERVER_PROFILE = <?php echo json_encode($profileData, JSON_HEX_TAG|JSON_H
     <div class="top-header">
         <div class="header-title">
             <h2>Recruiter AI Dashboard</h2>
-            <p>Role: Senior Developer Positions &nbsp;|&nbsp; Logged in as: <strong><?php echo htmlspecialchars($loggedInUser); ?></strong> &nbsp; <a href="Logout.php" style="color:#2563eb; font-weight:600;">Logout</a></p>
+            <p>Role: Senior Developer Positions &nbsp;|&nbsp; Logged in as: <strong><?php echo htmlspecialchars($loggedInUser); ?></strong> &nbsp; <a href="Logout.php" class="logout-link">Logout</a></p>
         </div>
         <div class="nav-toggle">
             <button class="tab-btn active" onclick="switchTab('applicants', this)">Applicants</button>
