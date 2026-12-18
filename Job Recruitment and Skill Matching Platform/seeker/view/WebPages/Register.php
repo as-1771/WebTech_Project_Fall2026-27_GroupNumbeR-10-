@@ -1,9 +1,9 @@
-<?php include "../../controller/RegisterControl.php"; ?>
+<?php include "RegisterControl.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
     <title>Job Seeker Registration</title>
-    <link rel="stylesheet" href="../UI/job-Seeker.css?v=1">
+    <link rel="stylesheet" href="Job-Seeker.css?v=1">
 </head>
 <body>
 
@@ -15,9 +15,8 @@
         <span class="role">Job Seeker</span>
         <h1>Create your account</h1>
     </div>
-
     <?php if($RegisterError!=""){ ?>
-            <div class="warning"><?php echo $RegisterError; ?></div>
+        <div class="warning"> <?php echo $RegisterError; ?></div>
     <?php } ?>
 
     <form onsubmit="return collect_data()" action="" method="post">
@@ -171,6 +170,7 @@
                     <td>
                         <input type="password" name="password" id="Password" placeholder="At least 8 characters">
                         <p class="error" id="PasswordError"><?php echo $PasswordError; ?></p>
+                        
                     </td>
                 </tr>
                 <tr>
@@ -178,6 +178,8 @@
                     <td>
                         <input type="password" name="confirmpass" id="ConfirmPassword" placeholder="Type Password Again">
                         <p class="error" id="ConfirmPasswordError"><?php echo $ConfirmPasswordError; ?></p>
+                        <input type="checkbox" id="ShowPass" onclick="showPassword()">
+                        <label for="ShowPass">Show password</label>
                     </td>
                 </tr>
             </table>
@@ -193,7 +195,7 @@
 
     </form>
 
-    <script src="../Job-Seeker.js"></script>
+    <script src="Job-Seeker.js?v=2"></script>
 
 </body>
 </html>

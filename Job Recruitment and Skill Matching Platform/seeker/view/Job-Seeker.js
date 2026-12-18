@@ -1,5 +1,21 @@
 // ---------- ALL PAGES: login check, name, logout ----------
-// ---------- ALL PAGES: login check, name, logout ----------
+
+function showPassword()
+{
+    var pass = document.getElementById("Password");
+    var confirm = document.getElementById("ConfirmPassword");
+
+    if(pass.type == "password")
+    {
+        pass.type = "text";
+        confirm.type = "text";
+    }
+    else
+    {
+        pass.type = "password";
+        confirm.type = "password";
+    }
+}
 document.getElementById("Degree").addEventListener("change",function(){
   if(this.value=="Other"){
     document.getElementById("Otherdeg").classList.remove("hidden");

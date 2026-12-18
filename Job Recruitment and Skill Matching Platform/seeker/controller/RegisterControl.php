@@ -1,5 +1,5 @@
 <?php
-require_once "db.php";
+ require_once "dbquery.php";
 
 function validateFname($fname)
 {
@@ -149,7 +149,6 @@ $skill = [];
 
 $FnameError = $LnameError = $EmailError = $PhoneError = $LocError = $AboutError = $DegreeError = $InstitutionError = $PassingYearError = $CgpaError = $ExperienceError = $SkillError = $UsernameError = $PasswordError = $ConfirmPasswordError = "";
 $RegisterError="";
-
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
         $fname = trim($_POST["fname"] ?? "");
@@ -200,7 +199,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             $skills = implode(", ", $skill);
 
             // database insert goes here
-             $db=new DataBase();
+            $db=new DataBase();
             if($db->UserExist($username, $email)) 
                 {
                     $UserNameError="User Already Exist";
@@ -213,10 +212,9 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             else{
                 $RegisterError="Registration Failed, Please try again!!!";
                 
-            }
+                }
 
-            header("Location: ../login.html");
-            exit;
+            
         }
     }
 ?>

@@ -1,12 +1,12 @@
 <?php
-class DataBase{
+class Config{
     private $host="localhost";
     private $user="root";
     private $password="";
-    private $database="jrsdb";
+    private $database="JRSDB";
     private $conn;
-    public function _construct(){
-        this->conn=new mysqli($this->host,$this->user,$this->password,$this->database);
+    public function __construct(){
+        $this->conn=new mysqli($this->host,$this->user,$this->password,$this->database);
         if($this->conn->connect_error)
             {
                 die("Connection Failed".$this->conn->connect_error);
@@ -20,7 +20,7 @@ class DataBase{
     public function getConnection(){
         return $this->conn;
     }
-    public function _destruct()
+    public function __destruct()
     {
         if($this->conn)
             {
