@@ -41,7 +41,7 @@ let candidates = [
     }
 ];
 
-let jobs = [
+let jobs = (window.SERVER_JOBS && window.SERVER_JOBS.length) ? window.SERVER_JOBS : [
     {
         id: 1,
         title: "Senior React / Node.js Lead",
@@ -270,7 +270,6 @@ function applyAICriteria(event) {
 }
 
 function handleJobSubmit(event) {
-    event.preventDefault();
 
     const title = document.getElementById("jobTitleInput").value.trim();
     const location = document.getElementById("jobLocationInput").value.trim();
@@ -325,8 +324,9 @@ function handleJobSubmit(event) {
 
     if (!isValid) {
         showNotification("Please fill the box");
-        return;
+        return false;
     }
+    return true;
 
     const dateObj = new Date(deadline);
     const day = String(dateObj.getDate()).padStart(2, '0');
@@ -427,14 +427,14 @@ function editJob(id) {
     document.getElementById("jobDescInput").value = job.description;
 
     editingJobId = id;
+    document.getElementById("jobIdInput").value = id;
     document.getElementById("jobSubmitBtn").innerText = "Update Job Post";
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function deleteJob(id) {
-    jobs = jobs.filter(j => j.id !== id);
-    renderJobsList();
-    showNotification("JOB POST DELETED");
+    document.getElementById("deleteJobInput").value = id;
+    document.getElementById("deleteJobForm").submit();
 }
 
 /* =========================================
