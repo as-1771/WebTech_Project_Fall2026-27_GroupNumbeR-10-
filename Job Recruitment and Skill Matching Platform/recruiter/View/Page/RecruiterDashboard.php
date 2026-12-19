@@ -11,6 +11,8 @@ include "../../Controller/RecruiterDashboardController.php";
     </head>
 <body>
 <script>
+window.SERVER_JOB_MESSAGE = <?php echo json_encode($jobMessage); ?>;
+window.SERVER_JOBS = <?php echo json_encode($serverJobs, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT); ?>;
 window.SERVER_PROFILE = <?php echo json_encode($profileData, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT); ?>;
 </script>
 
@@ -93,22 +95,24 @@ window.SERVER_PROFILE = <?php echo json_encode($profileData, JSON_HEX_TAG|JSON_H
             <h3>Create & Manage Job Vacancies</h3>
             <p class="subtitle">Post new job openings, specify skill requirements, locations, salary, and active vacancies.</p>
 
-            <form id="jobPostForm" onsubmit="handleJobSubmit(event)" novalidate>
+            <form id="jobPostForm" method="post" action="" onsubmit="return handleJobSubmit(event)" novalidate>
+                <input type="hidden" id="jobIdInput" name="jobId" value="0">
+                <p style="text-align:center; color:#15803d; font-weight:600;"><?php echo $jobMessage; ?></p>
                 <div class="form-group">
                     <label for="jobTitleInput">Job Title</label>
-                    <input type="text" id="jobTitleInput" class="form-input" placeholder="e.g. Full Stack Engineer">
+                    <input type="text" id="jobTitleInput" name="jobTitle" class="form-input" placeholder="e.g. Full Stack Engineer">
                     <div id="jobTitleError" class="error-text"></div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="jobLocationInput">Location</label>
-                        <input type="text" id="jobLocationInput" class="form-input" placeholder="e.g. Remote / Dhaka">
+                        <input type="text" id="jobLocationInput" name="jobLocation" class="form-input" placeholder="e.g. Remote / Dhaka">
                         <div id="jobLocationError" class="error-text"></div>
                     </div>
                     <div class="form-group">
                         <label for="jobSalaryInput">Salary Range</label>
-                        <input type="text" id="jobSalaryInput" class="form-input" placeholder="e.g. $1,000 - $1,500">
+                        <input type="text" id="jobSalaryInput" name="jobSalary" class="form-input" placeholder="e.g. $1,000 - $1,500">
                         <div id="jobSalaryError" class="error-text"></div>
                     </div>
                 </div>
@@ -116,12 +120,12 @@ window.SERVER_PROFILE = <?php echo json_encode($profileData, JSON_HEX_TAG|JSON_H
                 <div class="form-row">
                     <div class="form-group">
                         <label for="jobVacancyInput">Vacancy Count</label>
-                        <input type="number" id="jobVacancyInput" class="form-input" placeholder="e.g. 2" min="1">
+                        <input type="number" id="jobVacancyInput" name="jobVacancy" class="form-input" placeholder="e.g. 2" min="1">
                         <div id="jobVacancyError" class="error-text"></div>
                     </div>
                     <div class="form-group">
                         <label for="jobExperienceInput">Experience Required</label>
-                        <input type="text" id="jobExperienceInput" class="form-input" placeholder="e.g. 2 Years or N/A">
+                        <input type="text" id="jobExperienceInput" name="jobExperience" class="form-input" placeholder="e.g. 2 Years or N/A">
                         <div id="jobExperienceError" class="error-text"></div>
                     </div>
                 </div>
@@ -129,7 +133,7 @@ window.SERVER_PROFILE = <?php echo json_encode($profileData, JSON_HEX_TAG|JSON_H
                 <div class="form-row">
                     <div class="form-group">
                         <label for="jobTypeInput">Job Type</label>
-                        <select id="jobTypeInput" class="form-select">
+                        <select id="jobTypeInput" name="jobType" class="form-select">
                             <option value="">Select Job Type</option>
                             <option value="Internship">Internship</option>
                             <option value="Full-Time Job">Full-Time Job</option>
@@ -139,24 +143,24 @@ window.SERVER_PROFILE = <?php echo json_encode($profileData, JSON_HEX_TAG|JSON_H
                     </div>
                     <div class="form-group">
                         <label for="jobDeadlineInput">Deadline (Calendar)</label>
-                        <input type="date" id="jobDeadlineInput" class="form-input">
+                        <input type="date" id="jobDeadlineInput" name="jobDeadline" class="form-input">
                         <div id="jobDeadlineError" class="error-text"></div>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="jobSkillsInput">Required Skills (Comma Separated)</label>
-                    <input type="text" id="jobSkillsInput" class="form-input" placeholder="e.g. React, Node.js, Docker">
+                    <input type="text" id="jobSkillsInput" name="jobSkills" class="form-input" placeholder="e.g. React, Node.js, Docker">
                     <div id="jobSkillsError" class="error-text"></div>
                 </div>
 
                 <div class="form-group">
                     <label for="jobDescInput">Job Description / Info</label>
-                    <textarea id="jobDescInput" class="form-textarea" placeholder="Enter job summary and requirements to show customers..."></textarea>
+                    <textarea id="jobDescInput" name="jobDescription" class="form-textarea" placeholder="Enter job summary and requirements to show customers..."></textarea>
                     <div id="jobDescError" class="error-text"></div>
                 </div>
 
-                <button type="submit" id="jobSubmitBtn" class="btn-submit">Post Job Vacancy</button>
+                <button type="submit" name="postJob" id="jobSubmitBtn" class="btn-submit">Post Job Vacancy</button>
             </form>
         </div>
 
@@ -167,7 +171,8 @@ window.SERVER_PROFILE = <?php echo json_encode($profileData, JSON_HEX_TAG|JSON_H
         </div>
     </div>
 
-    <div id="tab-profile" class="tab-content">
+    <form id="deleteJobForm" method="post" action="" style="display:none;"><input type="hidden" id="deleteJobInput" name="deleteJob" value=""></form>
+        <div id="tab-profile" class="tab-content">
         <div class="job-post-card">
             <h3>Recruiter Profile</h3>
             <p class="subtitle">View and update your registered account information. Click Edit under any field to modify and save.</p>
@@ -222,7 +227,7 @@ let candidates = [
     }
 ];
 
-let jobs = [
+let jobs = (window.SERVER_JOBS && window.SERVER_JOBS.length) ? window.SERVER_JOBS : [
     {
         id: 1,
         title: "Senior React / Node.js Lead",
@@ -451,7 +456,6 @@ function applyAICriteria(event) {
 }
 
 function handleJobSubmit(event) {
-    event.preventDefault();
 
     const title = document.getElementById("jobTitleInput").value.trim();
     const location = document.getElementById("jobLocationInput").value.trim();
@@ -506,8 +510,9 @@ function handleJobSubmit(event) {
 
     if (!isValid) {
         showNotification("Please fill the box");
-        return;
+        return false;
     }
+    return true;
 
     const dateObj = new Date(deadline);
     const day = String(dateObj.getDate()).padStart(2, '0');
@@ -608,14 +613,14 @@ function editJob(id) {
     document.getElementById("jobDescInput").value = job.description;
 
     editingJobId = id;
+    document.getElementById("jobIdInput").value = id;
     document.getElementById("jobSubmitBtn").innerText = "Update Job Post";
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function deleteJob(id) {
-    jobs = jobs.filter(j => j.id !== id);
-    renderJobsList();
-    showNotification("JOB POST DELETED");
+    document.getElementById("deleteJobInput").value = id;
+    document.getElementById("deleteJobForm").submit();
 }
 
 /* =========================================
@@ -750,6 +755,12 @@ function saveProfileField(fieldKey) {
     editingProfileField = null;
     renderProfileSection();
     showNotification("PROFILE UPDATED");
+}
+</script>
+<script>
+if (window.SERVER_JOB_MESSAGE) {
+    document.querySelectorAll('.tab-btn').forEach(function(b){ if(b.getAttribute('onclick') && b.getAttribute('onclick').includes('jobPost')) switchTab('jobPost', b); });
+    showNotification(window.SERVER_JOB_MESSAGE);
 }
 </script>
 </body>
