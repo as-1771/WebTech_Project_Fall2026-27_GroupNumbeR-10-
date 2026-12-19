@@ -76,5 +76,46 @@ class Database{
             }
         return null;
     }
+
+    public function createJob($username, $title, $location, $salary, $vacancy, $experience, $jobType, $deadline, $skills, $description)
+    {
+        $sql = "INSERT INTO jobs (username, title, location, salary, vacancy, experience, job_type, deadline, skills, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssssisssss", $username, $title, $location, $salary, $vacancy, $experience, $jobType, $deadline, $skills, $description);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function getJobsByUsername($username)
+    {
+        $sql = "SELECT id, title, location, salary, vacancy, experience, job_type AS jobType, deadline, skills, description FROM jobs WHERE username = ? ORDER BY id DESC";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $jobs = $result->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return $jobs;
+    }
+    public function updateJob($id, $username, $title, $location, $salary, $vacancy, $experience, $jobType, $deadline, $skills, $description)
+    {
+        $sql = "UPDATE jobs SET title = ?, location = ?, salary = ?, vacancy = ?, experience = ?, job_type = ?, deadline = ?, skills = ?, description = ? WHERE id = ? AND username = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sssisssssis", $title, $location, $salary, $vacancy, $experience, $jobType, $deadline, $skills, $description, $id, $username);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function deleteJob($id, $username)
+    {
+        $sql = "DELETE FROM jobs WHERE id = ? AND username = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("is", $id, $username);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
 }
 ?>
