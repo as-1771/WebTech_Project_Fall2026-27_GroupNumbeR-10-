@@ -30,4 +30,34 @@ try {
         $profileData["username"] = $row["username"] ?? $loggedInUser;
     }
 } catch (Throwable $e) { /* DB theke na pele khali thakbe */ }
+
+$jobMessage = $_SESSION["jobMessage"] ?? "";
+unset($_SESSION["jobMessage"]);
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["postJob"]) && trim($_POST["jobTitle"] ?? "") != "")
+    {
+        $db = new Database();
+        $jobId = (int)($_POST["jobId"] ?? 0);
+        if($jobId > 0)
+            {
+                $success = $db->updateJob($jobId, $loggedInUser, trim($_POST["jobTitle"]), trim($_POST["jobLocation"] ?? ""), trim($_POST["jobSalary"] ?? ""), (int)($_POST["jobVacancy"] ?? 0), trim($_POST["jobExperience"] ?? ""), trim($_POST["jobType"] ?? ""), trim($_POST["jobDeadline"] ?? ""), trim($_POST["jobSkills"] ?? ""), trim($_POST["jobDescription"] ?? ""));
+                $_SESSION["jobMessage"] = $success ? "Job Edited Successfully" : "Job Edit Failed, try again";
+            }
+        else
+            {
+                $success = $db->createJob($loggedInUser, trim($_POST["jobTitle"]), trim($_POST["jobLocation"] ?? ""), trim($_POST["jobSalary"] ?? ""), (int)($_POST["jobVacancy"] ?? 0), trim($_POST["jobExperience"] ?? ""), trim($_POST["jobType"] ?? ""), trim($_POST["jobDeadline"] ?? ""), trim($_POST["jobSkills"] ?? ""), trim($_POST["jobDescription"] ?? ""));
+                $_SESSION["jobMessage"] = $success ? "Job Posted Successfully" : "Job Post Failed, try again";
+            }
+        header("Location: RecruiterDashboard.php");
+        exit();
+    }
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["deleteJob"]))
+    {
+        $db = new Database();
+        $success = $db->deleteJob((int)$_POST["deleteJob"], $loggedInUser);
+        $_SESSION["jobMessage"] = $success ? "Job Deleted Successfully" : "Job Delete Failed, try again";
+        header("Location: RecruiterDashboard.php");
+        exit();
+    }
+$serverJobs = [];
+try { $db = new Database(); $serverJobs = $db->getJobsByUsername($loggedInUser); } catch (Throwable $e) { $serverJobs = []; }
 ?>
