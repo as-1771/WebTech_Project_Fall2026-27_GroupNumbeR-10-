@@ -117,5 +117,32 @@ class Database{
         $stmt->close();
         return $success;
     }
+    public function updateUser($username, $name, $phone, $email, $designation, $newUsername, $password)
+    {
+        if($password != "")
+            {
+                $hashpassword = password_hash($password, PASSWORD_DEFAULT);
+                $sql = "UPDATE users SET name = ?, phone = ?, email = ?, designation = ?, username = ?, password = ? WHERE username = ?";
+                $stmt = $this->conn->prepare($sql);
+                $stmt->bind_param("sssssss", $name, $phone, $email, $designation, $newUsername, $hashpassword, $username);
+            }
+        else
+            {
+                $sql = "UPDATE users SET name = ?, phone = ?, email = ?, designation = ?, username = ? WHERE username = ?";
+                $stmt = $this->conn->prepare($sql);
+                $stmt->bind_param("ssssss", $name, $phone, $email, $designation, $newUsername, $username);
+            }
+        $success = $stmt->execute();
+        $stmt->close();
+        if($success && $newUsername != $username)
+            {
+                $sql = "UPDATE jobs SET username = ? WHERE username = ?";
+                $stmt = $this->conn->prepare($sql);
+                $stmt->bind_param("ss", $newUsername, $username);
+                $stmt->execute();
+                $stmt->close();
+            }
+        return $success;
+    }
 }
 ?>
