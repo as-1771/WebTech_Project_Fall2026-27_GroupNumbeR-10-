@@ -41,7 +41,14 @@ let candidates = [
     }
 ];
 
-let jobs = (window.SERVER_JOBS && window.SERVER_JOBS.length) ? window.SERVER_JOBS : [
+function getServerJobs() {
+    var serverJobs = [];
+    document.querySelectorAll(".server-job").forEach(function(el) {
+        serverJobs.push({id: Number(el.dataset.id), title: el.dataset.title, location: el.dataset.location, salary: el.dataset.salary, vacancy: el.dataset.vacancy, experience: el.dataset.experience, jobType: el.dataset.jobType, deadline: el.dataset.deadline, skills: el.dataset.skills, description: el.dataset.description});
+    });
+    return serverJobs;
+}
+let jobs = getServerJobs().length ? getServerJobs() : [
     {
         id: 1,
         title: "Senior React / Node.js Lead",
@@ -269,6 +276,21 @@ function applyAICriteria(event) {
     switchTab('applicants', document.querySelectorAll('.tab-btn')[0]);
 }
 
+
+function sendJobAjax(formData) {
+    formData.append("ajax", "1");
+    formData.append("postJob", "1");
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "RecruiterDashboard.php", true);
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            sessionStorage.setItem("jobMessage", xhr.responseText);
+            location.reload();
+        }
+    };
+    xhr.send(formData);
+}
+
 function handleJobSubmit(event) {
 
     const title = document.getElementById("jobTitleInput").value.trim();
@@ -326,7 +348,8 @@ function handleJobSubmit(event) {
         showNotification("Please fill the box");
         return false;
     }
-    return true;
+    sendJobAjax(new FormData(document.getElementById("jobPostForm")));
+    return false;
 
     const dateObj = new Date(deadline);
     const day = String(dateObj.getDate()).padStart(2, '0');
@@ -433,8 +456,9 @@ function editJob(id) {
 }
 
 function deleteJob(id) {
-    document.getElementById("deleteJobInput").value = id;
-    document.getElementById("deleteJobForm").submit();
+    var formData = new FormData();
+    formData.append("deleteJob", id);
+    sendJobAjax(formData);
 }
 
 /* =========================================
@@ -452,13 +476,9 @@ function deleteJob(id) {
    Profile Section Display & Per-Field Edit
    ========================================= */
 function getStoredProfile() {
-    const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_PROFILE };
-    try {
-        return { ...DEFAULT_PROFILE, ...JSON.parse(raw) };
-    } catch {
-        return { ...DEFAULT_PROFILE };
-    }
+    var nameEl = document.getElementById("serverProfileName");
+    if (!nameEl) return { ...DEFAULT_PROFILE };
+    return { ...DEFAULT_PROFILE, fullName: nameEl.value, email: document.getElementById("serverProfileEmail").value, phone: document.getElementById("serverProfilePhone").value, designation: document.getElementById("serverProfileDesignation").value, username: document.getElementById("serverProfileUsername").value };
 }
 
 function escapeHtml(text) {
@@ -558,9 +578,47 @@ function saveProfileField(fieldKey) {
 
     const profile = getStoredProfile();
     profile[fieldKey] = newVal;
-    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
 
-    editingProfileField = null;
-    renderProfileSection();
-    showNotification("PROFILE UPDATED");
+    var formData = new FormData();
+    formData.append("updateProfile", "1");
+    formData.append("fullName", profile.fullName);
+    formData.append("email", profile.email);
+    formData.append("phone", profile.phone);
+    formData.append("designation", profile.designation);
+    formData.append("username", profile.username);
+    formData.append("password", fieldKey === "password" ? newVal : "");
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "RecruiterDashboard.php", true);
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            document.getElementById("serverProfileName").value = profile.fullName;
+            document.getElementById("serverProfileEmail").value = profile.email;
+            document.getElementById("serverProfilePhone").value = profile.phone;
+            document.getElementById("serverProfileDesignation").value = profile.designation;
+            document.getElementById("serverProfileUsername").value = profile.username;
+            editingProfileField = null;
+            renderProfileSection();
+            showNotification(xhr.responseText);
+        }
+    };
+    xhr.send(formData);
+}
+// Dashboard er sob button/form er kaj ekhan theke connect kora
+document.querySelectorAll(".tab-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() { switchTab(btn.dataset.tab, btn); });
+});
+document.querySelectorAll(".filter-pill").forEach(function(btn) {
+    btn.addEventListener("click", function() { filterCandidates(btn.dataset.filter, btn); });
+});
+var sortSelect = document.getElementById("sortSelect");
+if (sortSelect) sortSelect.addEventListener("change", sortCandidates);
+var aiForm = document.getElementById("aiCriteriaForm");
+if (aiForm) aiForm.addEventListener("submit", applyAICriteria);
+var jobForm = document.getElementById("jobPostForm");
+if (jobForm) jobForm.addEventListener("submit", function(event) { event.preventDefault(); handleJobSubmit(event); });
+var jobMessage = document.getElementById("serverJobMessage").value || sessionStorage.getItem("jobMessage") || "";
+sessionStorage.removeItem("jobMessage");
+if (jobMessage) {
+    document.querySelectorAll(".tab-btn").forEach(function(btn) { if (btn.dataset.tab == "jobPost") switchTab("jobPost", btn); });
+    showNotification(jobMessage);
 }

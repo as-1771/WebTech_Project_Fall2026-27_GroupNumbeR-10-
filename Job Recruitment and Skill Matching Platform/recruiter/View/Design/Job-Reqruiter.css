@@ -9,7 +9,7 @@ body {
     background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 50%, #f3e8ff 100%);
     background-attachment: fixed;
     color: #1e293b;
-    padding: 40px 15px;
+    padding: 20px;
     display: flex;
     justify-content: center;
     min-height: 100vh;
@@ -19,7 +19,8 @@ body {
     background-color: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
     width: 100%;
-    max-width: 680px;
+    max-width: 100%;
+    min-height: calc(100vh - 40px);
     border-radius: 24px;
     padding: 28px;
     box-shadow: 0 20px 35px -10px rgba(37, 99, 235, 0.1), 0 10px 15px -5px rgba(0, 0, 0, 0.04);
