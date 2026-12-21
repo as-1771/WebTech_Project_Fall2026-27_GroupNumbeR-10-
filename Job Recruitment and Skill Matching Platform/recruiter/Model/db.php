@@ -4,7 +4,7 @@ class Database{
     private $user = "root";
     private $pass = "";
     // TOR DB ER NAM EKHANE BOSAO - sir er ta chilo "section_t"
-    private $dbname = "recruiter_db";
+    private $dbname = "jrsdb";
 
     private $conn;
     public function __construct()
@@ -26,7 +26,7 @@ class Database{
 
     public function userExist($username, $email)
     {
-        $sql = "SELECT id  FROM users WHERE username = ? OR email = ?";
+        $sql = "SELECT id  FROM recruiter_users WHERE username = ? OR email = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("ss", $username, $email);
         $stmt->execute();
@@ -40,7 +40,7 @@ class Database{
     public function createuser($name, $phone, $email, $designation, $username, $password)
     {
         $hashpassword = password_hash($password, PASSWORD_DEFAULT);
-        $sql = "INSERT INTO users (name, phone, email, designation, username, password) VALUES (?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO recruiter_users (name, phone, email, designation, username, password) VALUES (?, ?, ?, ?, ?, ?)";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("ssssss", $name, $phone, $email, $designation, $username, $hashpassword);
         $success = $stmt->execute();
@@ -51,7 +51,7 @@ class Database{
 
     public function getUserByUsername($UserName)
     {
-        $sql = "SELECT id, name, phone, email, designation, username FROM users WHERE username = ?";
+        $sql = "SELECT id, name, phone, email, designation, username FROM recruiter_users WHERE username = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s", $UserName);
         $stmt->execute();
@@ -63,7 +63,7 @@ class Database{
 
     public function loginUser($UserName, $Password)
     {
-        $sql = "SELECT id, name, phone, email, designation, username, password FROM users WHERE username = ?";
+        $sql = "SELECT id, name, phone, email, designation, username, password FROM recruiter_users WHERE username = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s",$UserName);
         $stmt->execute();
@@ -79,7 +79,7 @@ class Database{
 
     public function createJob($username, $title, $location, $salary, $vacancy, $experience, $jobType, $deadline, $skills, $description)
     {
-        $sql = "INSERT INTO jobs (username, title, location, salary, vacancy, experience, job_type, deadline, skills, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO recruiter_jobs (username, title, location, salary, vacancy, experience, job_type, deadline, skills, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("ssssisssss", $username, $title, $location, $salary, $vacancy, $experience, $jobType, $deadline, $skills, $description);
         $success = $stmt->execute();
@@ -89,7 +89,7 @@ class Database{
 
     public function getJobsByUsername($username)
     {
-        $sql = "SELECT id, title, location, salary, vacancy, experience, job_type AS jobType, deadline, skills, description FROM jobs WHERE username = ? ORDER BY id DESC";
+        $sql = "SELECT id, title, location, salary, vacancy, experience, job_type AS jobType, deadline, skills, description FROM recruiter_jobs WHERE username = ? ORDER BY id DESC";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s", $username);
         $stmt->execute();
@@ -100,7 +100,7 @@ class Database{
     }
     public function updateJob($id, $username, $title, $location, $salary, $vacancy, $experience, $jobType, $deadline, $skills, $description)
     {
-        $sql = "UPDATE jobs SET title = ?, location = ?, salary = ?, vacancy = ?, experience = ?, job_type = ?, deadline = ?, skills = ?, description = ? WHERE id = ? AND username = ?";
+        $sql = "UPDATE recruiter_jobs SET title = ?, location = ?, salary = ?, vacancy = ?, experience = ?, job_type = ?, deadline = ?, skills = ?, description = ? WHERE id = ? AND username = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("sssisssssis", $title, $location, $salary, $vacancy, $experience, $jobType, $deadline, $skills, $description, $id, $username);
         $success = $stmt->execute();
@@ -110,7 +110,7 @@ class Database{
 
     public function deleteJob($id, $username)
     {
-        $sql = "DELETE FROM jobs WHERE id = ? AND username = ?";
+        $sql = "DELETE FROM recruiter_jobs WHERE id = ? AND username = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("is", $id, $username);
         $success = $stmt->execute();
@@ -122,13 +122,13 @@ class Database{
         if($password != "")
             {
                 $hashpassword = password_hash($password, PASSWORD_DEFAULT);
-                $sql = "UPDATE users SET name = ?, phone = ?, email = ?, designation = ?, username = ?, password = ? WHERE username = ?";
+                $sql = "UPDATE recruiter_users SET name = ?, phone = ?, email = ?, designation = ?, username = ?, password = ? WHERE username = ?";
                 $stmt = $this->conn->prepare($sql);
                 $stmt->bind_param("sssssss", $name, $phone, $email, $designation, $newUsername, $hashpassword, $username);
             }
         else
             {
-                $sql = "UPDATE users SET name = ?, phone = ?, email = ?, designation = ?, username = ? WHERE username = ?";
+                $sql = "UPDATE recruiter_users SET name = ?, phone = ?, email = ?, designation = ?, username = ? WHERE username = ?";
                 $stmt = $this->conn->prepare($sql);
                 $stmt->bind_param("ssssss", $name, $phone, $email, $designation, $newUsername, $username);
             }
@@ -136,7 +136,7 @@ class Database{
         $stmt->close();
         if($success && $newUsername != $username)
             {
-                $sql = "UPDATE jobs SET username = ? WHERE username = ?";
+                $sql = "UPDATE recruiter_jobs SET username = ? WHERE username = ?";
                 $stmt = $this->conn->prepare($sql);
                 $stmt->bind_param("ss", $newUsername, $username);
                 $stmt->execute();
