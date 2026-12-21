@@ -8,6 +8,11 @@ $PassError = "";
 $LoginError = "";
 $RememberChecked = false;
 
+if (isset($_COOKIE["remember_user"])) {
+    $Username = $_COOKIE["remember_user"];
+    $RememberChecked = true;
+}
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $Username = trim($_POST["Username"] ?? "");
     $Password = $_POST["Password"] ?? "";
@@ -26,6 +31,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if ($user) {
             $_SESSION["admin_username"] = $user["username"];
+
+            if ($RememberChecked) {
+                setcookie("remember_user", $user["username"], time() + (86400 * 30), "/");
+            } else {
+                setcookie("remember_user", "", time() - 3600, "/");
+            }
+
             header("Location: Dashboard.php");
             exit();
         } else {
@@ -33,3 +45,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 }
+?>
