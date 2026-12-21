@@ -195,7 +195,7 @@
                 </div>
             </fieldset>
 
-            <fieldset id="reports" class="tab-content" style="display: none;">
+            <fieldset id="reports" class="tab-content">
                 <legend> User Reports & Safety Flags </legend>
                 <table class="data-table">
                     <tr>
@@ -205,8 +205,8 @@
                         <th>Status</th>
                         <th>Resolution Action</th>
                     </tr>
-                    <tr style="cursor: pointer;" class="report-row" data-report-id="REP-001">
-                        <td><a href="#" style="color: #2563eb; font-weight: bold;">REP-001</a></td>
+                    <tr class="report-row" data-report-id="REP-001">
+                        <td><a href="#" class="report-id-text">REP-001</a></td>
                         <td><strong>Job Post #JOB-502</strong></td>
                         <td>Inaccurate Job Requirements Offered</td>
                         <td><span class="badge-pending">Open Report</span></td>
@@ -214,13 +214,13 @@
                     </tr>
                 </table>
                 <br>
-                <div id="reportDetailsBox" style="display: none; background-color: #f8fafc; border: 2px dashed #ef4444; border-radius: 8px; padding: 15px; margin-top: 10px;">
-                    <h3 id="reportDetailTitle" style="margin-top: 0; color: #991b1b; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px;">Report Investigation Details</h3>
+                <div id="reportDetailsBox" class="report-details-box">
+                    <h3 id="reportDetailTitle" class="report-detail-title">Report Investigation Details</h3>
                     <div id="reportDetailContent"></div>
                 </div>
             </fieldset>
 
-            <fieldset id="skills" class="tab-content" style="display: none;">
+            <fieldset id="skills" class="tab-content">
                 <legend> AI Skill Matching Tag Engine </legend>
                 <form id="skillForm">
                     <table>
@@ -236,7 +236,7 @@
                 </form>
             </fieldset>
 
-            <fieldset id="account" class="tab-content" style="display: none;">
+            <fieldset id="account" class="tab-content">
                 <legend> Admin Account Profile & Settings </legend>
                 <form id="profileForm" method="POST" action="" autocomplete="off">
                     <input type="hidden" name="old_username" value="<?php echo $admin_profile['username'] ?? ''; ?>">
@@ -272,16 +272,16 @@
                             <td><label for="profilePassword">Password:</label></td>
                             <td>
                                 <input type="password" id="profilePassword" name="profilePassword" placeholder="New password (leave blank to keep old)" autocomplete="new-password" disabled>
-                                <div style="margin-top: 5px;">
-                                    <input type="checkbox" id="toggleProfilePass" style="margin-left: 0;">
+                                <div class="show-pass-box">
+                                    <input type="checkbox" id="toggleProfilePass" class="checkbox-no-margin">
                                     <label for="toggleProfilePass">Show Password</label>
                                 </div>
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2" style="text-align: center; padding-top: 15px;">
+                            <td colspan="2" class="profile-btn-box">
                                 <button type="button" class="btn-action-small" id="editProfileBtn">Edit Profile</button>
-                                <button type="submit" class="btn-action-small" id="saveProfileBtn" name="update_profile" style="display: none; background-color: #10b981;">Save Changes</button>
+                                <button type="submit" class="btn-action-small btn-save" id="saveProfileBtn" name="update_profile">Save Changes</button>
                             </td>
                         </tr>
                     </table>
