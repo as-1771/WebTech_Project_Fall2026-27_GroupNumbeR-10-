@@ -3,14 +3,17 @@ console.log("Admin Registration & Dashboard JS Loaded");
 document.addEventListener("DOMContentLoaded", function () 
 {
                 let ctx = document.getElementById('growthChart');
-    if (ctx && typeof Chart !== "undefined") {
+    if (ctx && typeof Chart !== "undefined") 
+        {
         let totalUserCount = parseInt(document.getElementById('total_user_count').value) || 0;
         let totalJobCount = parseInt(document.getElementById('total_job_count').value) || 0;
         let totalSeekerCount = parseInt(document.getElementById('total_seeker_count').value) || 0;
 
-        new Chart(ctx.getContext('2d'), {
+        new Chart(ctx.getContext('2d'), 
+        {
             type: 'bar',
-            data: {
+            data: 
+            {
                 labels: ['Current'],
                 datasets: [
                     {
@@ -36,29 +39,37 @@ document.addEventListener("DOMContentLoaded", function ()
                     }
                 ]
             },
-            options: {
+            options: 
+            {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: {
-                    legend: {
+                plugins: 
+                {
+                    legend: 
+                    {
                         position: 'top'
                     }
                 },
-                scales: {
+                scales:
+                 {
                     x: {
-                        title: {
+                        title: 
+                        {
                             display: true,
                             text: 'Category'
                         }
                     },
-                    y: {
+                    y: 
+                    {
                         beginAtZero: true,
                         grace: '10%',
-                        title: {
+                        title: 
+                        {
                             display: true,
                             text: 'Total Count'
                         },
-                        ticks: {
+                        ticks: 
+                        {
                             stepSize: 1,
                             precision: 0
                         }
@@ -158,10 +169,10 @@ document.addEventListener("DOMContentLoaded", function ()
         jobTypeFilter.addEventListener("change", filterJobTable);
     }
 
-    let userRows = document.querySelectorAll(".user-row");
+        let userRows = document.querySelectorAll(".user-row");
     userRows.forEach(function (row) {
         row.addEventListener("click", function () {
-            showUserDetails(row.getAttribute("data-user-id"));
+            showUserDetails(row);
         });
     });
 
@@ -184,6 +195,18 @@ document.addEventListener("DOMContentLoaded", function ()
         button.addEventListener("click", function (event) {
             event.stopPropagation();
             alert(button.getAttribute("data-action-message"));
+        });
+    });
+
+    let removeUserButtons = document.querySelectorAll(".remove-user-btn");
+    removeUserButtons.forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            event.stopPropagation();
+            let userName = button.getAttribute("data-user-name");
+            let confirmRemove = confirm("Are you sure you want to remove " + userName + "? This cannot be undone.");
+            if (!confirmRemove) {
+                event.preventDefault();
+            }
         });
     });
 
@@ -283,11 +306,14 @@ function validateNewEmployer() {
 function filterUserTable() {
     let filterValue = document.getElementById("roleFilter").value;
     let tableRows = document.querySelectorAll("#userTable tbody tr");
+    let serial = 1;
 
     tableRows.forEach(function (row) {
         let userRole = row.getAttribute("data-role");
         if (filterValue === "All" || userRole === filterValue) {
             row.style.display = "";
+            row.querySelector(".user-id-text").innerHTML = "USR-" + serial;
+            serial++;
         } else {
             row.style.display = "none";
         }
@@ -352,7 +378,7 @@ function showSection(sectionId, element) {
     }
 }
 
-function showUserDetails(userId) {
+function showUserDetails(row) {
     let box = document.getElementById("userDetailsBox");
     let title = document.getElementById("detailTitle");
     let content = document.getElementById("detailContent");
@@ -361,49 +387,42 @@ function showUserDetails(userId) {
 
     box.style.display = "block";
 
-    if (userId === 'USR-101') {
-        title.innerHTML = "User Profile: Shaharia Rahman Tanim (Job Seeker)";
+    let role = row.getAttribute("data-role");
+    let name = row.getAttribute("data-name");
+
+    title.innerHTML = "User Profile: " + name + " (" + role + ")";
+
+    if (role === "Job Seeker") {
         content.innerHTML = `
             <table>
                 <tr>
-                    <td width="30%"><strong>Primary Expertise:</strong> Software Engineering / C++ Graphics</td>
-                    <td width="30%"><strong>AI Skill Match Score:</strong> <span style="color: green; font-weight: bold;">96%</span></td>
-                    <td width="40%"><strong>Applied Jobs:</strong> 8 Applications Submitted</td>
+                    <td width="33%"><strong>Email:</strong> ${row.getAttribute("data-email")}</td>
+                    <td width="33%"><strong>Phone:</strong> ${row.getAttribute("data-phone")}</td>
+                    <td width="34%"><strong>Location:</strong> ${row.getAttribute("data-location")}</td>
                 </tr>
                 <tr>
-                    <td><strong>Education & Degree:</strong> B.Sc. in Computer Science</td>
-                    <td><strong>Verified Resume:</strong> <a href="javascript:void(0)">Tanim_CV_2026.pdf</a></td>
-                    <td><strong>Member Since:</strong> October 2026</td>
+                    <td><strong>Degree:</strong> ${row.getAttribute("data-degree")}</td>
+                    <td><strong>Institution:</strong> ${row.getAttribute("data-institution")}</td>
+                    <td><strong>Passing Year:</strong> ${row.getAttribute("data-passing-year")}</td>
                 </tr>
                 <tr>
-                    <td colspan="3">
-                        <strong>AI Recommended Tags:</strong> 
-                        <span class="badge-active">C++</span> 
-                        <span class="badge-active">OpenGL</span> 
-                        <span class="badge-active">Git Workflow</span>
-                        <span class="badge-active">JavaScript</span>
-                    </td>
+                    <td><strong>CGPA:</strong> ${row.getAttribute("data-cgpa")}</td>
+                    <td><strong>Experience:</strong> ${row.getAttribute("data-experience")}</td>
+                    <td><strong>Skills:</strong> ${row.getAttribute("data-skills")}</td>
+                </tr>
+                <tr>
+                    <td colspan="2"><strong>About:</strong> ${row.getAttribute("data-about")}</td>
+                    <td><strong>Member Since:</strong> ${row.getAttribute("data-created-at")}</td>
                 </tr>
             </table>
         `;
     } else {
-        title.innerHTML = "Company Profile: Employer Account (" + userId + ")";
         content.innerHTML = `
             <table>
                 <tr>
-                    <td width="30%"><strong>Company Type:</strong> Corporate Partner / Enterprise</td>
-                    <td width="30%"><strong>Company Reg. No:</strong> REG-BD-88412</td>
-                    <td width="40%"><strong>Active Job Postings:</strong> 2 Vacancies Listed</td>
-                </tr>
-                <tr>
-                    <td><strong>Verification Documents:</strong> Trade License Verified</td>
-                    <td><strong>Platform Trust Score:</strong> <span style="color: green; font-weight: bold;">92%</span></td>
-                    <td><strong>Status:</strong> Active Partner</td>
-                </tr>
-                <tr>
-                    <td colspan="3">
-                        <strong>Recruitment Focus:</strong> Software Engineers, Tech Interns & Specialists
-                    </td>
+                    <td width="33%"><strong>Email:</strong> ${row.getAttribute("data-email")}</td>
+                    <td width="33%"><strong>Phone:</strong> ${row.getAttribute("data-phone")}</td>
+                    <td width="34%"><strong>Designation:</strong> ${row.getAttribute("data-designation")}</td>
                 </tr>
             </table>
         `;

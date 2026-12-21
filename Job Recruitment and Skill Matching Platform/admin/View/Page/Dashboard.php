@@ -33,40 +33,40 @@
 
             <fieldset id="overview" class="tab-content active-section">
                 <legend> Platform Metrics & AI Performance </legend>
-                                <table>
+                <table>
                     <tr>
                         <td width="20%">
-                            <div class="card-box" style="border-top: 4px solid #3b82f6;">
+                            <div class="card-box card-blue">
                                 Total Registered Users<br><h2><?php echo $total_user_count; ?></h2>
                             </div>
                         </td>
                         <td width="20%">
-                            <div class="card-box" style="border-top: 4px solid #10b981;">
+                            <div class="card-box card-green">
                                 Active Job Postings<br><h2><?php echo $total_job_count; ?></h2>
                             </div>
                         </td>
                         <td width="20%">
-                            <div class="card-box" style="border-top: 4px solid #ef4444;">
-                                Total Recruiters<br><h2 style="color:#ef4444;"><?php echo $total_recruiter_count; ?></h2>
+                            <div class="card-box card-red">
+                                Total Recruiters<br><h2><?php echo $total_recruiter_count; ?></h2>
                             </div>
                         </td>
                         <td width="20%">
-                            <div class="card-box" style="border-top: 4px solid #f59e0b;">
-                                Total Job Seeker<br><h2 style="color:#f59e0b;"><?php echo $total_seeker_count; ?></h2>
+                            <div class="card-box card-orange">
+                                Total Job Seeker<br><h2><?php echo $total_seeker_count; ?></h2>
                             </div>
                         </td>
                         <td width="20%">
-                            <div class="card-box" style="border-top: 4px solid #8b5cf6;">
-                                Total Admins<br><h2 style="color:#8b5cf6;"><?php echo $total_admin_count; ?></h2>
+                            <div class="card-box card-purple">
+                                Total Admins<br><h2><?php echo $total_admin_count; ?></h2>
                             </div>
                         </td>
                     </tr>
                 </table>
                 <br>
-                <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; margin-top: 10px;">
-                    <h3 style="margin-top: 0; color: #1e3a8a; font-size: 16px;">Platform Monthly Growth Analytics (2026)</h3>
-                    <div style="width: 100%; height: 300px;">
-                                                <input type="hidden" id="total_user_count" value="<?php echo $total_user_count; ?>">
+                <div class="chart-box">
+                    <h3 class="chart-title">Platform Monthly Growth Analytics (2026)</h3>
+                    <div class="chart-area">
+                        <input type="hidden" id="total_user_count" value="<?php echo $total_user_count; ?>">
                         <input type="hidden" id="total_job_count" value="<?php echo $total_job_count; ?>">
                         <input type="hidden" id="total_seeker_count" value="<?php echo $total_seeker_count; ?>">
                         <canvas id="growthChart"></canvas>
@@ -74,11 +74,11 @@
                 </div>
             </fieldset>
 
-            <fieldset id="users" class="tab-content" style="display: none;">
+            <fieldset id="users" class="tab-content">
                 <legend> User Accounts Control </legend>
-                <div style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
-                    <label for="roleFilter" style="font-weight: bold; color: #1e3a8a;">Filter by Role:</label>
-                    <select id="roleFilter" style="width: 220px; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                <div class="filter-box">
+                    <label for="roleFilter" class="filter-label">Filter by Role:</label>
+                    <select id="roleFilter" class="filter-select">
                         <option value="All">All Roles</option>
                         <option value="Job Seeker">Job Seeker</option>
                         <option value="Employer">Employer</option>
@@ -96,27 +96,43 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr style="cursor: pointer;" class="user-row" data-user-id="USR-101" data-role="Job Seeker">
-                            <td><a href="#" style="color: #2563eb; font-weight: bold;">USR-101</a></td>
-                            <td><strong>Shaharia Rahman Tanim</strong></td>
-                            <td>Job Seeker</td>
-                            <td>tanim@example.com</td>
+                        <?php $serial = 1; ?>
+                        <?php foreach ($all_users as $user) { ?>
+                        <tr class="user-row" data-role="<?php echo htmlspecialchars($user['role']); ?>"
+                            data-name="<?php echo htmlspecialchars($user['name']); ?>"
+                            data-email="<?php echo htmlspecialchars($user['email']); ?>"
+                            data-phone="<?php echo htmlspecialchars($user['phone']); ?>"
+                            data-location="<?php echo htmlspecialchars($user['location'] ?? ''); ?>"
+                            data-about="<?php echo htmlspecialchars($user['about'] ?? ''); ?>"
+                            data-degree="<?php echo htmlspecialchars($user['degree'] ?? ''); ?>"
+                            data-institution="<?php echo htmlspecialchars($user['institution'] ?? ''); ?>"
+                            data-passing-year="<?php echo htmlspecialchars($user['passing_year'] ?? ''); ?>"
+                            data-cgpa="<?php echo htmlspecialchars($user['cgpa'] ?? ''); ?>"
+                            data-experience="<?php echo htmlspecialchars($user['experience'] ?? ''); ?>"
+                            data-skills="<?php echo htmlspecialchars($user['skills'] ?? ''); ?>"
+                            data-created-at="<?php echo htmlspecialchars($user['created_at'] ?? ''); ?>"
+                            data-designation="<?php echo htmlspecialchars($user['designation'] ?? ''); ?>">
+                            <td><a href="#" class="user-id-text">USR-<?php echo $serial; ?></a></td>
+                            <td><strong><?php echo htmlspecialchars($user['name']); ?></strong></td>
+                            <td><?php echo htmlspecialchars($user['role']); ?></td>
+                            <td><?php echo htmlspecialchars($user['email']); ?></td>
                             <td><span class="badge-active">Active</span></td>
-                            <td><button class="btn-action-small btn-danger action-btn" data-action-message="User Account Suspended">Suspend</button></td>
+                            <td>
+                                <form method="POST" action="">
+                                    <input type="hidden" name="remove_id" value="<?php echo $user['id']; ?>">
+                                    <input type="hidden" name="remove_role" value="<?php echo htmlspecialchars($user['role']); ?>">
+                                    <input type="hidden" name="remove_username" value="<?php echo htmlspecialchars($user['username']); ?>">
+                                    <button type="submit" name="remove_user" class="btn-action-small btn-danger remove-user-btn" data-user-name="<?php echo htmlspecialchars($user['name']); ?>">Remove</button>
+                                </form>
+                            </td>
                         </tr>
-                        <tr style="cursor: pointer;" class="user-row" data-user-id="USR-102" data-role="Employer">
-                            <td><a href="#" style="color: #2563eb; font-weight: bold;">USR-102</a></td>
-                            <td><strong>TechCorp Solutions</strong></td>
-                            <td>Employer</td>
-                            <td>hr@techcorp.com</td>
-                            <td><span class="badge-pending">Pending</span></td>
-                            <td><button class="btn-action-small action-btn" data-action-message="Employer Account Approved">Approve</button></td>
-                        </tr>
+                        <?php $serial++; ?>
+                        <?php } ?>
                     </tbody>
                 </table>
                 <br>
-                <div id="userDetailsBox" style="display: none; background-color: #f8fafc; border: 2px dashed #3b82f6; border-radius: 8px; padding: 15px; margin-top: 10px;">
-                    <h3 id="detailTitle" style="margin-top: 0; color: #1e3a8a; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px;">User Profile Details</h3>
+                <div id="userDetailsBox" class="user-details-box">
+                    <h3 id="detailTitle" class="detail-title">User Profile Details</h3>
                     <div id="detailContent"></div>
                 </div>
             </fieldset>

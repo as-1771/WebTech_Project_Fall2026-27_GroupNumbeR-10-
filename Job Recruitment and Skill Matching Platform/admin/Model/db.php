@@ -82,6 +82,54 @@ class Database{
         return $row["total_count"];
     }
 
+    public function getAllSeekers()
+    {
+        $sql = "SELECT id, fname, lname, email, phone, location, about, degree, institution, passing_year, cgpa, experience, skills, created_at FROM seeker_usertb ORDER BY id ASC";
+        $result = $this->conn->query($sql);
+        $users = array();
+        while ($row = $result->fetch_assoc()) {
+            $users[] = $row;
+        }
+        return $users;
+    }
+
+    public function getAllRecruiters()
+    {
+        $sql = "SELECT id, name, phone, email, designation, username FROM recruiter_users ORDER BY id ASC";
+        $result = $this->conn->query($sql);
+        $users = array();
+        while ($row = $result->fetch_assoc()) {
+            $users[] = $row;
+        }
+        return $users;
+    }
+
+    public function deleteSeeker($id)
+    {
+        $sql = "DELETE FROM seeker_usertb WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function deleteRecruiter($id, $username)
+    {
+        $sql = "DELETE FROM recruiter_jobs WHERE username = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $stmt->close();
+
+        $sql = "DELETE FROM recruiter_users WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
     public function updateAdminProfile($old_username, $name, $phone, $email, $gender, $username, $password)
     {
         if ($password == "") {

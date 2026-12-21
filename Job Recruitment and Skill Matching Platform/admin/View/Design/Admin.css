@@ -12,13 +12,11 @@ body{
     padding: 0;
 }
 
-/* Flexbox Layout for Dashboard Sidebar & Main View */
 .dashboard-layout {
     display: flex;
     min-height: 100vh;
 }
 
-/* Left Vertical Sidebar Styling */
 .sidebar {
     width: 250px;
     background-color: #0f172a;
@@ -74,7 +72,6 @@ body{
     color: #ffffff !important;
 }
 
-/* Right Main Content Area */
 .main-content {
     flex-grow: 1;
     padding: 25px;
@@ -124,7 +121,6 @@ legend{
     font-size: 17px;
 }
 
-/* Card Box Layout */
 .card-box{
     background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
     border: 1px solid #e2e8f0;
@@ -141,7 +137,57 @@ legend{
     color: #1e293b;
 }
 
-/* Table Styling */
+.card-blue{
+    border-top: 4px solid #3b82f6;
+}
+
+.card-green{
+    border-top: 4px solid #10b981;
+}
+
+.card-red{
+    border-top: 4px solid #ef4444;
+}
+
+.card-red h2{
+    color: #ef4444;
+}
+
+.card-orange{
+    border-top: 4px solid #f59e0b;
+}
+
+.card-orange h2{
+    color: #f59e0b;
+}
+
+.card-purple{
+    border-top: 4px solid #8b5cf6;
+}
+
+.card-purple h2{
+    color: #8b5cf6;
+}
+
+.chart-box{
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+.chart-title{
+    margin-top: 0;
+    color: #1e3a8a;
+    font-size: 16px;
+}
+
+.chart-area{
+    width: 100%;
+    height: 300px;
+}
+
 table{
     width: 100%;
     border-collapse: collapse;
@@ -170,7 +216,6 @@ th{
     background-color: #f8fafc;
 }
 
-/* Status Badges */
 .badge-active {
     background-color: #dcfce7;
     color: #15803d;
@@ -187,7 +232,6 @@ th{
     font-size: 13px;
 }
 
-/* Form Controls */
 input[type="text"],
 input[type="number"],
 input[type="email"],
@@ -215,7 +259,6 @@ input[type="checkbox"]{
     accent-color: #2563eb;
 }
 
-/* Buttons */
 input[type="submit"],
 input[type="reset"],
 .btn-action{
@@ -265,4 +308,56 @@ input[type="reset"],
 
 .btn-danger:hover {
     background-color: #dc2626;
+}
+
+.tab-content {
+    display: none;
+}
+
+.active-section {
+    display: block;
+}
+
+.filter-box {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-label {
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.filter-select {
+    width: 220px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+}
+
+.user-row {
+    cursor: pointer;
+}
+
+.user-id-text {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.user-details-box {
+    display: none;
+    background-color: #f8fafc;
+    border: 2px dashed #3b82f6;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.detail-title {
+    margin-top: 0;
+    color: #1e3a8a;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 5px;
 }
