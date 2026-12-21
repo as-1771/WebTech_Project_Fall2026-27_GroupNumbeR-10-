@@ -386,3 +386,89 @@ input[type="reset"],
     border-bottom: 1px solid #cbd5e1;
     padding-bottom: 5px;
 }
+
+.report-row {
+    cursor: pointer;
+}
+
+.report-id-text {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.report-details-box {
+    display: none;
+    background-color: #f8fafc;
+    border: 2px dashed #ef4444;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.report-detail-title {
+    margin-top: 0;
+    color: #991b1b;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 5px;
+}
+
+.show-pass-box {
+    margin-top: 5px;
+}
+
+.checkbox-no-margin {
+    margin-left: 0;
+}
+
+.profile-btn-box {
+    text-align: center;
+    padding-top: 15px;
+}
+
+.btn-save {
+    display: none;
+    background-color: #10b981;
+}
+
+.login-container {
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.register-container {
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+.error-text {
+    color: red;
+}
+
+.error-center {
+    color: red;
+    text-align: center;
+}
+
+.remember-box {
+    text-align: left;
+}
+
+.btn-center {
+    text-align: center;
+}
+
+.auth-link-text {
+    text-align: center;
+    color: #1e293b;
+}
+
+.auth-link {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.pass-hint {
+    font-size: 13px;
+    color: #475569;
+    margin-top: 4px;
+}
