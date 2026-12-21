@@ -7,7 +7,8 @@ $database = new Database();
 $total_admin_count = $database->getTotalCount("admin_users");
 $total_recruiter_count = $database->getTotalCount("recruiter_users");
 $total_job_count = $database->getTotalCount("recruiter_jobs");
-$total_user_count = $total_recruiter_count;
+$total_seeker_count = $database->getTotalCount("seeker_usertb");
+$total_user_count = $total_recruiter_count + $total_seeker_count;
 
 $admin_profile = null;
 if (isset($_SESSION["admin_username"])) {

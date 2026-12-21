@@ -7,7 +7,7 @@
     <link rel="Stylesheet" href="../Design/Admin.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="../Admin.js" defer></script>
-    <title>SaaS Admin Control Dashboard</title>
+    <title>Admin Control Dashboard</title>
 </head>
 <body>
     <div class="dashboard-layout">
@@ -33,30 +33,31 @@
 
             <fieldset id="overview" class="tab-content active-section">
                 <legend> Platform Metrics & AI Performance </legend>
-                <table>
+                                <table>
                     <tr>
-                        <td width="25%">
+                        <td width="20%">
                             <div class="card-box" style="border-top: 4px solid #3b82f6;">
                                 Total Registered Users<br><h2><?php echo $total_user_count; ?></h2>
-                                <small style="color: #10b981;">Recruiter Accounts</small>
                             </div>
                         </td>
-                        <td width="25%">
+                        <td width="20%">
                             <div class="card-box" style="border-top: 4px solid #10b981;">
                                 Active Job Postings<br><h2><?php echo $total_job_count; ?></h2>
-                                <small style="color: #10b981;">From recruiter_jobs</small>
                             </div>
                         </td>
-                        <td width="25%">
+                        <td width="20%">
                             <div class="card-box" style="border-top: 4px solid #ef4444;">
                                 Total Recruiters<br><h2 style="color:#ef4444;"><?php echo $total_recruiter_count; ?></h2>
-                                <small style="color: #ef4444;">Registered Employers</small>
                             </div>
                         </td>
-                        <td width="25%">
+                        <td width="20%">
+                            <div class="card-box" style="border-top: 4px solid #f59e0b;">
+                                Total Job Seeker<br><h2 style="color:#f59e0b;"><?php echo $total_seeker_count; ?></h2>
+                            </div>
+                        </td>
+                        <td width="20%">
                             <div class="card-box" style="border-top: 4px solid #8b5cf6;">
                                 Total Admins<br><h2 style="color:#8b5cf6;"><?php echo $total_admin_count; ?></h2>
-                                <small style="color: #8b5cf6;">Admin Accounts</small>
                             </div>
                         </td>
                     </tr>
@@ -65,8 +66,9 @@
                 <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; margin-top: 10px;">
                     <h3 style="margin-top: 0; color: #1e3a8a; font-size: 16px;">Platform Monthly Growth Analytics (2026)</h3>
                     <div style="width: 100%; height: 300px;">
-                        <input type="hidden" id="total_user_count" value="<?php echo $total_user_count; ?>">
+                                                <input type="hidden" id="total_user_count" value="<?php echo $total_user_count; ?>">
                         <input type="hidden" id="total_job_count" value="<?php echo $total_job_count; ?>">
+                        <input type="hidden" id="total_seeker_count" value="<?php echo $total_seeker_count; ?>">
                         <canvas id="growthChart"></canvas>
                     </div>
                 </div>

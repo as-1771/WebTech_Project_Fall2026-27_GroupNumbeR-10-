@@ -1,28 +1,38 @@
 console.log("Admin Registration & Dashboard JS Loaded");
 
-document.addEventListener("DOMContentLoaded", function () {
-    let ctx = document.getElementById('growthChart');
+document.addEventListener("DOMContentLoaded", function () 
+{
+                let ctx = document.getElementById('growthChart');
     if (ctx && typeof Chart !== "undefined") {
+        let totalUserCount = parseInt(document.getElementById('total_user_count').value) || 0;
+        let totalJobCount = parseInt(document.getElementById('total_job_count').value) || 0;
+        let totalSeekerCount = parseInt(document.getElementById('total_seeker_count').value) || 0;
+
         new Chart(ctx.getContext('2d'), {
-            type: 'line',
+            type: 'bar',
             data: {
-                labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+                labels: ['Current'],
                 datasets: [
                     {
-                        label: 'Registered Users',
-                        data: [420, 650, 810, 950, 1100, 1240],
+                        label: 'Total Registered Users',
+                        data: [totalUserCount],
+                        backgroundColor: 'rgba(59, 130, 246, 0.7)',
                         borderColor: '#3b82f6',
-                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                        fill: true,
-                        tension: 0.3
+                        borderWidth: 1
                     },
                     {
                         label: 'Active Job Postings',
-                        data: [110, 180, 240, 290, 340, 385],
+                        data: [totalJobCount],
+                        backgroundColor: 'rgba(16, 185, 129, 0.7)',
                         borderColor: '#10b981',
-                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                        fill: true,
-                        tension: 0.3
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Total Job Seeker',
+                        data: [totalSeekerCount],
+                        backgroundColor: 'rgba(245, 158, 11, 0.7)',
+                        borderColor: '#f59e0b',
+                        borderWidth: 1
                     }
                 ]
             },
@@ -35,8 +45,23 @@ document.addEventListener("DOMContentLoaded", function () {
                     }
                 },
                 scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Category'
+                        }
+                    },
                     y: {
-                        beginAtZero: true
+                        beginAtZero: true,
+                        grace: '10%',
+                        title: {
+                            display: true,
+                            text: 'Total Count'
+                        },
+                        ticks: {
+                            stepSize: 1,
+                            precision: 0
+                        }
                     }
                 }
             }
