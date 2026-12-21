@@ -361,3 +361,28 @@ input[type="reset"],
     border-bottom: 1px solid #cbd5e1;
     padding-bottom: 5px;
 }
+
+.job-row {
+    cursor: pointer;
+}
+
+.job-id-text {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.job-details-box {
+    display: none;
+    background-color: #f8fafc;
+    border: 2px dashed #10b981;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.job-detail-title {
+    margin-top: 0;
+    color: #065f46;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 5px;
+}

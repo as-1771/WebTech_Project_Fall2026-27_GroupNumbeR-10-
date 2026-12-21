@@ -137,11 +137,11 @@
                 </div>
             </fieldset>
 
-            <fieldset id="jobs" class="tab-content" style="display: none;">
+            <fieldset id="jobs" class="tab-content">
                 <legend> Job Offer Moderation </legend>
-                <div style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
-                    <label for="jobTypeFilter" style="font-weight: bold; color: #1e3a8a;">Filter by Job Type:</label>
-                    <select id="jobTypeFilter" style="width: 220px; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                <div class="filter-box">
+                    <label for="jobTypeFilter" class="filter-label">Filter by Job Type:</label>
+                    <select id="jobTypeFilter" class="filter-select">
                         <option value="All">All Types</option>
                         <option value="Full-Time Job">Full-Time Job</option>
                         <option value="Part-Time Job">Part-Time Job</option>
@@ -153,52 +153,44 @@
                         <tr>
                             <th>Job ID</th>
                             <th>Job Title</th>
+                            <th>Posted By</th>
                             <th>Job Type</th>
                             <th>Vacancy</th>
                             <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr style="cursor: pointer;" class="job-row" data-job-id="JOB-501" data-type="Full-Time Job">
-                            <td><a href="#" style="color: #2563eb; font-weight: bold;">JOB-501</a></td>
-                            <td><strong>C++ OpenGL Graphics Engineer</strong></td>
-                            <td>Full-Time Job</td>
-                            <td>2</td>
-                            <td><button class="btn-action-small btn-danger action-btn" data-action-message="Job Deleted">Remove</button></td>
+                        <?php $job_serial = 1; ?>
+                        <?php foreach ($all_jobs as $job) { ?>
+                        <tr class="job-row" data-type="<?php echo htmlspecialchars($job['job_type']); ?>"
+                            data-username="<?php echo htmlspecialchars($job['username']); ?>"
+                            data-title="<?php echo htmlspecialchars($job['title']); ?>"
+                            data-location="<?php echo htmlspecialchars($job['location']); ?>"
+                            data-salary="<?php echo htmlspecialchars($job['salary']); ?>"
+                            data-vacancy="<?php echo htmlspecialchars($job['vacancy']); ?>"
+                            data-experience="<?php echo htmlspecialchars($job['experience']); ?>"
+                            data-deadline="<?php echo htmlspecialchars($job['deadline']); ?>"
+                            data-skills="<?php echo htmlspecialchars($job['skills']); ?>"
+                            data-description="<?php echo htmlspecialchars($job['description']); ?>">
+                            <td><a href="#" class="job-id-text">JOB-<?php echo $job_serial; ?></a></td>
+                            <td><strong><?php echo htmlspecialchars($job['title']); ?></strong></td>
+                            <td><?php echo htmlspecialchars($job['username']); ?></td>
+                            <td><?php echo htmlspecialchars($job['job_type']); ?></td>
+                            <td><?php echo htmlspecialchars($job['vacancy']); ?></td>
+                            <td>
+                                <form method="POST" action="">
+                                    <input type="hidden" name="remove_job_id" value="<?php echo $job['id']; ?>">
+                                    <button type="submit" name="remove_job" class="btn-action-small btn-danger remove-job-btn" data-job-title="<?php echo htmlspecialchars($job['title']); ?>">Remove</button>
+                                </form>
+                            </td>
                         </tr>
-                        <tr style="cursor: pointer;" class="job-row" data-job-id="JOB-502" data-type="Full-Time Job">
-                            <td><a href="#" style="color: #2563eb; font-weight: bold;">JOB-502</a></td>
-                            <td><strong>Computer Vision & AI Specialist</strong></td>
-                            <td>Full-Time Job</td>
-                            <td>1</td>
-                            <td><button class="btn-action-small btn-danger action-btn" data-action-message="Job Flagged as Spam">Flag Spam</button></td>
-                        </tr>
-                        <tr style="cursor: pointer;" class="job-row" data-job-id="JOB-503" data-type="Internship">
-                            <td><a href="#" style="color: #2563eb; font-weight: bold;">JOB-503</a></td>
-                            <td><strong>Python Data Science Intern</strong></td>
-                            <td>Internship</td>
-                            <td>4</td>
-                            <td><button class="btn-action-small btn-danger action-btn" data-action-message="Job Deleted">Remove</button></td>
-                        </tr>
-                        <tr style="cursor: pointer;" class="job-row" data-job-id="JOB-504" data-type="Part-Time Job">
-                            <td><a href="#" style="color: #2563eb; font-weight: bold;">JOB-504</a></td>
-                            <td><strong>Frontend Web Developer</strong></td>
-                            <td>Part-Time Job</td>
-                            <td>2</td>
-                            <td><button class="btn-action-small btn-danger action-btn" data-action-message="Job Deleted">Remove</button></td>
-                        </tr>
-                        <tr style="cursor: pointer;" class="job-row" data-job-id="JOB-505" data-type="Internship">
-                            <td><a href="#" style="color: #2563eb; font-weight: bold;">JOB-505</a></td>
-                            <td><strong>Game UI/UX Design Intern</strong></td>
-                            <td>Internship</td>
-                            <td>3</td>
-                            <td><button class="btn-action-small btn-danger action-btn" data-action-message="Job Deleted">Remove</button></td>
-                        </tr>
+                        <?php $job_serial++; ?>
+                        <?php } ?>
                     </tbody>
                 </table>
                 <br>
-                <div id="jobDetailsBox" style="display: none; background-color: #f8fafc; border: 2px dashed #10b981; border-radius: 8px; padding: 15px; margin-top: 10px;">
-                    <h3 id="jobDetailTitle" style="margin-top: 0; color: #065f46; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px;">Job Description & Details</h3>
+                <div id="jobDetailsBox" class="job-details-box">
+                    <h3 id="jobDetailTitle" class="job-detail-title">Job Description & Details</h3>
                     <div id="jobDetailContent"></div>
                 </div>
             </fieldset>

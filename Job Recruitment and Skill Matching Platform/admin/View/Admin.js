@@ -128,9 +128,6 @@ document.addEventListener("DOMContentLoaded", function ()
             if (!validateAdminRegistration()) {
                 event.preventDefault();
             }
-            // CHANGE KORA HOISE EKHANE:
-            // Age valid holeo preventDefault() diye localStorage e save kore Dashboard.html e pathay dito.
-            // Ekhon valid hole ar atkabo na - form ta PHP / RegistrationController.php te jabe, DB te save hobe.
         });
     }
 
@@ -179,7 +176,7 @@ document.addEventListener("DOMContentLoaded", function ()
     let jobRows = document.querySelectorAll(".job-row");
     jobRows.forEach(function (row) {
         row.addEventListener("click", function () {
-            showJobDetails(row.getAttribute("data-job-id"));
+            showJobDetails(row);
         });
     });
 
@@ -204,6 +201,18 @@ document.addEventListener("DOMContentLoaded", function ()
             event.stopPropagation();
             let userName = button.getAttribute("data-user-name");
             let confirmRemove = confirm("Are you sure you want to remove " + userName + "? This cannot be undone.");
+            if (!confirmRemove) {
+                event.preventDefault();
+            }
+        });
+    });
+
+    let removeJobButtons = document.querySelectorAll(".remove-job-btn");
+    removeJobButtons.forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            event.stopPropagation();
+            let jobTitle = button.getAttribute("data-job-title");
+            let confirmRemove = confirm("Are you sure you want to remove the job: " + jobTitle + "? This cannot be undone.");
             if (!confirmRemove) {
                 event.preventDefault();
             }
@@ -328,11 +337,14 @@ function filterUserTable() {
 function filterJobTable() {
     let filterValue = document.getElementById("jobTypeFilter").value;
     let tableRows = document.querySelectorAll("#jobTable tbody tr");
+    let serial = 1;
 
     tableRows.forEach(function (row) {
         let jobType = row.getAttribute("data-type");
         if (filterValue === "All" || jobType === filterValue) {
             row.style.display = "";
+            row.querySelector(".job-id-text").innerHTML = "JOB-" + serial;
+            serial++;
         } else {
             row.style.display = "none";
         }
@@ -429,7 +441,7 @@ function showUserDetails(row) {
     }
 }
 
-function showJobDetails(jobId) {
+function showJobDetails(row) {
     let box = document.getElementById("jobDetailsBox");
     let title = document.getElementById("jobDetailTitle");
     let content = document.getElementById("jobDetailContent");
@@ -438,112 +450,29 @@ function showJobDetails(jobId) {
 
     box.style.display = "block";
 
-    if (jobId === 'JOB-501') {
-        title.innerHTML = "Job Details: C++ OpenGL Graphics Engineer (GameStudio Inc)";
-        content.innerHTML = `
-            <table>
-                <tr>
-                    <td width="33%"><strong>Salary Offered:</strong> $80,000 - $110,000 / Year</td>
-                    <td width="33%"><strong>Employment Type:</strong> Full-Time Job</td>
-                    <td width="34%"><strong>Vacancies:</strong> 2</td>
-                </tr>
-                <tr>
-                    <td><strong>AI Match Weight:</strong> <span style="color: green; font-weight: bold;">95.4% High Fit</span></td>
-                    <td><strong>Applicants Count:</strong> 42 Candidates</td>
-                    <td><strong>Posting Date:</strong> October 28, 2026</td>
-                </tr>
-                <tr>
-                    <td colspan="3">
-                        <strong>Job Description:</strong> Looking for a dedicated C++ and OpenGL graphics engineer to build high-performance rendering pipelines, 2.5D visualizers, and interactive game UI assets.
-                    </td>
-                </tr>
-            </table>
-        `;
-    } else if (jobId === 'JOB-502') {
-        title.innerHTML = "Job Details: Computer Vision & AI Specialist (DataLab Research)";
-        content.innerHTML = `
-            <table>
-                <tr>
-                    <td width="33%"><strong>Salary Offered:</strong> $95,000 / Year</td>
-                    <td width="33%"><strong>Employment Type:</strong> Full-Time Job</td>
-                    <td width="34%"><strong>Vacancies:</strong> 1</td>
-                </tr>
-                <tr>
-                    <td><strong>AI Match Weight:</strong> <span style="color: green; font-weight: bold;">91.8% Fit</span></td>
-                    <td><strong>Applicants Count:</strong> 29 Candidates</td>
-                    <td><strong>Posting Date:</strong> October 29, 2026</td>
-                </tr>
-                <tr>
-                    <td colspan="3">
-                        <strong>Job Description:</strong> Seeking data analysts and AI specialists proficient in Python, Pandas, Matplotlib, Seaborn, and OpenCV for dataset processing and model training.
-                    </td>
-                </tr>
-            </table>
-        `;
-    } else if (jobId === 'JOB-503') {
-        title.innerHTML = "Job Details: Python Data Science Intern (AI Research Lab)";
-        content.innerHTML = `
-            <table>
-                <tr>
-                    <td width="33%"><strong>Stipend Offered:</strong> $1,500 / Month</td>
-                    <td width="33%"><strong>Employment Type:</strong> Internship</td>
-                    <td width="34%"><strong>Vacancies:</strong> 4</td>
-                </tr>
-                <tr>
-                    <td><strong>AI Match Weight:</strong> <span style="color: green; font-weight: bold;">88.5% Fit</span></td>
-                    <td><strong>Applicants Count:</strong> 74 Candidates</td>
-                    <td><strong>Posting Date:</strong> November 1, 2026</td>
-                </tr>
-                <tr>
-                    <td colspan="3">
-                        <strong>Job Description:</strong> Exciting internship opportunity for undergraduate students skilled in Python, Pandas, and data visualization notebooks to assist in training ML classification models.
-                    </td>
-                </tr>
-            </table>
-        `;
-    } else if (jobId === 'JOB-504') {
-        title.innerHTML = "Job Details: Frontend Web Developer (Webify Solutions)";
-        content.innerHTML = `
-            <table>
-                <tr>
-                    <td width="33%"><strong>Salary Offered:</strong> $45,000 / Year (Part-Time)</td>
-                    <td width="33%"><strong>Employment Type:</strong> Part-Time Job</td>
-                    <td width="34%"><strong>Vacancies:</strong> 2</td>
-                </tr>
-                <tr>
-                    <td><strong>AI Match Weight:</strong> <span style="color: green; font-weight: bold;">92.1% Fit</span></td>
-                    <td><strong>Applicants Count:</strong> 31 Candidates</td>
-                    <td><strong>Posting Date:</strong> November 2, 2026</td>
-                </tr>
-                <tr>
-                    <td colspan="3">
-                        <strong>Job Description:</strong> Looking for modular HTML, CSS, and JavaScript developers to build responsive SaaS admin portal dashboards and dynamic user interfaces.
-                    </td>
-                </tr>
-            </table>
-        `;
-    } else if (jobId === 'JOB-505') {
-        title.innerHTML = "Job Details: Game UI/UX Design Intern (PixelCraft Studios)";
-        content.innerHTML = `
-            <table>
-                <tr>
-                    <td width="33%"><strong>Stipend Offered:</strong> $1,200 / Month</td>
-                    <td width="33%"><strong>Employment Type:</strong> Internship</td>
-                    <td width="34%"><strong>Vacancies:</strong> 3</td>
-                </tr>
-                <tr>
-                    <td><strong>AI Match Weight:</strong> <span style="color: green; font-weight: bold;">94.0% Fit</span></td>
-                    <td><strong>Applicants Count:</strong> 55 Candidates</td>
-                    <td><strong>Posting Date:</strong> November 3, 2026</td>
-                </tr>
-                <tr>
-                    <td colspan="3">
-                        <strong>Job Description:</strong> Seeking creative designers to craft 【entity-Free Fire¦canonical_name=Free Fire】 style battle royale avatars, 4K thumbnails, YouTube logos, and vertical Shorts visual assets.
-                    </td>
-                </tr>
-            </table>
-        `;
-    }
+    title.innerHTML = "Job Details: " + row.getAttribute("data-title") + " (" + row.getAttribute("data-username") + ")";
+
+    content.innerHTML = `
+        <table>
+            <tr>
+                <td width="33%"><strong>Posted By:</strong> ${row.getAttribute("data-username")}</td>
+                <td width="33%"><strong>Location:</strong> ${row.getAttribute("data-location")}</td>
+                <td width="34%"><strong>Salary:</strong> ${row.getAttribute("data-salary")}</td>
+            </tr>
+            <tr>
+                <td><strong>Job Type:</strong> ${row.getAttribute("data-type")}</td>
+                <td><strong>Vacancy:</strong> ${row.getAttribute("data-vacancy")}</td>
+                <td><strong>Experience:</strong> ${row.getAttribute("data-experience")}</td>
+            </tr>
+            <tr>
+                <td><strong>Deadline:</strong> ${row.getAttribute("data-deadline")}</td>
+                <td colspan="2"><strong>Skills:</strong> ${row.getAttribute("data-skills")}</td>
+            </tr>
+            <tr>
+                <td colspan="3"><strong>Job Description:</strong> ${row.getAttribute("data-description")}</td>
+            </tr>
+        </table>
+    `;
 }
 
 function showReportDetails(reportId) {

@@ -19,6 +19,13 @@ if (isset($_POST["remove_user"])) {
     exit();
 }
 
+if (isset($_POST["remove_job"])) {
+    $remove_job_id = $_POST["remove_job_id"];
+    $database->deleteJob($remove_job_id);
+    header("Location: Dashboard.php");
+    exit();
+}
+
 $total_admin_count = $database->getTotalCount("admin_users");
 $total_recruiter_count = $database->getTotalCount("recruiter_users");
 $total_job_count = $database->getTotalCount("recruiter_jobs");
@@ -27,6 +34,7 @@ $total_user_count = $total_recruiter_count + $total_seeker_count;
 
 $all_seekers = $database->getAllSeekers();
 $all_recruiters = $database->getAllRecruiters();
+$all_jobs = $database->getAllJobs();
 
 $all_users = array();
 

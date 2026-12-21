@@ -130,6 +130,27 @@ class Database{
         return $success;
     }
 
+    public function getAllJobs()
+    {
+        $sql = "SELECT id, username, title, location, salary, vacancy, experience, job_type, deadline, skills, description FROM recruiter_jobs ORDER BY id ASC";
+        $result = $this->conn->query($sql);
+        $jobs = array();
+        while ($row = $result->fetch_assoc()) {
+            $jobs[] = $row;
+        }
+        return $jobs;
+    }
+
+    public function deleteJob($id)
+    {
+        $sql = "DELETE FROM recruiter_jobs WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
     public function updateAdminProfile($old_username, $name, $phone, $email, $gender, $username, $password)
     {
         if ($password == "") {
