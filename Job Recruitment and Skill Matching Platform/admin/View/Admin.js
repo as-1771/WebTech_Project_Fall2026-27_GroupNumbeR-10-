@@ -2,7 +2,7 @@ console.log("Admin Registration & Dashboard JS Loaded");
 
 document.addEventListener("DOMContentLoaded", function () {
     let ctx = document.getElementById('growthChart');
-    if (ctx) {
+    if (ctx && typeof Chart !== "undefined") {
         new Chart(ctx.getContext('2d'), {
             type: 'line',
             data: {
@@ -98,39 +98,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    if (document.getElementById("profileForm")) {
-        let savedProfile = localStorage.getItem("adminProfile");
-        if (savedProfile) {
-            let data = JSON.parse(savedProfile);
-            document.getElementById("profileEmail").value = data.email || "";
-            document.getElementById("profilePhone").value = data.phone || "";
-            document.getElementById("profileUsername").value = data.username || "";
-            document.getElementById("profilePassword").value = data.password || "";
-        }
-
-        const profileForm = document.getElementById("profileForm");
-        profileForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-            let updatedData = {
-                email: document.getElementById("profileEmail").value.trim(),
-                phone: document.getElementById("profilePhone").value.trim(),
-                username: document.getElementById("profileUsername").value.trim(),
-                password: document.getElementById("profilePassword").value
-            };
-            localStorage.setItem("adminProfile", JSON.stringify(updatedData));
-
-            document.getElementById("profileEmail").disabled = true;
-            document.getElementById("profilePhone").disabled = true;
-            document.getElementById("profileUsername").disabled = true;
-            document.getElementById("profilePassword").disabled = true;
-
-            document.getElementById("editProfileBtn").style.display = "inline-block";
-            document.getElementById("saveProfileBtn").style.display = "none";
-
-            alert("Profile Updated & Saved Successfully!");
-        });
-    }
-
     const skillForm = document.getElementById("skillForm");
     if (skillForm) {
         skillForm.addEventListener("submit", function (event) {
@@ -146,6 +113,72 @@ document.addEventListener("DOMContentLoaded", function () {
                 document.getElementById("SkillName").value = "";
             }
         });
+    }
+
+    let navLinks = document.querySelectorAll(".nav-link[data-section]");
+    navLinks.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            showSection(link.getAttribute("data-section"), link);
+        });
+    });
+
+    const roleFilter = document.getElementById("roleFilter");
+    if (roleFilter) {
+        roleFilter.addEventListener("change", filterUserTable);
+    }
+
+    const jobTypeFilter = document.getElementById("jobTypeFilter");
+    if (jobTypeFilter) {
+        jobTypeFilter.addEventListener("change", filterJobTable);
+    }
+
+    let userRows = document.querySelectorAll(".user-row");
+    userRows.forEach(function (row) {
+        row.addEventListener("click", function () {
+            showUserDetails(row.getAttribute("data-user-id"));
+        });
+    });
+
+    let jobRows = document.querySelectorAll(".job-row");
+    jobRows.forEach(function (row) {
+        row.addEventListener("click", function () {
+            showJobDetails(row.getAttribute("data-job-id"));
+        });
+    });
+
+    let reportRows = document.querySelectorAll(".report-row");
+    reportRows.forEach(function (row) {
+        row.addEventListener("click", function () {
+            showReportDetails(row.getAttribute("data-report-id"));
+        });
+    });
+
+    let actionButtons = document.querySelectorAll(".action-btn");
+    actionButtons.forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            event.stopPropagation();
+            alert(button.getAttribute("data-action-message"));
+        });
+    });
+
+    const toggleLoginPass = document.getElementById("toggleLoginPass");
+    if (toggleLoginPass) {
+        toggleLoginPass.addEventListener("click", function () {
+            togglePasswordVisibility("Password");
+        });
+    }
+
+    const toggleProfilePass = document.getElementById("toggleProfilePass");
+    if (toggleProfilePass) {
+        toggleProfilePass.addEventListener("click", function () {
+            togglePasswordVisibility("profilePassword");
+        });
+    }
+
+    const editProfileBtn = document.getElementById("editProfileBtn");
+    if (editProfileBtn) {
+        editProfileBtn.addEventListener("click", enableProfileEdit);
     }
 });
 
@@ -503,8 +536,12 @@ function showReportDetails(reportId) {
 }
 
 function enableProfileEdit() {
+    document.getElementById("profileFullName").disabled = false;
     document.getElementById("profileEmail").disabled = false;
     document.getElementById("profilePhone").disabled = false;
+    document.getElementById("profileMale").disabled = false;
+    document.getElementById("profileFemale").disabled = false;
+    document.getElementById("profileOther").disabled = false;
     document.getElementById("profileUsername").disabled = false;
     document.getElementById("profilePassword").disabled = false;
 

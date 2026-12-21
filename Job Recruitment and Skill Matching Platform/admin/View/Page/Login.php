@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Design/Admin.css">
-    <script src="../JS/Admin.js" defer></script>
+    <script src="../Admin.js" defer></script>
     <title>Admin Login - AI Recruitment Platform</title>
 </head>
 <body>
@@ -32,8 +32,8 @@
                         <td>
                             <input type="password" name="Password" id="Password" placeholder="Enter password">
                             <div>
-                                <input type="checkbox" onclick="togglePasswordVisibility('Password')" style="margin-left: 0;">
-                                <label>Show Password</label>
+                                <input type="checkbox" id="toggleLoginPass" style="margin-left: 0;">
+                                <label for="toggleLoginPass">Show Password</label>
                             </div>
                             <p style="color:red;"><?php echo $PassError; ?></p>
                         </td>

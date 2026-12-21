@@ -78,8 +78,6 @@ function validateConfirmPassword($Password, $ConfirmPassword)
     return "";
 }
 
-// EI LINE GULA NA THAKLEI UNDEFINED VARIABLE ERROR ASBE
-// POST na holeo jeno variable gula khali thake
 $FullName = $Email = $Phone = $Gender = $Username = "";
 $Password = $ConfirmPassword = "";
 $NameError = $PhoneError = $EmailError = $GenderError = $UserError = $PassError = $ConfirmPassError = "";

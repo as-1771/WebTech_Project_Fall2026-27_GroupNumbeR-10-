@@ -73,5 +73,30 @@ class Database{
             }
         return null;
     }
+
+    public function getTotalCount($table_name)
+    {
+        $sql = "SELECT COUNT(*) AS total_count FROM $table_name";
+        $result = $this->conn->query($sql);
+        $row = $result->fetch_assoc();
+        return $row["total_count"];
+    }
+
+    public function updateAdminProfile($old_username, $name, $phone, $email, $gender, $username, $password)
+    {
+        if ($password == "") {
+            $sql = "UPDATE admin_users SET full_name = ?, phone = ?, email = ?, gender = ?, username = ? WHERE username = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("ssssss", $name, $phone, $email, $gender, $username, $old_username);
+        } else {
+            $hashpassword = password_hash($password, PASSWORD_DEFAULT);
+            $sql = "UPDATE admin_users SET full_name = ?, phone = ?, email = ?, gender = ?, username = ?, password = ? WHERE username = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("sssssss", $name, $phone, $email, $gender, $username, $hashpassword, $old_username);
+        }
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
 }
 ?>

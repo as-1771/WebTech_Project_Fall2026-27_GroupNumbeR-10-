@@ -21,25 +21,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if ($UserError == "" && $PassError == "") {
-        // admins table theke check
-        $stmt = $conn->prepare("SELECT * FROM admins WHERE username = ?");
-        $stmt->bind_param("s", $Username);
-        $stmt->execute();
-        $result = $stmt->get_result();
+        $db = new Database();
+        $user = $db->loginUser($Username, $Password);
 
-        if ($result->num_rows == 1) {
-            $row = $result->fetch_assoc();
-            // jodi password hash kora thake taile password_verify, naile direct compare
-            if (password_verify($Password, $row["password"]) || $Password == $row["password"]) {
-                $_SESSION["admin"] = $Username;
-                header("Location: Dashboard.php");
-                exit();
-            } else {
-                $LoginError = "Wrong password!";
-            }
+        if ($user) {
+            $_SESSION["admin_username"] = $user["username"];
+            header("Location: Dashboard.php");
+            exit();
         } else {
-            $LoginError = "Admin not found!";
+            $LoginError = "Invalid username or password!";
         }
     }
 }
-?>
