@@ -47,6 +47,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["postJob"]) && t
                 $success = $db->createJob($loggedInUser, trim($_POST["jobTitle"]), trim($_POST["jobLocation"] ?? ""), trim($_POST["jobSalary"] ?? ""), (int)($_POST["jobVacancy"] ?? 0), trim($_POST["jobExperience"] ?? ""), trim($_POST["jobType"] ?? ""), trim($_POST["jobDeadline"] ?? ""), trim($_POST["jobSkills"] ?? ""), trim($_POST["jobDescription"] ?? ""));
                 $_SESSION["jobMessage"] = $success ? "Job Posted Successfully" : "Job Post Failed, try again";
             }
+        if(isset($_POST["ajax"])) { echo $_SESSION["jobMessage"]; unset($_SESSION["jobMessage"]); exit(); }
         header("Location: RecruiterDashboard.php");
         exit();
     }
@@ -55,9 +56,28 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["deleteJob"]))
         $db = new Database();
         $success = $db->deleteJob((int)$_POST["deleteJob"], $loggedInUser);
         $_SESSION["jobMessage"] = $success ? "Job Deleted Successfully" : "Job Delete Failed, try again";
+        if(isset($_POST["ajax"])) { echo $_SESSION["jobMessage"]; unset($_SESSION["jobMessage"]); exit(); }
         header("Location: RecruiterDashboard.php");
         exit();
     }
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["updateProfile"]))
+    {
+        $db = new Database();
+        $newUsername = trim($_POST["username"] ?? $loggedInUser);
+        $success = $db->updateUser($loggedInUser, trim($_POST["fullName"] ?? ""), trim($_POST["phone"] ?? ""), trim($_POST["email"] ?? ""), trim($_POST["designation"] ?? ""), $newUsername, trim($_POST["password"] ?? ""));
+        if($success) { $_SESSION["username"] = $newUsername; }
+        echo $success ? "PROFILE UPDATED" : "PROFILE UPDATE FAILED";
+        exit();
+    }
 $serverJobs = [];
-try { $db = new Database(); $serverJobs = $db->getJobsByUsername($loggedInUser); } catch (Throwable $e) { $serverJobs = []; }
+try { $db = new Database(); $serverJobs = $db->getJobsByUsername($loggedInUser); } catch (Throwable $e) { if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["updateProfile"]))
+    {
+        $db = new Database();
+        $newUsername = trim($_POST["username"] ?? $loggedInUser);
+        $success = $db->updateUser($loggedInUser, trim($_POST["fullName"] ?? ""), trim($_POST["phone"] ?? ""), trim($_POST["email"] ?? ""), trim($_POST["designation"] ?? ""), $newUsername, trim($_POST["password"] ?? ""));
+        if($success) { $_SESSION["username"] = $newUsername; }
+        echo $success ? "PROFILE UPDATED" : "PROFILE UPDATE FAILED";
+        exit();
+    }
+$serverJobs = []; }
 ?>
