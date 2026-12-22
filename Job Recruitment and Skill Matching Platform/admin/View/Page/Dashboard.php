@@ -13,7 +13,7 @@
     <div class="dashboard-layout">
         <div class="sidebar">
             <div class="sidebar-header">
-                <p>Admin Dashboard</p>
+                <p class="sidebar-title">Admin <span>Dashboard</span></p>
             </div>
             <div class="sidebar-menu">
                 <a href="#" class="nav-link active" data-section="overview">Overview Hub</a>
@@ -22,7 +22,7 @@
                 <a href="#" class="nav-link" data-section="reports">Reports Hub</a>
                 <a href="#" class="nav-link" data-section="skills">AI Taxonomy</a>
                 <a href="#" class="nav-link" data-section="account">Account Profile</a>
-                <a href="../../Controller/LogoutController.php" class="nav-link">Logout</a>
+                <a href="../../Controller/LogoutController.php" class="nav-link logout-link">Logout</a>
             </div>
         </div>
 
@@ -64,7 +64,7 @@
                 </table>
                 <br>
                 <div class="chart-box">
-                    <h3 class="chart-title">Platform Monthly Growth Analytics (2026)</h3>
+                    <h3 class="chart-title">Platform Statistics Overview</h3>
                     <div class="chart-area">
                         <input type="hidden" id="total_user_count" value="<?php echo $total_user_count; ?>">
                         <input type="hidden" id="total_job_count" value="<?php echo $total_job_count; ?>">
@@ -118,7 +118,7 @@
                             <td><?php echo htmlspecialchars($user['email']); ?></td>
                             <td><span class="badge-active">Active</span></td>
                             <td>
-                                <form method="POST" action="">
+                                <form method="POST">
                                     <input type="hidden" name="remove_id" value="<?php echo $user['id']; ?>">
                                     <input type="hidden" name="remove_role" value="<?php echo htmlspecialchars($user['role']); ?>">
                                     <input type="hidden" name="remove_username" value="<?php echo htmlspecialchars($user['username']); ?>">
@@ -178,7 +178,7 @@
                             <td><?php echo htmlspecialchars($job['job_type']); ?></td>
                             <td><?php echo htmlspecialchars($job['vacancy']); ?></td>
                             <td>
-                                <form method="POST" action="">
+                                <form method="POST">
                                     <input type="hidden" name="remove_job_id" value="<?php echo $job['id']; ?>">
                                     <button type="submit" name="remove_job" class="btn-action-small btn-danger remove-job-btn" data-job-title="<?php echo htmlspecialchars($job['title']); ?>">Remove</button>
                                 </form>
@@ -205,8 +205,8 @@
                         <th>Status</th>
                         <th>Resolution Action</th>
                     </tr>
-                    <tr class="report-row" data-report-id="REP-001">
-                        <td><a href="#" class="report-id-text">REP-001</a></td>
+                    <tr class="report-row" data-report-id="REP-1">
+                        <td><a href="#" class="report-id-text">REP-1</a></td>
                         <td><strong>Job Post #JOB-502</strong></td>
                         <td>Inaccurate Job Requirements Offered</td>
                         <td><span class="badge-pending">Open Report</span></td>
@@ -222,23 +222,29 @@
 
             <fieldset id="skills" class="tab-content">
                 <legend> AI Skill Matching Tag Engine </legend>
-                <form id="skillForm">
-                    <table>
-                        <tr>
-                            <td><label for="SkillName">Add Skill Category Tag:</label></td>
-                            <td>
-                                <input type="text" id="SkillName" name="SkillName" placeholder="e.g. C++, SFML, OpenCV, Python">
-                                <p id="SkillError"></p>
-                            </td>
-                            <td width="20%"><input type="submit" class="btn-action-small" value="+ Add Skill Tag"></td>
-                        </tr>
-                    </table>
-                </form>
+                <table>
+                    <tr>
+                        <td><label for="SkillName">Add Skill Category Tag:</label></td>
+                        <td>
+                            <input type="text" id="SkillName" name="SkillName" placeholder="Select skill from the list" readonly>
+                        </td>
+                        <td width="20%"><button type="button" class="btn-action-small" id="toggleSkillBtn">+ Add Skill Tag</button></td>
+                    </tr>
+                </table>
+                <div id="skillCheckboxBox" class="skill-checkbox-box">
+                    <label><input type="checkbox" class="skill-checkbox" value="HTML"> HTML</label>
+                    <label><input type="checkbox" class="skill-checkbox" value="CSS"> CSS</label>
+                    <label><input type="checkbox" class="skill-checkbox" value="JavaScript"> JavaScript</label>
+                    <label><input type="checkbox" class="skill-checkbox" value="SQL"> SQL</label>
+                    <label><input type="checkbox" class="skill-checkbox" value="Git"> Git</label>
+                    <label><input type="checkbox" class="skill-checkbox" value="Python"> Python</label>
+                </div>
+                <div id="skillResultBox" class="skill-result-box"></div>
             </fieldset>
 
             <fieldset id="account" class="tab-content">
                 <legend> Admin Account Profile & Settings </legend>
-                <form id="profileForm" method="POST" action="" autocomplete="off">
+                <form method="POST" autocomplete="off">
                     <input type="hidden" name="old_username" value="<?php echo $admin_profile['username'] ?? ''; ?>">
                     <table>
                         <tr>

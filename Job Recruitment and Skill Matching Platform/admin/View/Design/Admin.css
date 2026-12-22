@@ -34,22 +34,23 @@ body{
     margin-bottom: 20px;
 }
 
-.sidebar-header h2 {
-    color: #3b82f6;
+.sidebar-title {
+    color: #ffffff;
     margin: 0;
-    font-size: 22px;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
-.sidebar-header p {
-    color: #94a3b8;
-    margin: 5px 0 0 0;
-    font-size: 13px;
+.sidebar-title span {
+    color: #3b82f6;
 }
 
 .sidebar-menu {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    flex-grow: 1;
 }
 
 .sidebar-menu .nav-link {
@@ -70,6 +71,18 @@ body{
 .sidebar-menu .nav-link.active {
     background-color: #3b82f6 !important;
     color: #ffffff !important;
+}
+
+.sidebar-menu .logout-link {
+    margin-top: auto;
+    color: #f87171;
+    border-top: 1px solid #334155;
+    border-radius: 0;
+}
+
+.sidebar-menu .logout-link:hover {
+    background-color: #450a0a;
+    color: #fca5a5;
 }
 
 .main-content {
@@ -233,12 +246,9 @@ th{
 }
 
 input[type="text"],
-input[type="number"],
 input[type="email"],
 input[type="password"],
-input[type="date"],
-select,
-textarea{
+select{
     width: 95%;
     padding: 10px 12px;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
@@ -247,10 +257,6 @@ textarea{
     border-radius: 6px;
     background-color: #f8fafc;
     color: #0f172a;
-}
-
-textarea{
-    height: 90px;
 }
 
 input[type="radio"],
@@ -412,6 +418,32 @@ input[type="reset"],
     padding-bottom: 5px;
 }
 
+.skill-checkbox-box {
+    display: none;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.skill-checkbox-box label {
+    margin-right: 20px;
+    font-weight: bold;
+    color: #1e3a8a;
+    cursor: pointer;
+}
+
+.skill-result-box {
+    margin-top: 15px;
+}
+
+.skill-no-result {
+    color: #64748b;
+    text-align: center;
+    font-size: 15px;
+}
+
 .show-pass-box {
     margin-top: 5px;
 }
@@ -438,10 +470,6 @@ input[type="reset"],
 .register-container {
     max-width: 800px;
     margin: 30px auto;
-}
-
-.error-text {
-    color: red;
 }
 
 .error-center {
@@ -471,4 +499,24 @@ input[type="reset"],
     font-size: 13px;
     color: #475569;
     margin-top: 4px;
+}
+
+.back-btn-box {
+    text-align: center;
+    margin-top: 12px;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 6px 18px;
+    background-color: #64748b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.back-btn:hover {
+    background-color: #475569;
 }

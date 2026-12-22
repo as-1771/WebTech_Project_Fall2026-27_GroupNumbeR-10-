@@ -79,11 +79,10 @@ function validateConfirmPassword($Password, $ConfirmPassword)
 }
 
 $FullName = $Email = $Phone = $Gender = $Username = "";
-$Password = $ConfirmPassword = "";
 $NameError = $PhoneError = $EmailError = $GenderError = $UserError = $PassError = $ConfirmPassError = "";
 $DBError = "";
 
-if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $FullName = trim($_POST["FullName"] ?? "");
     $Email = trim($_POST["AdminEmail"] ?? "");
     $Phone = trim($_POST["Phone"] ?? "");
@@ -101,19 +100,15 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $ConfirmPassError = validateConfirmPassword($Password, $ConfirmPassword);
 
     if ($NameError == "" && $PhoneError == "" && $EmailError == "" && $GenderError == "" && $UserError == "" && $PassError == "" && $ConfirmPassError == "") {
-
         $db = new Database();
 
         if ($db->userExist($Username, $Email)) {
             $DBError = "Username or Email already exists!";
+        } else if ($db->createuser($FullName, $Phone, $Email, $Gender, $Username, $Password)) {
+            header("Location: Login.php");
+            exit();
         } else {
-            $success = $db->createuser($FullName, $Phone, $Email, $Gender, $Username, $Password);
-            if ($success) {
-                header("Location: Login.php");
-                exit();
-            } else {
-                $DBError = "Registration Failed. Try again.";
-            }
+            $DBError = "Registration Failed. Try again.";
         }
     }
 }

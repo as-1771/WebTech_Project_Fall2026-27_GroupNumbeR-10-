@@ -1,20 +1,14 @@
-console.log("Admin Registration & Dashboard JS Loaded");
-
-document.addEventListener("DOMContentLoaded", function () 
-{
-                let ctx = document.getElementById('growthChart');
-    if (ctx && typeof Chart !== "undefined") 
-        {
+document.addEventListener("DOMContentLoaded", function () {
+    let ctx = document.getElementById('growthChart');
+    if (ctx && typeof Chart !== "undefined") {
         let totalUserCount = parseInt(document.getElementById('total_user_count').value) || 0;
         let totalJobCount = parseInt(document.getElementById('total_job_count').value) || 0;
         let totalSeekerCount = parseInt(document.getElementById('total_seeker_count').value) || 0;
 
-        new Chart(ctx.getContext('2d'), 
-        {
+        new Chart(ctx.getContext('2d'), {
             type: 'bar',
-            data: 
-            {
-                labels: ['Current'],
+            data: {
+                labels: [''],
                 datasets: [
                     {
                         label: 'Total Registered Users',
@@ -39,85 +33,36 @@ document.addEventListener("DOMContentLoaded", function ()
                     }
                 ]
             },
-            options: 
-            {
+            options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: 
-                {
-                    legend: 
-                    {
+                plugins: {
+                    legend: {
                         position: 'top'
                     }
                 },
-                scales:
-                 {
+                scales: {
                     x: {
-                        title: 
-                        {
-                            display: true,
-                            text: 'Category'
+                        ticks: {
+                            display: false
+                        },
+                        grid: {
+                            display: false
                         }
                     },
-                    y: 
-                    {
+                    y: {
                         beginAtZero: true,
                         grace: '10%',
-                        title: 
-                        {
+                        title: {
                             display: true,
                             text: 'Total Count'
                         },
-                        ticks: 
-                        {
+                        ticks: {
                             stepSize: 1,
                             precision: 0
                         }
                     }
                 }
-            }
-        });
-    }
-
-    const newEmpForm = document.getElementById("newEmployerForm");
-    if (newEmpForm) {
-        newEmpForm.addEventListener("submit", function (event) {
-            if (!validateNewEmployer()) {
-                event.preventDefault();
-            } else {
-                event.preventDefault();
-                
-                let compName = document.getElementById("newCompName").value.trim();
-                let email = document.getElementById("newEmail").value.trim();
-                
-                let tableBody = document.querySelector("#userTable tbody");
-                let newId = "USR-" + Math.floor(103 + Math.random() * 900);
-
-                let newRow = document.createElement("tr");
-                newRow.setAttribute("style", "cursor: pointer;");
-                newRow.setAttribute("data-role", "Employer");
-                newRow.setAttribute("onclick", `showUserDetails('${newId}')`);
-                
-                newRow.innerHTML = `
-                    <td><a href="javascript:void(0)" style="color: #2563eb; font-weight: bold;">${newId}</a></td>
-                    <td><strong>${compName}</strong></td>
-                    <td>Employer</td>
-                    <td>${email}</td>
-                    <td><span class="badge-active">Active</span></td>
-                    <td><button class="btn-action-small btn-danger" onclick="event.stopPropagation(); alert('User Account Suspended')">Suspend</button></td>
-                `;
-
-                tableBody.appendChild(newRow);
-
-                alert("New Employer Account Created Successfully!");
-                
-                newEmpForm.reset();
-                document.getElementById("addUserBox").style.display = "none";
-                document.getElementById("NewCompError").innerHTML = "";
-                document.getElementById("NewEmailError").innerHTML = "";
-                document.getElementById("NewPhoneError").innerHTML = "";
-                document.getElementById("NewUserError").innerHTML = "";
-                document.getElementById("NewPassError").innerHTML = "";
             }
         });
     }
@@ -131,22 +76,22 @@ document.addEventListener("DOMContentLoaded", function ()
         });
     }
 
-    const skillForm = document.getElementById("skillForm");
-    if (skillForm) {
-        skillForm.addEventListener("submit", function (event) {
-            let skillInput = document.getElementById("SkillName").value.trim();
-            let err = document.getElementById("SkillError");
-            if (skillInput === "") {
-                err.innerHTML = "Please enter a valid skill tag";
-                event.preventDefault();
+    const toggleSkillBtn = document.getElementById("toggleSkillBtn");
+    if (toggleSkillBtn) {
+        toggleSkillBtn.addEventListener("click", function () {
+            let box = document.getElementById("skillCheckboxBox");
+            if (box.style.display === "block") {
+                box.style.display = "none";
             } else {
-                err.innerHTML = "";
-                event.preventDefault();
-                alert("Skill Tag Added Successfully!");
-                document.getElementById("SkillName").value = "";
+                box.style.display = "block";
             }
         });
     }
+
+    let skillCheckboxes = document.querySelectorAll(".skill-checkbox");
+    skillCheckboxes.forEach(function (checkbox) {
+        checkbox.addEventListener("change", searchSeekersBySkill);
+    });
 
     let navLinks = document.querySelectorAll(".nav-link[data-section]");
     navLinks.forEach(function (link) {
@@ -166,7 +111,7 @@ document.addEventListener("DOMContentLoaded", function ()
         jobTypeFilter.addEventListener("change", filterJobTable);
     }
 
-        let userRows = document.querySelectorAll(".user-row");
+    let userRows = document.querySelectorAll(".user-row");
     userRows.forEach(function (row) {
         row.addEventListener("click", function () {
             showUserDetails(row);
@@ -226,6 +171,20 @@ document.addEventListener("DOMContentLoaded", function ()
         });
     }
 
+    const togglePass = document.getElementById("togglePass");
+    if (togglePass) {
+        togglePass.addEventListener("click", function () {
+            togglePasswordVisibility("Password");
+        });
+    }
+
+    const toggleConfirmPass = document.getElementById("toggleConfirmPass");
+    if (toggleConfirmPass) {
+        toggleConfirmPass.addEventListener("click", function () {
+            togglePasswordVisibility("ConfirmPassword");
+        });
+    }
+
     const toggleProfilePass = document.getElementById("toggleProfilePass");
     if (toggleProfilePass) {
         toggleProfilePass.addEventListener("click", function () {
@@ -239,77 +198,87 @@ document.addEventListener("DOMContentLoaded", function ()
     }
 });
 
-function toggleAddUserForm() {
-    let box = document.getElementById("addUserBox");
-    if (box) {
-        if (box.style.display === "none") {
-            box.style.display = "block";
-        } else {
-            box.style.display = "none";
+function searchSeekersBySkill() {
+    let selectedSkills = [];
+    let skillCheckboxes = document.querySelectorAll(".skill-checkbox");
+
+    skillCheckboxes.forEach(function (checkbox) {
+        if (checkbox.checked) {
+            selectedSkills.push(checkbox.value);
         }
-    }
-}
+    });
 
-function validateNewEmployer() {
-    let isValid = true;
+    document.getElementById("SkillName").value = selectedSkills.join(", ");
 
-    let compName = document.getElementById("newCompName").value.trim();
-    let compErr = document.getElementById("NewCompError");
-    if (compName === "") {
-        compErr.innerHTML = "Company name is required";
-        isValid = false;
-    } else {
-        compErr.innerHTML = "";
+    let resultBox = document.getElementById("skillResultBox");
+
+    if (selectedSkills.length === 0) {
+        resultBox.innerHTML = "";
+        return;
     }
 
-    let email = document.getElementById("newEmail").value.trim();
-    let emailErr = document.getElementById("NewEmailError");
-    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (email === "") {
-        emailErr.innerHTML = "Email is required";
-        isValid = false;
-    } else if (!emailRegex.test(email)) {
-        emailErr.innerHTML = "Invalid email format";
-        isValid = false;
-    } else {
-        emailErr.innerHTML = "";
-    }
+    let xhr = new XMLHttpRequest();
+    xhr.open("GET", "../../Controller/SkillSearchController.php?skills=" + encodeURIComponent(selectedSkills.join(",")), true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            let seekers = JSON.parse(xhr.responseText);
+            resultBox.innerHTML = "";
 
-    let phone = document.getElementById("newPhone").value.trim();
-    let phoneErr = document.getElementById("NewPhoneError");
-    if (phone === "") {
-        phoneErr.innerHTML = "Phone number is required";
-        isValid = false;
-    } else {
-        phoneErr.innerHTML = "";
-    }
+            if (seekers.length === 0) {
+                let message = document.createElement("p");
+                message.className = "skill-no-result";
+                message.textContent = "No job seeker found with the selected skills.";
+                resultBox.appendChild(message);
+                return;
+            }
 
-    let username = document.getElementById("newUsername").value.trim();
-    let userErr = document.getElementById("NewUserError");
-    if (username === "") {
-        userErr.innerHTML = "Username is required";
-        isValid = false;
-    } else if (username.length < 4 || username.length > 15) {
-        userErr.innerHTML = "Username must be between 4 to 15 characters";
-        isValid = false;
-    } else {
-        userErr.innerHTML = "";
-    }
+            let table = document.createElement("table");
+            table.className = "data-table";
 
-    let password = document.getElementById("newPassword").value;
-    let passErr = document.getElementById("NewPassError");
-    let passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
-    if (password === "") {
-        passErr.innerHTML = "Password is required";
-        isValid = false;
-    } else if (!passRegex.test(password)) {
-        passErr.innerHTML = "Must be 8+ chars with uppercase, lowercase & number";
-        isValid = false;
-    } else {
-        passErr.innerHTML = "";
-    }
+            let headerRow = document.createElement("tr");
+            let headers = ["Name", "Email", "Skills", "Match"];
+            headers.forEach(function (headerText) {
+                let th = document.createElement("th");
+                th.textContent = headerText;
+                headerRow.appendChild(th);
+            });
+            table.appendChild(headerRow);
 
-    return isValid;
+            seekers.forEach(function (seeker) {
+                let row = document.createElement("tr");
+
+                let nameCell = document.createElement("td");
+                let nameStrong = document.createElement("strong");
+                nameStrong.textContent = seeker.name;
+                nameCell.appendChild(nameStrong);
+                row.appendChild(nameCell);
+
+                let emailCell = document.createElement("td");
+                emailCell.textContent = seeker.email;
+                row.appendChild(emailCell);
+
+                let skillsCell = document.createElement("td");
+                skillsCell.textContent = seeker.skills;
+                row.appendChild(skillsCell);
+
+                let matchCell = document.createElement("td");
+                let badge = document.createElement("span");
+                badge.textContent = seeker.match_type;
+                if (seeker.match_type === "Full Match") {
+                    badge.className = "badge-active";
+                } else {
+                    badge.className = "badge-pending";
+                }
+                matchCell.appendChild(badge);
+                row.appendChild(matchCell);
+
+                table.appendChild(row);
+            });
+
+            resultBox.appendChild(table);
+        }
+    };
+    xhr.send();
 }
 
 function filterUserTable() {
@@ -376,7 +345,6 @@ function showSection(sectionId, element) {
     let navLinks = document.getElementsByClassName("nav-link");
     for (let i = 0; i < navLinks.length; i++) {
         navLinks[i].classList.remove("active");
-        navLinks[i].style.backgroundColor = "transparent";
     }
 
     let selectedSection = document.getElementById(sectionId);
@@ -386,7 +354,6 @@ function showSection(sectionId, element) {
 
     if (element) {
         element.classList.add("active");
-        element.style.backgroundColor = "#3b82f6";
     }
 }
 
@@ -484,8 +451,8 @@ function showReportDetails(reportId) {
 
     box.style.display = "block";
 
-    if (reportId === 'REP-001') {
-        title.innerHTML = "Report Investigation: REP-001 (Job Post #JOB-502)";
+    if (reportId === 'REP-1') {
+        title.innerHTML = "Report Investigation: REP-1 (Job Post #JOB-502)";
         content.innerHTML = `
             <table>
                 <tr>
