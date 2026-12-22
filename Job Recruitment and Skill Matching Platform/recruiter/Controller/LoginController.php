@@ -45,7 +45,7 @@ $Remember = false;
 if(isset($_COOKIE["remember_user"]))
 {
     $UserName = $_COOKIE["remember_user"];
-    $Remember = true;
+    $Remember = false;
 }
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
