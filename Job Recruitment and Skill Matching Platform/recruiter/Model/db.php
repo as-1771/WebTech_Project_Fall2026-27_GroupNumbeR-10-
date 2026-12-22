@@ -3,7 +3,7 @@ class Database{
     private $host = "localhost";
     private $user = "root";
     private $pass = "";
-    // TOR DB ER NAM EKHANE BOSAO - sir er ta chilo "section_t"
+   
     private $dbname = "jrsdb";
 
     private $conn;
@@ -36,7 +36,7 @@ class Database{
         return $exist;
     }
 
-    // Sir er ta te designation chilo na, tor form e ache tai 1 ta param barano
+    
     public function createuser($name, $phone, $email, $designation, $username, $password)
     {
         $hashpassword = password_hash($password, PASSWORD_DEFAULT);
