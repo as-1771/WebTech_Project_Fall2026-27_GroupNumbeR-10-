@@ -892,6 +892,21 @@ function toggleSkill(button) {
   document.getElementById("skillCount").innerText = count;
 }
 
+// before "Save to profile": put the kept skills in the hidden input
+function collectSkills()
+{
+  let buttons = document.querySelectorAll(".skill-btn.on");
+  let list = [];
+
+  for(let i = 0; i < buttons.length; i++)
+  {
+    list.push(buttons[i].innerText.substring(2));
+  }
+
+  document.getElementById("skillsInput").value = list.join(", ");
+  return true;
+}
+
 function showFileName() {
   let file = document.getElementById("resumeFile").files[0];
   if (file) {

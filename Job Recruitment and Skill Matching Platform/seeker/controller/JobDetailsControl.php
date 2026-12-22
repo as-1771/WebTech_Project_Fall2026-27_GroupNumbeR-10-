@@ -18,22 +18,43 @@ $ApplyError="";
 // which job? it comes from the link: job-details.php?id=12
 $jobId=$_GET["id"] ?? "";
 
-// seeker clicked "Apply now"
+// seeker clicked a button
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $jobId=$_POST["job_id"] ?? "";
 
-    if($db->hasApplied($jobId, $username))
+    // "Apply now"
+    if(isset($_POST["apply"]))
     {
-        $ApplyError="You already applied for this job";
+        if($db->hasApplied($jobId, $username))
+        {
+            $ApplyError="You already applied for this job";
+        }
+        else if($db->applyJob($jobId, $username))
+        {
+            $ApplyMessage="Application sent to the recruiter";
+        }
+        else
+        {
+            $ApplyError="Could not apply, please try again";
+        }
     }
-    else if($db->applyJob($jobId, $username))
+
+    // "Save job"
+    if(isset($_POST["save"]))
     {
-        $ApplyMessage="Application sent to the recruiter";
+        if(!$db->isSaved($jobId, $username))
+        {
+            $db->saveJob($jobId, $username);
+        }
+        $ApplyMessage="Job saved";
     }
-    else
+
+    // "Saved" clicked again = remove from saved
+    if(isset($_POST["unsave"]))
     {
-        $ApplyError="Could not apply, please try again";
+        $db->unsaveJob($jobId, $username);
+        $ApplyMessage="Job removed from saved jobs";
     }
 }
 
@@ -47,6 +68,7 @@ if(!$job)
 }
 
 $applied=$db->hasApplied($jobId, $username);
+$saved=$db->isSaved($jobId, $username);
 
 // skill match, same idea as the dashboard
 $mySkills=strtolower($db->getSeekerSkills($username));

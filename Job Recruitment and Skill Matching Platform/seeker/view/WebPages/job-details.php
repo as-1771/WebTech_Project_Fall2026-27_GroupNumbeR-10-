@@ -99,11 +99,18 @@
           <?php } else { ?>
             <form action="" method="post">
               <input type="hidden" name="job_id" value="<?php echo $job["id"]; ?>">
-              <button type="submit" class="btn btn-white full-width">Apply now</button>
+              <button type="submit" name="apply" class="btn btn-white full-width">Apply now</button>
             </form>
           <?php } ?>
 
-          <button class="btn btn-line full-width" id="saveBtn" onclick="saveJob()">Save job</button>
+          <form action="" method="post">
+            <input type="hidden" name="job_id" value="<?php echo $job["id"]; ?>">
+            <?php if($saved) { ?>
+              <button type="submit" name="unsave" class="btn btn-line full-width">Saved (click to remove)</button>
+            <?php } else { ?>
+              <button type="submit" name="save" class="btn btn-line full-width">Save job</button>
+            <?php } ?>
+          </form>
         </div>
 
       </div>

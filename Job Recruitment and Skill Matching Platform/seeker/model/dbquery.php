@@ -158,6 +158,81 @@ class DataBase
 
         return $apps;
     }
+
+    public function isSaved($jobId, $username)
+    {
+        $sql="SELECT id FROM seeker_saved_jobs WHERE job_id=? AND seeker_username=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("is",$jobId,$username);
+        $stmt->execute();
+        $stmt->store_result();
+        $saved=$stmt->num_rows>0;
+        $stmt->close();
+
+        return $saved;
+    }
+
+    public function saveJob($jobId, $username)
+    {
+        $sql="INSERT INTO seeker_saved_jobs(job_id, seeker_username) VALUES (?, ?)";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("is",$jobId,$username);
+        $success=$stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }
+
+    public function unsaveJob($jobId, $username)
+    {
+        $sql="DELETE FROM seeker_saved_jobs WHERE job_id=? AND seeker_username=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("is",$jobId,$username);
+        $success=$stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }
+
+    public function getSavedJobs($username)
+    {
+        $sql="SELECT * FROM seeker_saved_jobs WHERE seeker_username=? ORDER BY id DESC";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("s",$username);
+        $stmt->execute();
+        $result=$stmt->get_result();
+
+        $saved=[];
+        while($row=$result->fetch_assoc())
+        {
+            $saved[]=$row;
+        }
+        $stmt->close();
+
+        return $saved;
+    }
+
+    public function updateResume($fileName, $username)
+    {
+        $sql="UPDATE seeker_usertb SET resume=? WHERE username=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("ss",$fileName,$username);
+        $success=$stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }
+
+    public function updateSkills($skills, $username)
+    {
+        $sql="UPDATE seeker_usertb SET skills=? WHERE username=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("ss",$skills,$username);
+        $success=$stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }
 }
 
   

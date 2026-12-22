@@ -1,3 +1,4 @@
+<?php include "../../controller/SavedJobsControl.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,17 +8,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../UI/Job-Seeker.css?v=2">
 </head>
-<body onload="loadSeekerPage()">
+<body>
 
 <div class="page">
 
   <!-- SIDEBAR  -->
   <div class="sidebar">
-    <a href="seeker-dashboard.html" class="logo-text">✔ skillmatch</a>
+    <a href="seeker-dashboard.php" class="logo-text">✔ skillmatch</a>
 
     <div class="menu">
       <a href="seeker-dashboard.php"><span></span> Dashboard</a>
-      <a href="seeker-profile.htphpml"><span></span> My profile</a>
+      <a href="seeker-profile.php"><span></span> My profile</a>
       <a href="resume.php"><span></span> Resume analyzer</a>
       <a href="jobs.php"><span></span> Find jobs</a>
       <a href="saved-jobs.php" class="active"><span></span> Saved jobs</a>
@@ -27,7 +28,7 @@
     <div class="user">
       <div class="avatar" id="userAvatar">RU</div>
       <div>
-        <b id="userName">Rahim Uddin</b><br>
+        <b id="userName"><?php echo $username; ?></b><br>
         <a href="#" onclick="logout()">Log out</a>
       </div>
     </div>
@@ -38,106 +39,53 @@
     <div class="title-row">
       <div class="page-title">
         <h1>Saved jobs</h1>
-        <p id="savedCount">4 saved · sorted by match</p>
+        <p id="savedCount"><?php echo count($saved); ?> saved</p>
       </div>
-      <a href="jobs.html" class="btn btn-white">Browse more jobs</a>
+      <a href="jobs.php" class="btn btn-white">Browse more jobs</a>
     </div>
 
     <!-- shown only when no jobs are left -->
-    <div class="box empty" id="emptyBox">
+    <?php if(count($saved)==0) { ?>
+    <div class="box empty" id="emptyBox" style="display: block;">
       <h2>No saved jobs yet</h2>
       <p class="grey">Click Save on any job to keep it here.</p>
       <br>
-      <a href="jobs.html" class="btn btn-blue">Find jobs</a>
+      <a href="jobs.php" class="btn btn-blue">Find jobs</a>
     </div>
+    <?php } ?>
 
     <div class="job-grid">
 
+      <?php foreach($saved as $item) { ?>
       <div class="job-card saved-card">
         <div class="card-top">
-          <div class="company-logo bg-orange">PC</div>
-          <button class="save-icon" onclick="removeSaved(this)" title="Remove">★</button>
+          <div class="company-logo bg-blue">JOB</div>
+          <form action="" method="post">
+            <input type="hidden" name="job_id" value="<?php echo $item["job_id"]; ?>">
+            <button type="submit" class="save-icon" title="Remove">✕</button>
+          </form>
         </div>
         <div>
-          <h3>UI Designer</h3>
-          <p class="grey">PixelCraft · On-site</p>
+          <h3><?php echo htmlspecialchars($item["job"]["title"]); ?></h3>
+          <p class="grey"><?php echo htmlspecialchars($item["job"]["location"]); ?> · <?php echo htmlspecialchars($item["job"]["job_type"]); ?></p>
         </div>
         <div class="card-bottom">
-          <span>৳30k–45k</span>
-          <span class="urgent">Closes in 3 days</span>
+          <span>৳<?php echo htmlspecialchars($item["job"]["salary"]); ?></span>
+          <span class="grey">Closes <?php echo $item["job"]["deadline"]; ?></span>
         </div>
-        <div class="bar"><div class="fill" style="width: 80%"></div></div>
+        <div class="bar"><div class="fill" style="width: <?php echo $item["match"]; ?>%"></div></div>
         <div class="card-top">
-          <b style="color: #3B5BDB">80% match</b>
-          <a href="job-details.html" class="btn btn-black">Apply</a>
+          <b style="color: #3B5BDB"><?php echo $item["match"]; ?>% match</b>
+          <a href="job-details.php?id=<?php echo $item["job_id"]; ?>" class="btn btn-black">Apply</a>
         </div>
       </div>
-
-      <div class="job-card saved-card">
-        <div class="card-top">
-          <div class="company-logo bg-blue">TN</div>
-          <button class="save-icon" onclick="removeSaved(this)" title="Remove">★</button>
-        </div>
-        <div>
-          <h3>Frontend Developer</h3>
-          <p class="grey">TechNova · Remote</p>
-        </div>
-        <div class="card-bottom">
-          <span>৳40k–60k</span>
-          <span class="grey">Closes 10 Nov</span>
-        </div>
-        <div class="bar"><div class="fill" style="width: 72%"></div></div>
-        <div class="card-top">
-          <b style="color: #3B5BDB">72% match</b>
-          <a href="job-details.html" class="btn btn-black">Apply</a>
-        </div>
-      </div>
-
-      <div class="job-card saved-card">
-        <div class="card-top">
-          <div class="company-logo bg-green">DW</div>
-          <button class="save-icon" onclick="removeSaved(this)" title="Remove">★</button>
-        </div>
-        <div>
-          <h3>Junior Data Analyst</h3>
-          <p class="grey">DataWorks BD · Hybrid</p>
-        </div>
-        <div class="card-bottom">
-          <span>৳35k–50k</span>
-          <span class="grey">Closes 14 Nov</span>
-        </div>
-        <div class="bar"><div class="fill" style="width: 66%"></div></div>
-        <div class="card-top">
-          <b style="color: #3B5BDB">66% match</b>
-          <a href="job-details.html" class="btn btn-black">Apply</a>
-        </div>
-      </div>
-
-      <div class="job-card saved-card">
-        <div class="card-top">
-          <div class="company-logo bg-purple">SL</div>
-          <button class="save-icon" onclick="removeSaved(this)" title="Remove">★</button>
-        </div>
-        <div>
-          <h3>WordPress Developer</h3>
-          <p class="grey">SiteLab · Remote</p>
-        </div>
-        <div class="card-bottom">
-          <span>৳30k–40k</span>
-          <span class="urgent">Closes tomorrow</span>
-        </div>
-        <div class="bar"><div class="fill" style="width: 55%"></div></div>
-        <div class="card-top">
-          <b style="color: #3B5BDB">55% match</b>
-          <a href="job-details.html" class="btn btn-black">Apply</a>
-        </div>
-      </div>
+      <?php } ?>
 
     </div>
   </div>
 
 </div>
 
-<script src="../../Logic/Job-Seeker.js"></script>
+<script src="../Job-Seeker.js?v=4"></script>
 </body>
 </html>
