@@ -1,9 +1,9 @@
-<?php include "RegisterControl.php"; ?>
+<?php include "../../controller/RegisterControl.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
     <title>Job Seeker Registration</title>
-    <link rel="stylesheet" href="Job-Seeker.css?v=1">
+    <link rel="stylesheet" href="../UI/Job-Seeker.css?v=2">
 </head>
 <body>
 
@@ -188,14 +188,14 @@
             <button type="reset" class="btn white">Reset</button>
 
             <p class="link-text">
-                Already have an account? <a href="../login.html">Login</a> ·
-                <a href="../index.html">← Back</a>
+                Already have an account? <a href="login.php">Login</a> ·
+                <a href="../../../index.html">&larr; Back</a>
             </p>
         </fieldset>
 
     </form>
 
-    <script src="Job-Seeker.js?v=2"></script>
+    <script src="../Job-Seeker.js?v=3"></script>
 
 </body>
 </html>

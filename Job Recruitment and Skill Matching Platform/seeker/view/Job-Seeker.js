@@ -16,24 +16,31 @@ function showPassword()
         confirm.type = "password";
     }
 }
-document.getElementById("Degree").addEventListener("change",function(){
-  if(this.value=="Other"){
-    document.getElementById("Otherdeg").classList.remove("hidden");
-  }
-  else{
-    document.getElementById("Otherdeg").classList.add("hidden");
-  }
-});
 
-document.getElementById("Skills").addEventListener("change",function(){
-  if(this.checked)
-  {
-    document.getElementById("OtherSkills").classList.remove("hidden");
-  }
-  else{
-    document.getElementById("OtherSkills").classList.add("hidden");
-  }
-});
+if(document.getElementById("Degree"))
+{
+  document.getElementById("Degree").addEventListener("change",function(){
+    if(this.value=="Other"){
+      document.getElementById("Otherdeg").classList.remove("hidden");
+    }
+    else{
+      document.getElementById("Otherdeg").classList.add("hidden");
+    }
+  });
+}
+
+if(document.getElementById("Skills"))
+{
+  document.getElementById("Skills").addEventListener("change",function(){
+    if(this.checked)
+    {
+      document.getElementById("OtherSkills").classList.remove("hidden");
+    }
+    else{
+      document.getElementById("OtherSkills").classList.add("hidden");
+    }
+  });
+}
 
 function collect_data()
 {
@@ -366,6 +373,15 @@ function validateConfirmPassword()
     Error.classList.remove("error");
     return true;
   }
+}
+
+
+function checkLogin()
+{
+  let validUsername = validateUsername();
+  let validPassword = validatePassword();
+
+  return validUsername && validPassword;
 }
 
 // function validateFirstName()

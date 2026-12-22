@@ -14,7 +14,7 @@ class DataBase
 
    public function UserExist($username,$email)
    {
-    $sql="SELECT id FROM registertb WHERE username=? OR email=?";
+    $sql="SELECT id FROM seeker_usertb WHERE username=? OR email=?";
     $stmt=$this->conn->prepare($sql);
     $stmt->bind_param("ss",$username,$email);
     $stmt->execute();
@@ -29,13 +29,28 @@ class DataBase
     public function createuser($fname, $lname, $email, $phone, $place, $about,$degree, $institution, $passingyear, $cgpa,$expr, $skills, $username, $password) 
     {
         $hashedPassword=password_hash($password, PASSWORD_DEFAULT);
-        $sql = "INSERT INTO registertb(fname, lname, email, phone, location, about, degree, institution,passing_year, cgpa, experience, skills, username, password)VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO seeker_usertb(fname, lname, email, phone, location, about, degree, institution,passing_year, cgpa, experience, skills, username, password)VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt=$this->conn->prepare($sql);
         $stmt->bind_param("ssssssssidssss",$fname, $lname, $email, $phone, $place, $about, $degree, $institution, $passingyear, $cgpa, $expr, $skills, $username, $hashedPassword);
         $success=$stmt->execute();
         $stmt->close();
         return $success;
 
+    }
+    public function LoginUser($username,$password)
+    {
+        $sql="SELECT id,username, password FROM seeker_usertb WHERE username = ?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("s",$username);
+        $stmt->execute();
+        $result=$stmt->get_result();
+        $user=$result->fetch_assoc();
+        $stmt->close();
+        if($user && password_verify($password,$user["password"]))
+            {
+                return $user;
+            }
+        return null;
     }
 }
 

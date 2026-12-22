@@ -1,6 +1,5 @@
 <?php
- require_once "dbquery.php";
-
+require_once __DIR__ . "/../model/dbquery.php";
 function validateFname($fname)
 {
     if(!preg_match("/^[a-zA-Z][a-zA-Z .]{1,29}$/", $fname))

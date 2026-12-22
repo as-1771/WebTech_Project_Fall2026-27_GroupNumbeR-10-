@@ -1350,7 +1350,8 @@ body > form > .frame {
    Job-Seeker's fieldset/legend stay the default. The Common
    pill-style legend is only used inside .section. */
 
-.section fieldset {
+.section fieldset,
+.form-box fieldset {
   border: 1px solid #DDE2EC;
   border-radius: 15px;
   margin: 0 0 10px;
@@ -1358,7 +1359,8 @@ body > form > .frame {
   background: transparent;
 }
 
-.section legend {
+.section legend,
+.form-box legend {
   float: none;
   width: auto;
   margin-bottom: 0;
@@ -1479,6 +1481,8 @@ td p {
 .link-text {
   text-align: center;
   font-size: 14px;
+  text-decoration: none;
+  margin-top: 16px;
 }
 
 /* demo account box on the login page */
