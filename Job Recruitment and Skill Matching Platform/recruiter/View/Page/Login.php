@@ -20,7 +20,7 @@ include "../../Controller/LoginController.php";
         </div>
     </div>
 
-    <p style="text-align:center; color:#dc2626; font-weight:600; margin-bottom:14px;"><?php echo $Message; ?></p>
+    <p class="login-message"><?php echo $Message; ?></p>
 
     <form method="post" action="" novalidate>
         <div class="form-group">
@@ -36,8 +36,8 @@ include "../../Controller/LoginController.php";
         </div>
 
         <div class="form-group">
-            <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;">
-                <input type="checkbox" name="remember" id="remember" style="width:auto; accent-color:#2563eb;" <?php if($Remember) echo "checked"; ?>> Remember Me
+            <label class="remember-label">
+                <input type="checkbox" name="remember" id="remember" class="remember-checkbox" <?php if($Remember) echo "checked"; ?>> Remember Me
             </label>
         </div>
 

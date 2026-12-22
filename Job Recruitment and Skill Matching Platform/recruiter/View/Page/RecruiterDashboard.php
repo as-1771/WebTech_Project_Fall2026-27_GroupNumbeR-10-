@@ -17,7 +17,7 @@ include "../../Controller/RecruiterDashboardController.php";
 <input type="hidden" id="serverProfileDesignation" value="<?php echo htmlspecialchars($profileData["designation"] ?? ""); ?>">
 <input type="hidden" id="serverProfileUsername" value="<?php echo htmlspecialchars($profileData["username"] ?? ""); ?>">
 <?php foreach($serverJobs as $job) { ?>
-<div class="server-job" style="display:none;" data-id="<?php echo (int)$job["id"]; ?>" data-title="<?php echo htmlspecialchars($job["title"]); ?>" data-location="<?php echo htmlspecialchars($job["location"]); ?>" data-salary="<?php echo htmlspecialchars($job["salary"]); ?>" data-vacancy="<?php echo htmlspecialchars($job["vacancy"]); ?>" data-experience="<?php echo htmlspecialchars($job["experience"]); ?>" data-job-type="<?php echo htmlspecialchars($job["jobType"]); ?>" data-deadline="<?php echo htmlspecialchars($job["deadline"]); ?>" data-skills="<?php echo htmlspecialchars($job["skills"]); ?>" data-description="<?php echo htmlspecialchars($job["description"]); ?>"></div>
+<div class="server-job hidden-data" data-id="<?php echo (int)$job["id"]; ?>" data-title="<?php echo htmlspecialchars($job["title"]); ?>" data-location="<?php echo htmlspecialchars($job["location"]); ?>" data-salary="<?php echo htmlspecialchars($job["salary"]); ?>" data-vacancy="<?php echo htmlspecialchars($job["vacancy"]); ?>" data-experience="<?php echo htmlspecialchars($job["experience"]); ?>" data-job-type="<?php echo htmlspecialchars($job["jobType"]); ?>" data-deadline="<?php echo htmlspecialchars($job["deadline"]); ?>" data-skills="<?php echo htmlspecialchars($job["skills"]); ?>" data-description="<?php echo htmlspecialchars($job["description"]); ?>"></div>
 <?php } ?>
 
 
@@ -103,7 +103,7 @@ include "../../Controller/RecruiterDashboardController.php";
 
             <form id="jobPostForm" method="post" action="" novalidate>
                 <input type="hidden" id="jobIdInput" name="jobId" value="0">
-                <p style="text-align:center; color:#15803d; font-weight:600;"><?php echo $jobMessage; ?></p>
+                <p class="job-message"><?php echo $jobMessage; ?></p>
                 <div class="form-group">
                     <label for="jobTitleInput">Job Title</label>
                     <input type="text" id="jobTitleInput" name="jobTitle" class="form-input" placeholder="e.g. Full Stack Engineer">
@@ -177,7 +177,7 @@ include "../../Controller/RecruiterDashboardController.php";
         </div>
     </div>
 
-    <form id="deleteJobForm" method="post" action="" style="display:none;"><input type="hidden" id="deleteJobInput" name="deleteJob" value=""></form>
+    <form id="deleteJobForm" method="post" action="" class="hidden-data"><input type="hidden" id="deleteJobInput" name="deleteJob" value=""></form>
         <div id="tab-profile" class="tab-content">
         <div class="job-post-card">
             <h3>Recruiter Profile</h3>

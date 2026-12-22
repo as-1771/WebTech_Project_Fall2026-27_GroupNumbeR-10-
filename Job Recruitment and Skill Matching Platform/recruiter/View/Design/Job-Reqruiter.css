@@ -639,3 +639,16 @@ body {
 .logout-link:hover {
     text-decoration: underline;
 }
+
+/* External CSS moved from PHP and JS inline styles */
+.login-message{text-align:center;color:#dc2626;font-weight:600;margin-bottom:14px}
+.remember-label{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer}
+.remember-checkbox{width:auto;accent-color:#2563eb}
+.hidden-data{display:none}
+.job-message{text-align:center;color:#15803d;font-weight:600}
+.empty-message{text-align:center;color:#64748b;font-size:13px}
+.empty-message-padding{padding:15px}
+.grid-line-50{bottom:50%}
+.grid-line-100{bottom:100%}
+.job-description{margin-top:4px;color:#475569}
+.not-provided{color:#94a3b8;font-weight:500}

@@ -125,7 +125,7 @@ function renderCandidates() {
     });
 
     if (filtered.length === 0) {
-        listContainer.innerHTML = `<div style="text-align:center; padding: 15px; color:#64748b; font-size:13px;">No applicants found for "${currentFilter}" filter.</div>`;
+        listContainer.innerHTML = `<div class="empty-message empty-message-padding">No applicants found for "${currentFilter}" filter.</div>`;
         return;
     }
 
@@ -164,7 +164,7 @@ function renderDetailPanel() {
     if (!panel) return;
 
     if (!candidate) {
-        panel.innerHTML = `<div style="text-align:center; color:#64748b; font-size:13px;">Select a candidate to view details</div>`;
+        panel.innerHTML = `<div class="empty-message">Select a candidate to view details</div>`;
         return;
     }
 
@@ -223,13 +223,16 @@ function renderChart() {
     const xAxis = document.getElementById("xAxis");
     if (!chartBars || !xAxis) return;
 
-    chartBars.innerHTML = `<div class="grid-line" style="bottom: 50%;"></div><div class="grid-line" style="bottom: 100%;"></div>`;
+    chartBars.innerHTML = `<div class="grid-line grid-line-50"></div><div class="grid-line grid-line-100"></div>`;
     xAxis.innerHTML = "";
 
     candidates.forEach(c => {
         const barWrapper = document.createElement("div");
         barWrapper.className = "bar-wrapper";
-        barWrapper.innerHTML = `<div class="bar" style="height: ${c.score}%;"></div>`;
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = c.score + "%";
+        barWrapper.appendChild(bar);
         chartBars.appendChild(barWrapper);
 
         const label = document.createElement("span");
@@ -401,7 +404,7 @@ function renderJobsList() {
     if (!listContainer) return;
 
     if (jobs.length === 0) {
-        listContainer.innerHTML = `<p style="color:#64748b; font-size:13px; text-align:center;">No job postings available.</p>`;
+        listContainer.innerHTML = `<p class="empty-message">No job postings available.</p>`;
         return;
     }
 
@@ -424,7 +427,7 @@ function renderJobsList() {
                 <p>💼 <strong>Type:</strong> ${j.jobType || 'Full-Time Job'} | 📍 <strong>Location:</strong> ${j.location} | 💰 <strong>Salary:</strong> ${j.salary}</p>
                 <p>⏱️ <strong>Exp:</strong> ${j.experience} | 📅 <strong>Deadline:</strong> ${displayDeadline || 'N/A'}</p>
                 <p><strong>Required Skills:</strong> ${j.skills}</p>
-                <p style="margin-top: 4px; color: #475569;"><strong>Description:</strong> ${j.description}</p>
+                <p class="job-description"><strong>Description:</strong> ${j.description}</p>
             </div>
             <div class="job-actions">
                 <button class="btn-edit" onclick="editJob(${j.id})">Edit</button>
@@ -525,7 +528,7 @@ function renderProfileSection() {
         } else {
             card.innerHTML = `
                 <div class="profile-field-label">${field.label}</div>
-                <div class="profile-field-value">${value ? escapeHtml(value) : '<span style="color:#94a3b8; font-weight:500;">Not provided yet</span>'}</div>
+                <div class="profile-field-value">${value ? escapeHtml(value) : '<span class="not-provided">Not provided yet</span>'}</div>
                 <div class="profile-field-actions">
                     <button type="button" class="btn-edit" onclick="startProfileFieldEdit('${field.key}')">Edit</button>
                 </div>
