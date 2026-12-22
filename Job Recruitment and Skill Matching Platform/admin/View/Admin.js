@@ -221,61 +221,7 @@ function searchSeekersBySkill() {
     xhr.open("GET", "../../Controller/SkillSearchController.php?skills=" + encodeURIComponent(selectedSkills.join(",")), true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
-            let seekers = JSON.parse(xhr.responseText);
-            resultBox.innerHTML = "";
-
-            if (seekers.length === 0) {
-                let message = document.createElement("p");
-                message.className = "skill-no-result";
-                message.textContent = "No job seeker found with the selected skills.";
-                resultBox.appendChild(message);
-                return;
-            }
-
-            let table = document.createElement("table");
-            table.className = "data-table";
-
-            let headerRow = document.createElement("tr");
-            let headers = ["Name", "Email", "Skills", "Match"];
-            headers.forEach(function (headerText) {
-                let th = document.createElement("th");
-                th.textContent = headerText;
-                headerRow.appendChild(th);
-            });
-            table.appendChild(headerRow);
-
-            seekers.forEach(function (seeker) {
-                let row = document.createElement("tr");
-
-                let nameCell = document.createElement("td");
-                let nameStrong = document.createElement("strong");
-                nameStrong.textContent = seeker.name;
-                nameCell.appendChild(nameStrong);
-                row.appendChild(nameCell);
-
-                let emailCell = document.createElement("td");
-                emailCell.textContent = seeker.email;
-                row.appendChild(emailCell);
-
-                let skillsCell = document.createElement("td");
-                skillsCell.textContent = seeker.skills;
-                row.appendChild(skillsCell);
-
-                let matchCell = document.createElement("td");
-                let badge = document.createElement("span");
-                badge.textContent = seeker.match_type;
-                if (seeker.match_type === "Full Match") {
-                    badge.className = "badge-active";
-                } else {
-                    badge.className = "badge-pending";
-                }
-                matchCell.appendChild(badge);
-                row.appendChild(matchCell);
-
-                table.appendChild(row);
-            });
-
-            resultBox.appendChild(table);
+            resultBox.innerHTML = xhr.responseText;
         }
     };
     xhr.send();

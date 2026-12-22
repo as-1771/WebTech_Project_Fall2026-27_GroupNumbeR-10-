@@ -2,10 +2,7 @@
 session_start();
 require_once __DIR__ . "/../Model/db.php";
 
-header("Content-Type: application/json");
-
 if (!isset($_SESSION["admin_username"]) || !isset($_GET["skills"]) || $_GET["skills"] == "") {
-    echo json_encode(array());
     exit();
 }
 
@@ -41,5 +38,23 @@ usort($matched_seekers, function ($a, $b) {
     return $b["matched_count"] - $a["matched_count"];
 });
 
-echo json_encode($matched_seekers);
+if (count($matched_seekers) == 0) {
+    echo "<p class='skill-no-result'>No job seeker found with the selected skills.</p>";
+    exit();
+}
+
+echo "<table class='data-table'>";
+echo "<tr><th>Name</th><th>Email</th><th>Skills</th><th>Match</th></tr>";
+
+foreach ($matched_seekers as $seeker) {
+    $badge_class = $seeker["match_type"] == "Full Match" ? "badge-active" : "badge-pending";
+    echo "<tr>";
+    echo "<td><strong>" . $seeker["name"] . "</strong></td>";
+    echo "<td>" . $seeker["email"] . "</td>";
+    echo "<td>" . $seeker["skills"] . "</td>";
+    echo "<td><span class='" . $badge_class . "'>" . $seeker["match_type"] . "</span></td>";
+    echo "</tr>";
+}
+
+echo "</table>";
 ?>
