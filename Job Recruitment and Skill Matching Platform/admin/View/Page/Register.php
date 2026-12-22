@@ -9,14 +9,14 @@
     <title>Admin Registration - AI Recruitment Platform</title>
 </head>
 <body>
-    <div class="container register-container">
+    <div class="register-container">
         <div class="header">
             <h1> Admin Registration Portal </h1>
         </div>
 
         <?php if ($DBError != "") { echo "<p class='error-center'>$DBError</p>"; } ?>
 
-        <form id="adminRegisterForm" method="POST" action="Register.php">
+        <form id="adminRegisterForm" method="POST">
             <fieldset>
                 <legend> Admin Information </legend>
                 <table>
@@ -71,7 +71,7 @@
                                 At least 8 characters with uppercase, lowercase, and a number
                             </div>
                             <div>
-                                <input type="checkbox" id="togglePass" onclick="togglePasswordVisibility('Password')" class="checkbox-no-margin"> 
+                                <input type="checkbox" id="togglePass" class="checkbox-no-margin">
                                 <label for="togglePass">Show Password</label>
                             </div>
                             <p id="PassError" class="error-text"><?php echo $PassError; ?></p>
@@ -82,7 +82,7 @@
                         <td>
                             <input type="password" name="ConfirmPassword" id="ConfirmPassword" placeholder="Re-enter password">
                             <div>
-                                <input type="checkbox" id="toggleConfirmPass" onclick="togglePasswordVisibility('ConfirmPassword')" class="checkbox-no-margin"> 
+                                <input type="checkbox" id="toggleConfirmPass" class="checkbox-no-margin">
                                 <label for="toggleConfirmPass">Show Confirm Password</label>
                             </div>
                             <p id="ConfirmPassError" class="error-text"><?php echo $ConfirmPassError; ?></p>

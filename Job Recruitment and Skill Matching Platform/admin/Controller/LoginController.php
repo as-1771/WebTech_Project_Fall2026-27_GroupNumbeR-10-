@@ -35,9 +35,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             header("Location: Dashboard.php");
             exit();
-        } else {
-            $LoginError = "Invalid username or password!";
         }
+
+        $LoginError = "Invalid username or password!";
     }
 }
 ?>

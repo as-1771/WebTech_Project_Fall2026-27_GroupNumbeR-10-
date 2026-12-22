@@ -4,23 +4,16 @@ class Database{
     private $user = "root";
     private $pass = "";
     private $dbname = "jrsdb";
-
     private $conn;
+
     public function __construct()
     {
-       $this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname);
-       if($this->conn->connect_error)
+        $this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname);
+        if($this->conn->connect_error)
         {
             die("database connection failed" .$this->conn->connect_error);
         }
         $this->conn->set_charset("utf8mb4");
-    }
-    public function __destruct()
-    {
-        if($this->conn)
-            {
-                $this->conn->close();
-            }
     }
 
     public function userExist($username, $email)
@@ -68,9 +61,9 @@ class Database{
         $user = $result->fetch_assoc();
         $stmt->close();
         if($user && password_verify($Password, $user["password"]))
-            {
-                return $user;
-            }
+        {
+            return $user;
+        }
         return null;
     }
 
@@ -86,22 +79,14 @@ class Database{
     {
         $sql = "SELECT id, fname, lname, email, phone, location, about, degree, institution, passing_year, cgpa, experience, skills, created_at FROM seeker_usertb ORDER BY id ASC";
         $result = $this->conn->query($sql);
-        $users = array();
-        while ($row = $result->fetch_assoc()) {
-            $users[] = $row;
-        }
-        return $users;
+        return $result->fetch_all(MYSQLI_ASSOC);
     }
 
     public function getAllRecruiters()
     {
         $sql = "SELECT id, name, phone, email, designation, username FROM recruiter_users ORDER BY id ASC";
         $result = $this->conn->query($sql);
-        $users = array();
-        while ($row = $result->fetch_assoc()) {
-            $users[] = $row;
-        }
-        return $users;
+        return $result->fetch_all(MYSQLI_ASSOC);
     }
 
     public function deleteSeeker($id)
@@ -134,11 +119,7 @@ class Database{
     {
         $sql = "SELECT id, username, title, location, salary, vacancy, experience, job_type, deadline, skills, description FROM recruiter_jobs ORDER BY id ASC";
         $result = $this->conn->query($sql);
-        $jobs = array();
-        while ($row = $result->fetch_assoc()) {
-            $jobs[] = $row;
-        }
-        return $jobs;
+        return $result->fetch_all(MYSQLI_ASSOC);
     }
 
     public function deleteJob($id)

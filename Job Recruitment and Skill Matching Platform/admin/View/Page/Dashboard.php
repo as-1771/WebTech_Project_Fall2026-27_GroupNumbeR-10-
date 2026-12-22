@@ -118,7 +118,7 @@
                             <td><?php echo htmlspecialchars($user['email']); ?></td>
                             <td><span class="badge-active">Active</span></td>
                             <td>
-                                <form method="POST" action="">
+                                <form method="POST">
                                     <input type="hidden" name="remove_id" value="<?php echo $user['id']; ?>">
                                     <input type="hidden" name="remove_role" value="<?php echo htmlspecialchars($user['role']); ?>">
                                     <input type="hidden" name="remove_username" value="<?php echo htmlspecialchars($user['username']); ?>">
@@ -178,7 +178,7 @@
                             <td><?php echo htmlspecialchars($job['job_type']); ?></td>
                             <td><?php echo htmlspecialchars($job['vacancy']); ?></td>
                             <td>
-                                <form method="POST" action="">
+                                <form method="POST">
                                     <input type="hidden" name="remove_job_id" value="<?php echo $job['id']; ?>">
                                     <button type="submit" name="remove_job" class="btn-action-small btn-danger remove-job-btn" data-job-title="<?php echo htmlspecialchars($job['title']); ?>">Remove</button>
                                 </form>
@@ -227,7 +227,6 @@
                         <td><label for="SkillName">Add Skill Category Tag:</label></td>
                         <td>
                             <input type="text" id="SkillName" name="SkillName" placeholder="Select skill from the list" readonly>
-                            <p id="SkillError"></p>
                         </td>
                         <td width="20%"><button type="button" class="btn-action-small" id="toggleSkillBtn">+ Add Skill Tag</button></td>
                     </tr>
@@ -245,7 +244,7 @@
 
             <fieldset id="account" class="tab-content">
                 <legend> Admin Account Profile & Settings </legend>
-                <form id="profileForm" method="POST" action="" autocomplete="off">
+                <form method="POST" autocomplete="off">
                     <input type="hidden" name="old_username" value="<?php echo $admin_profile['username'] ?? ''; ?>">
                     <table>
                         <tr>

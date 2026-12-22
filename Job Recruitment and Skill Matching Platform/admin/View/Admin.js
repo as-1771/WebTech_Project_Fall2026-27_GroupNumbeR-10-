@@ -1,19 +1,13 @@
-console.log("Admin Registration & Dashboard JS Loaded");
-
-document.addEventListener("DOMContentLoaded", function () 
-{
-                let ctx = document.getElementById('growthChart');
-    if (ctx && typeof Chart !== "undefined") 
-        {
+document.addEventListener("DOMContentLoaded", function () {
+    let ctx = document.getElementById('growthChart');
+    if (ctx && typeof Chart !== "undefined") {
         let totalUserCount = parseInt(document.getElementById('total_user_count').value) || 0;
         let totalJobCount = parseInt(document.getElementById('total_job_count').value) || 0;
         let totalSeekerCount = parseInt(document.getElementById('total_seeker_count').value) || 0;
 
-        new Chart(ctx.getContext('2d'), 
-        {
+        new Chart(ctx.getContext('2d'), {
             type: 'bar',
-            data: 
-            {
+            data: {
                 labels: [''],
                 datasets: [
                     {
@@ -39,88 +33,36 @@ document.addEventListener("DOMContentLoaded", function ()
                     }
                 ]
             },
-            options: 
-            {
+            options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: 
-                {
-                    legend: 
-                    {
+                plugins: {
+                    legend: {
                         position: 'top'
                     }
                 },
-                scales:
-                 {
+                scales: {
                     x: {
-                        ticks:
-                        {
+                        ticks: {
                             display: false
                         },
-                        grid:
-                        {
+                        grid: {
                             display: false
                         }
                     },
-                    y: 
-                    {
+                    y: {
                         beginAtZero: true,
                         grace: '10%',
-                        title: 
-                        {
+                        title: {
                             display: true,
                             text: 'Total Count'
                         },
-                        ticks: 
-                        {
+                        ticks: {
                             stepSize: 1,
                             precision: 0
                         }
                     }
                 }
-            }
-        });
-    }
-
-    const newEmpForm = document.getElementById("newEmployerForm");
-    if (newEmpForm) {
-        newEmpForm.addEventListener("submit", function (event) {
-            if (!validateNewEmployer()) {
-                event.preventDefault();
-            } else {
-                event.preventDefault();
-                
-                let compName = document.getElementById("newCompName").value.trim();
-                let email = document.getElementById("newEmail").value.trim();
-                
-                let tableBody = document.querySelector("#userTable tbody");
-                let newId = "USR-" + Math.floor(103 + Math.random() * 900);
-
-                let newRow = document.createElement("tr");
-                newRow.setAttribute("style", "cursor: pointer;");
-                newRow.setAttribute("data-role", "Employer");
-                newRow.setAttribute("onclick", `showUserDetails('${newId}')`);
-                
-                newRow.innerHTML = `
-                    <td><a href="javascript:void(0)" style="color: #2563eb; font-weight: bold;">${newId}</a></td>
-                    <td><strong>${compName}</strong></td>
-                    <td>Employer</td>
-                    <td>${email}</td>
-                    <td><span class="badge-active">Active</span></td>
-                    <td><button class="btn-action-small btn-danger" onclick="event.stopPropagation(); alert('User Account Suspended')">Suspend</button></td>
-                `;
-
-                tableBody.appendChild(newRow);
-
-                alert("New Employer Account Created Successfully!");
-                
-                newEmpForm.reset();
-                document.getElementById("addUserBox").style.display = "none";
-                document.getElementById("NewCompError").innerHTML = "";
-                document.getElementById("NewEmailError").innerHTML = "";
-                document.getElementById("NewPhoneError").innerHTML = "";
-                document.getElementById("NewUserError").innerHTML = "";
-                document.getElementById("NewPassError").innerHTML = "";
             }
         });
     }
@@ -169,7 +111,7 @@ document.addEventListener("DOMContentLoaded", function ()
         jobTypeFilter.addEventListener("change", filterJobTable);
     }
 
-        let userRows = document.querySelectorAll(".user-row");
+    let userRows = document.querySelectorAll(".user-row");
     userRows.forEach(function (row) {
         row.addEventListener("click", function () {
             showUserDetails(row);
@@ -226,6 +168,20 @@ document.addEventListener("DOMContentLoaded", function ()
     if (toggleLoginPass) {
         toggleLoginPass.addEventListener("click", function () {
             togglePasswordVisibility("Password");
+        });
+    }
+
+    const togglePass = document.getElementById("togglePass");
+    if (togglePass) {
+        togglePass.addEventListener("click", function () {
+            togglePasswordVisibility("Password");
+        });
+    }
+
+    const toggleConfirmPass = document.getElementById("toggleConfirmPass");
+    if (toggleConfirmPass) {
+        toggleConfirmPass.addEventListener("click", function () {
+            togglePasswordVisibility("ConfirmPassword");
         });
     }
 
@@ -325,79 +281,6 @@ function searchSeekersBySkill() {
     xhr.send();
 }
 
-function toggleAddUserForm() {
-    let box = document.getElementById("addUserBox");
-    if (box) {
-        if (box.style.display === "none") {
-            box.style.display = "block";
-        } else {
-            box.style.display = "none";
-        }
-    }
-}
-
-function validateNewEmployer() {
-    let isValid = true;
-
-    let compName = document.getElementById("newCompName").value.trim();
-    let compErr = document.getElementById("NewCompError");
-    if (compName === "") {
-        compErr.innerHTML = "Company name is required";
-        isValid = false;
-    } else {
-        compErr.innerHTML = "";
-    }
-
-    let email = document.getElementById("newEmail").value.trim();
-    let emailErr = document.getElementById("NewEmailError");
-    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (email === "") {
-        emailErr.innerHTML = "Email is required";
-        isValid = false;
-    } else if (!emailRegex.test(email)) {
-        emailErr.innerHTML = "Invalid email format";
-        isValid = false;
-    } else {
-        emailErr.innerHTML = "";
-    }
-
-    let phone = document.getElementById("newPhone").value.trim();
-    let phoneErr = document.getElementById("NewPhoneError");
-    if (phone === "") {
-        phoneErr.innerHTML = "Phone number is required";
-        isValid = false;
-    } else {
-        phoneErr.innerHTML = "";
-    }
-
-    let username = document.getElementById("newUsername").value.trim();
-    let userErr = document.getElementById("NewUserError");
-    if (username === "") {
-        userErr.innerHTML = "Username is required";
-        isValid = false;
-    } else if (username.length < 4 || username.length > 15) {
-        userErr.innerHTML = "Username must be between 4 to 15 characters";
-        isValid = false;
-    } else {
-        userErr.innerHTML = "";
-    }
-
-    let password = document.getElementById("newPassword").value;
-    let passErr = document.getElementById("NewPassError");
-    let passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
-    if (password === "") {
-        passErr.innerHTML = "Password is required";
-        isValid = false;
-    } else if (!passRegex.test(password)) {
-        passErr.innerHTML = "Must be 8+ chars with uppercase, lowercase & number";
-        isValid = false;
-    } else {
-        passErr.innerHTML = "";
-    }
-
-    return isValid;
-}
-
 function filterUserTable() {
     let filterValue = document.getElementById("roleFilter").value;
     let tableRows = document.querySelectorAll("#userTable tbody tr");
@@ -462,7 +345,6 @@ function showSection(sectionId, element) {
     let navLinks = document.getElementsByClassName("nav-link");
     for (let i = 0; i < navLinks.length; i++) {
         navLinks[i].classList.remove("active");
-        navLinks[i].style.backgroundColor = "transparent";
     }
 
     let selectedSection = document.getElementById(sectionId);
@@ -472,7 +354,6 @@ function showSection(sectionId, element) {
 
     if (element) {
         element.classList.add("active");
-        element.style.backgroundColor = "#3b82f6";
     }
 }
 

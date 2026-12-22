@@ -9,14 +9,14 @@
     <title>Admin Login - AI Recruitment Platform</title>
 </head>
 <body>
-    <div class="container login-container">
+    <div class="login-container">
         <div class="header">
             <h1> Admin Login Portal </h1>
         </div>
 
         <?php if ($LoginError != "") { echo "<p class='error-center'>$LoginError</p>"; } ?>
 
-        <form id="adminLoginForm" method="POST" action="Login.php" autocomplete="on">
+        <form method="POST" autocomplete="on">
             <fieldset>
                 <legend> Login </legend>
                 <table>

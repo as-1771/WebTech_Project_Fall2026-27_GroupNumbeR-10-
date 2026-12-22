@@ -34,12 +34,6 @@ body{
     margin-bottom: 20px;
 }
 
-.sidebar-header h2 {
-    color: #3b82f6;
-    margin: 0;
-    font-size: 22px;
-}
-
 .sidebar-title {
     color: #ffffff;
     margin: 0;
@@ -252,12 +246,9 @@ th{
 }
 
 input[type="text"],
-input[type="number"],
 input[type="email"],
 input[type="password"],
-input[type="date"],
-select,
-textarea{
+select{
     width: 95%;
     padding: 10px 12px;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
@@ -266,10 +257,6 @@ textarea{
     border-radius: 6px;
     background-color: #f8fafc;
     color: #0f172a;
-}
-
-textarea{
-    height: 90px;
 }
 
 input[type="radio"],
@@ -483,10 +470,6 @@ input[type="reset"],
 .register-container {
     max-width: 800px;
     margin: 30px auto;
-}
-
-.error-text {
-    color: red;
 }
 
 .error-center {
