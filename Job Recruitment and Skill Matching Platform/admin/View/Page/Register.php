@@ -97,6 +97,9 @@
                 <input type="reset" id="reset" value="Reset">
             </div>
             <p class="auth-link-text">Already have an account? <a href="Login.php" class="auth-link">Login</a></p>
+            <div class="back-btn-box">
+                <a href="../../../index.html" class="back-btn">Back</a>
+            </div>
         </form>
     </div>
 </body>

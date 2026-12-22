@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function ()
             type: 'bar',
             data: 
             {
-                labels: ['Current'],
+                labels: [''],
                 datasets: [
                     {
                         label: 'Total Registered Users',
@@ -53,10 +53,13 @@ document.addEventListener("DOMContentLoaded", function ()
                 scales:
                  {
                     x: {
-                        title: 
+                        ticks:
                         {
-                            display: true,
-                            text: 'Category'
+                            display: false
+                        },
+                        grid:
+                        {
+                            display: false
                         }
                     },
                     y: 
@@ -131,22 +134,22 @@ document.addEventListener("DOMContentLoaded", function ()
         });
     }
 
-    const skillForm = document.getElementById("skillForm");
-    if (skillForm) {
-        skillForm.addEventListener("submit", function (event) {
-            let skillInput = document.getElementById("SkillName").value.trim();
-            let err = document.getElementById("SkillError");
-            if (skillInput === "") {
-                err.innerHTML = "Please enter a valid skill tag";
-                event.preventDefault();
+    const toggleSkillBtn = document.getElementById("toggleSkillBtn");
+    if (toggleSkillBtn) {
+        toggleSkillBtn.addEventListener("click", function () {
+            let box = document.getElementById("skillCheckboxBox");
+            if (box.style.display === "block") {
+                box.style.display = "none";
             } else {
-                err.innerHTML = "";
-                event.preventDefault();
-                alert("Skill Tag Added Successfully!");
-                document.getElementById("SkillName").value = "";
+                box.style.display = "block";
             }
         });
     }
+
+    let skillCheckboxes = document.querySelectorAll(".skill-checkbox");
+    skillCheckboxes.forEach(function (checkbox) {
+        checkbox.addEventListener("change", searchSeekersBySkill);
+    });
 
     let navLinks = document.querySelectorAll(".nav-link[data-section]");
     navLinks.forEach(function (link) {
@@ -238,6 +241,89 @@ document.addEventListener("DOMContentLoaded", function ()
         editProfileBtn.addEventListener("click", enableProfileEdit);
     }
 });
+
+function searchSeekersBySkill() {
+    let selectedSkills = [];
+    let skillCheckboxes = document.querySelectorAll(".skill-checkbox");
+
+    skillCheckboxes.forEach(function (checkbox) {
+        if (checkbox.checked) {
+            selectedSkills.push(checkbox.value);
+        }
+    });
+
+    document.getElementById("SkillName").value = selectedSkills.join(", ");
+
+    let resultBox = document.getElementById("skillResultBox");
+
+    if (selectedSkills.length === 0) {
+        resultBox.innerHTML = "";
+        return;
+    }
+
+    let xhr = new XMLHttpRequest();
+    xhr.open("GET", "../../Controller/SkillSearchController.php?skills=" + encodeURIComponent(selectedSkills.join(",")), true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            let seekers = JSON.parse(xhr.responseText);
+            resultBox.innerHTML = "";
+
+            if (seekers.length === 0) {
+                let message = document.createElement("p");
+                message.className = "skill-no-result";
+                message.textContent = "No job seeker found with the selected skills.";
+                resultBox.appendChild(message);
+                return;
+            }
+
+            let table = document.createElement("table");
+            table.className = "data-table";
+
+            let headerRow = document.createElement("tr");
+            let headers = ["Name", "Email", "Skills", "Match"];
+            headers.forEach(function (headerText) {
+                let th = document.createElement("th");
+                th.textContent = headerText;
+                headerRow.appendChild(th);
+            });
+            table.appendChild(headerRow);
+
+            seekers.forEach(function (seeker) {
+                let row = document.createElement("tr");
+
+                let nameCell = document.createElement("td");
+                let nameStrong = document.createElement("strong");
+                nameStrong.textContent = seeker.name;
+                nameCell.appendChild(nameStrong);
+                row.appendChild(nameCell);
+
+                let emailCell = document.createElement("td");
+                emailCell.textContent = seeker.email;
+                row.appendChild(emailCell);
+
+                let skillsCell = document.createElement("td");
+                skillsCell.textContent = seeker.skills;
+                row.appendChild(skillsCell);
+
+                let matchCell = document.createElement("td");
+                let badge = document.createElement("span");
+                badge.textContent = seeker.match_type;
+                if (seeker.match_type === "Full Match") {
+                    badge.className = "badge-active";
+                } else {
+                    badge.className = "badge-pending";
+                }
+                matchCell.appendChild(badge);
+                row.appendChild(matchCell);
+
+                table.appendChild(row);
+            });
+
+            resultBox.appendChild(table);
+        }
+    };
+    xhr.send();
+}
 
 function toggleAddUserForm() {
     let box = document.getElementById("addUserBox");
@@ -484,8 +570,8 @@ function showReportDetails(reportId) {
 
     box.style.display = "block";
 
-    if (reportId === 'REP-001') {
-        title.innerHTML = "Report Investigation: REP-001 (Job Post #JOB-502)";
+    if (reportId === 'REP-1') {
+        title.innerHTML = "Report Investigation: REP-1 (Job Post #JOB-502)";
         content.innerHTML = `
             <table>
                 <tr>

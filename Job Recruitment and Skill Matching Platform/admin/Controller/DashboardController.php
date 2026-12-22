@@ -1,5 +1,11 @@
 <?php
 session_start();
+
+if (!isset($_SESSION["admin_username"])) {
+    header("Location: ../View/Page/Login.php");
+    exit();
+}
+
 require_once __DIR__ . "/../Model/db.php";
 
 $database = new Database();
