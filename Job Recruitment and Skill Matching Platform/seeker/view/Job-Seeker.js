@@ -65,6 +65,27 @@ function collect_data()
          validExperience && validSkills && validUsername && validPassword && validConfirmPassword;
 }
 
+
+function checkProfile()
+{
+  let validFirstName = validateFirstName();
+  let validLastName = validateLastName();
+  let validEmail = validateEmail();
+  let validPhone = validatePhone();
+  let validLocation = validateLocation();
+  let validAbout = validateAbout();
+  let validDegree = validateDegree();
+  let validInstitution = validateInstitution();
+  let validPassingYear = validatePassingYear();
+  let validCGPA = validateCGPA();
+  let validExperience = validateExperience();
+
+  return validFirstName && validLastName && validEmail && validPhone && validLocation &&
+         validAbout && validDegree && validInstitution && validPassingYear && validCGPA &&
+         validExperience;
+}
+
+
 function validateFirstName()
 {
   let FirstName=document.getElementById("FirstName").value.trim();

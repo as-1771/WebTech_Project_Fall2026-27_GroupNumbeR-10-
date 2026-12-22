@@ -1,5 +1,5 @@
 <?php
-require_once "Config.php";
+require_once __DIR__ . "/Config.php";
 
 class DataBase
 {
@@ -51,6 +51,37 @@ class DataBase
                 return $user;
             }
         return null;
+    }
+
+
+     public function getAllJobs()
+    {
+        $sql="SELECT * FROM recruiter_jobs ORDER BY id DESC";
+        $result=$this->conn->query($sql);
+
+        $jobs=[];
+        while($job=$result->fetch_assoc())
+        {
+            $jobs[]=$job;
+        }
+
+        return $jobs;
+    }
+    public function getSeekerSkills($username)
+    {
+        $sql="SELECT skills FROM seeker_usertb WHERE username=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("s",$username);
+        $stmt->execute();
+        $result=$stmt->get_result();
+        $row=$result->fetch_assoc();
+        $stmt->close();
+
+        if($row)
+        {
+            return $row["skills"];
+        }
+        return "";
     }
 }
 
