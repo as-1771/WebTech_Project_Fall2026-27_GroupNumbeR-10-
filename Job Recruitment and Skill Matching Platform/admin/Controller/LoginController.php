@@ -8,11 +8,6 @@ $PassError = "";
 $LoginError = "";
 $RememberChecked = false;
 
-if (isset($_COOKIE["remember_user"])) {
-    $Username = $_COOKIE["remember_user"];
-    $RememberChecked = true;
-}
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $Username = trim($_POST["Username"] ?? "");
     $Password = $_POST["Password"] ?? "";

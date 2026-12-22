@@ -16,21 +16,21 @@
 
         <?php if ($LoginError != "") { echo "<p class='error-center'>$LoginError</p>"; } ?>
 
-        <form id="adminLoginForm" method="POST" action="Login.php">
+        <form id="adminLoginForm" method="POST" action="Login.php" autocomplete="on">
             <fieldset>
                 <legend> Login </legend>
                 <table>
                     <tr>
                         <td><label for="Username">Username:</label></td>
                         <td>
-                            <input type="text" name="Username" id="Username" placeholder="Enter username" value="<?php echo $Username; ?>">
+                            <input type="text" name="Username" id="Username" placeholder="Enter username" autocomplete="username" value="<?php echo $Username; ?>">
                             <p class="error-text"><?php echo $UserError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="Password">Password:</label></td>
                         <td>
-                            <input type="password" name="Password" id="Password" placeholder="Enter password">
+                            <input type="password" name="Password" id="Password" placeholder="Enter password" autocomplete="current-password">
                             <div>
                                 <input type="checkbox" id="toggleLoginPass" class="checkbox-no-margin">
                                 <label for="toggleLoginPass">Show Password</label>
