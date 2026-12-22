@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - SkillMatch</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../Design/Job-Seeker.css">
+  <link rel="stylesheet" href="../UI/Job-Seeker.css?v=2">
 </head>
 <body onload="loadSeekerPage()">
 
@@ -13,7 +13,7 @@
 
   <!-- SIDEBAR  -->
   <div class="sidebar">
-    <a href="seeker-dashboard.html" class="logo-text">✔ skillmatch</a>
+    <a href="seeker-dashboard.php" class="logo-text">✔ skillmatch</a>
 
     <div class="menu">
       <a href="seeker-dashboard.html" class="active"><span></span> Dashboard</a>
@@ -40,7 +40,7 @@
         <p id="todayDate">Friday, 23 Oct</p>
         <h1 id="welcomeText">Welcome back, Rahim</h1>
       </div>
-      <a href="resume.html" class="btn btn-blue">+ Upload resume</a>
+      <a href="resume.php" class="btn btn-blue">+ Upload resume</a>
     </div>
 
     <div class="row">
@@ -62,7 +62,7 @@
           </div>
         </div>
 
-        <a href="job-details.html" class="btn btn-white">View &amp; apply →</a>
+        <a href="job-details.php" class="btn btn-white">View &amp; apply →</a>
       </div>
 
       <!-- 4 small stat boxes -->
@@ -118,12 +118,12 @@
       <div class="dark-box small">
         <span class="small-title">SKILL TIP</span>
         <p>Learning <b>SQL</b> lifts your match on <b>7 jobs</b>.</p>
-        <a href="seeker-profile.html" class="btn btn-yellow">Update my skills</a>
+        <a href="seeker-profile.php" class="btn btn-yellow">Update my skills</a>
 
         <div class="update">
           <small>Latest update</small>
           <p><b>Shortlisted · Frontend Developer</b></p>
-          <a href="applications.html">Track application →</a>
+          <a href="applications.php">Track application →</a>
         </div>
       </div>
 
@@ -132,6 +132,6 @@
 
 </div>
 
-<script src="../../Logic/Job-Seeker.js"></script>
+<script src="../Job-Seeker.js?v=3"></script>
 </body>
 </html>
