@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Applications - SkillMatch</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../Design/Job-Seeker.css">
+  <link rel="stylesheet" href="../UI/Job-Seeker.css?v=2">
 </head>
 <body onload="loadSeekerPage()">
 
@@ -13,15 +13,15 @@
 
   <!-- SIDEBAR  -->
   <div class="sidebar">
-    <a href="seeker-dashboard.html" class="logo-text">✔ skillmatch</a>
+    <a href="seeker-dashboard.php" class="logo-text">✔ skillmatch</a>
 
     <div class="menu">
-      <a href="seeker-dashboard.html"><span></span> Dashboard</a>
-      <a href="seeker-profile.html"><span></span> My profile</a>
-      <a href="resume.html"><span></span> Resume analyzer</a>
-      <a href="jobs.html"><span></span> Find jobs</a>
-      <a href="saved-jobs.html"><span></span> Saved jobs</a>
-      <a href="applications.html" class="active"><span>✓</span> Applications <span class="count">12</span></a>
+      <a href="seeker-dashboard.php"><span></span> Dashboard</a>
+      <a href="seeker-profile.php"><span></span> My profile</a>
+      <a href="resume.php"><span></span> Resume analyzer</a>
+      <a href="jobs.php"><span></span> Find jobs</a>
+      <a href="saved-jobs.php"><span></span> Saved jobs</a>
+      <a href="applications.php" class="active"><span>✓</span> Applications <span class="count">12</span></a>
     </div>
 
     <div class="user">
@@ -114,7 +114,7 @@
         </div>
 
         <div class="buttons">
-          <a href="job-details.html" class="btn btn-white">View job</a>
+          <a href="job-details.php" class="btn btn-white">View job</a>
         </div>
       </div>
 

@@ -189,7 +189,7 @@
 
             <p class="link-text">
                 Already have an account? <a href="login.php">Login</a> ·
-                <a href="../../../index.html">&larr; Back</a>
+                <a href="../../../index.php">&larr; Back</a>
             </p>
         </fieldset>
 

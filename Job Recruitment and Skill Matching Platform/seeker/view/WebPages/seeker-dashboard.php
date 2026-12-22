@@ -17,12 +17,12 @@
     <a href="seeker-dashboard.php" class="logo-text">✔ skillmatch</a>
 
     <div class="menu">
-      <a href="seeker-dashboard.html" class="active"><span></span> Dashboard</a>
-      <a href="seeker-profile.html"><span></span> My profile</a>
-      <a href="resume.html"><span></span> Resume analyzer</a>
-      <a href="jobs.html"><span></span> Find jobs</a>
-      <a href="saved-jobs.html"><span></span> Saved jobs</a>
-      <a href="applications.html"><span>✓</span> Applications <span class="count">12</span></a>
+      <a href="seeker-dashboard.php" class="active"><span></span> Dashboard</a>
+      <a href="seeker-profile.php"><span></span> My profile</a>
+      <a href="resume.php"><span></span> Resume analyzer</a>
+      <a href="jobs.php"><span></span> Find jobs</a>
+      <a href="saved-jobs.php"><span></span> Saved jobs</a>
+      <a href="applications.php"><span>✓</span> Applications <span class="count">12</span></a>
     </div>
 
     <div class="user">
@@ -64,16 +64,16 @@
           </div>
         </div>
 
-        <a href="job-details.php" class="btn btn-white">View &amp; apply →</a>
+        <a href="job-details.php?id=<?php echo $best["id"]; ?>" class="btn btn-white">View &amp; apply →</a>
       </div>
       <?php } ?>
 
       <!-- 4 small stat boxes -->
       <div class="stats">
-        <a href="applications.html" class="stat"><p>Applied</p><h3>12</h3></a>
-        <a href="applications.html" class="stat"><p>Shortlisted</p><h3 class="green-text">3</h3></a>
-        <a href="jobs.html" class="stat"><p>Avg match</p><h3>71%</h3></a>
-        <a href="seeker-profile.html" class="stat"><p>Skills to learn</p><h3 class="orange-text">4</h3></a>
+        <a href="applications.php" class="stat"><p>Applied</p><h3>12</h3></a>
+        <a href="applications.php" class="stat"><p>Shortlisted</p><h3 class="green-text">3</h3></a>
+        <a href="jobs.php" class="stat"><p>Avg match</p><h3>71%</h3></a>
+        <a href="seeker-profile.php" class="stat"><p>Skills to learn</p><h3 class="orange-text">4</h3></a>
       </div>
 
     </div>
@@ -89,11 +89,11 @@
 
         <div class="job-list">
           <?php foreach($jobs as $job) { ?>
-          <a href="job-details.php" class="job-row">
+          <a href="job-details.php?id=<?php echo $job["id"]; ?>" class="job-row">
             <div class="company-logo bg-blue">JOB</div>
             <div class="job-info">
               <b><?php echo $job["title"]; ?></b>
-              <p class="grey"><?php echo $best["job_type"]; ?> ·<?php echo $job["location"]; ?> · tk<?php echo $job["salary"]; ?></p>
+              <p class="grey"><?php echo $job["job_type"]; ?> ·<?php echo $job["location"]; ?> · tk<?php echo $job["salary"]; ?></p>
             </div>
             <div class="ring" style="background: conic-gradient(#3B5BDB <?php echo $job["match"]; ?>%, #E2E7F3 0)"><span><?php echo $job["match"]; ?></span></div>
           </a>

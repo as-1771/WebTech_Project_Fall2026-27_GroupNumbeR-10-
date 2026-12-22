@@ -53,7 +53,7 @@
         </p>
 
         <p class="link-text">
-            <a href="../../../index.html">&larr; Back</a>
+            <a href="../../../index.php">&larr; Back</a>
         </p>
 
     </div>

@@ -83,6 +83,81 @@ class DataBase
         }
         return "";
     }
+    public function getSeeker($username)
+    {
+        $sql="SELECT * FROM seeker_usertb WHERE username=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("s",$username);
+        $stmt->execute();
+        $result=$stmt->get_result();
+        $seeker=$result->fetch_assoc();
+        $stmt->close();
+
+        return $seeker;
+    }
+
+    public function updateSeeker($fname, $lname, $phone, $place, $about, $degree, $institution, $passingyear, $cgpa, $expr, $skills, $username)
+    {
+        $sql="UPDATE seeker_usertb SET fname=?, lname=?, phone=?, location=?, about=?, degree=?, institution=?, passing_year=?, cgpa=?, experience=?, skills=? WHERE username=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("sssssssidsss", $fname, $lname, $phone, $place, $about, $degree, $institution, $passingyear, $cgpa, $expr, $skills, $username);
+        $success=$stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+    public function getJob($jobId)
+    {
+        $sql="SELECT * FROM recruiter_jobs WHERE id=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("i",$jobId);
+        $stmt->execute();
+        $result=$stmt->get_result();
+        $job=$result->fetch_assoc();
+        $stmt->close();
+
+        return $job;
+    }
+
+    public function hasApplied($jobId, $username)
+    {
+        $sql="SELECT id FROM seeker_job_applications WHERE job_id=? AND seeker_username=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("is",$jobId,$username);
+        $stmt->execute();
+        $stmt->store_result();
+        $applied=$stmt->num_rows>0;
+        $stmt->close();
+
+        return $applied;
+    }
+
+    public function applyJob($jobId, $username)
+    {
+        $sql="INSERT INTO seeker_job_applications(job_id, seeker_username) VALUES (?, ?)";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("is",$jobId,$username);
+        $success=$stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }
+    public function getMyApplications($username)
+    {
+        $sql="SELECT * FROM seeker_job_applications WHERE seeker_username=? ORDER BY id DESC";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("s",$username);
+        $stmt->execute();
+        $result=$stmt->get_result();
+
+        $apps=[];
+        while($app=$result->fetch_assoc())
+        {
+            $apps[]=$app;
+        }
+        $stmt->close();
+
+        return $apps;
+    }
 }
 
   

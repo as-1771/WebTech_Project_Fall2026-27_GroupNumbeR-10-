@@ -950,10 +950,10 @@ function applyJob() {
 
 function saveJob() {
   let button = document.getElementById("saveBtn");
-  if (button.innerText === "☆ Save job") {
-    button.innerText = "★ Saved";
+  if (button.innerText === "Save job") {
+    button.innerText = "Saved";
   } else {
-    button.innerText = "☆ Save job";
+    button.innerText = "Save job";
   }
 }
 
