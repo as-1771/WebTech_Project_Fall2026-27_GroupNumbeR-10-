@@ -1,3 +1,4 @@
+<?php include "../../controller/ApplicationsControl.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../UI/Job-Seeker.css?v=2">
 </head>
-<body onload="loadSeekerPage()">
+<body>
 
 <div class="page">
 
@@ -21,14 +22,14 @@
       <a href="resume.php"><span></span> Resume analyzer</a>
       <a href="jobs.php"><span></span> Find jobs</a>
       <a href="saved-jobs.php"><span></span> Saved jobs</a>
-      <a href="applications.php" class="active"><span>✓</span> Applications <span class="count">12</span></a>
+      <a href="applications.php" class="active"><span>✓</span> Applications <span class="count"><?php echo count($apps); ?></span></a>
     </div>
 
     <div class="user">
       <div class="avatar" id="userAvatar">RU</div>
       <div>
-        <b id="userName">Rahim Uddin</b><br>
-        <a href="#" onclick="logout()">Log out</a>
+        <b id="userName"><?php echo $username; ?></b><br>
+        <a href="../../controller/LogoutControl.php">Log out</a>
       </div>
     </div>
   </div>
@@ -46,50 +47,20 @@
       <div class="box big">
         <div class="job-list">
 
-          <button class="app-btn active" onclick="showApp(this, 'Frontend Developer', 'TechNova', 'Shortlisted')">
-            <div class="company-logo bg-blue">TN</div>
+          <?php foreach($apps as $app) { ?>
+          <button class="app-btn" onclick="showApp(this, '<?php echo htmlspecialchars($app["job"]["title"]); ?>', 'Posted by <?php echo htmlspecialchars($app["job"]["username"]); ?>', '<?php echo $app["status"]; ?>')">
+            <div class="company-logo bg-blue">JOB</div>
             <div class="job-info">
-              <b>Frontend Developer</b>
-              <p class="grey">TechNova · applied 20 Oct</p>
+              <b><?php echo htmlspecialchars($app["job"]["title"]); ?></b>
+              <p class="grey"><?php echo htmlspecialchars($app["job"]["location"]); ?> · applied <?php echo $app["applied_at"]; ?></p>
             </div>
-            <span class="label label-green">Shortlisted</span>
+            <span class="label <?php echo $app["label"]; ?>"><?php echo $app["status"]; ?></span>
           </button>
+          <?php } ?>
 
-          <button class="app-btn" onclick="showApp(this, 'UI Designer', 'PixelCraft', 'Interview')">
-            <div class="company-logo bg-orange">PC</div>
-            <div class="job-info">
-              <b>UI Designer</b>
-              <p class="grey">PixelCraft · applied 18 Oct</p>
-            </div>
-            <span class="label label-green">Interview</span>
-          </button>
-
-          <button class="app-btn" onclick="showApp(this, 'Junior Data Analyst', 'DataWorks BD', 'Under review')">
-            <div class="company-logo bg-green">DW</div>
-            <div class="job-info">
-              <b>Junior Data Analyst</b>
-              <p class="grey">DataWorks BD · applied 15 Oct</p>
-            </div>
-            <span class="label label-blue">Under review</span>
-          </button>
-
-          <button class="app-btn" onclick="showApp(this, 'Junior Web Developer', 'Brainstation', 'Applied')">
-            <div class="company-logo bg-pink">BS</div>
-            <div class="job-info">
-              <b>Junior Web Developer</b>
-              <p class="grey">Brainstation · applied 12 Oct</p>
-            </div>
-            <span class="label label-grey">Applied</span>
-          </button>
-
-          <button class="app-btn" onclick="showApp(this, 'QA Intern', 'Nirman Soft', 'Rejected')">
-            <div class="company-logo bg-teal">NS</div>
-            <div class="job-info">
-              <b>QA Intern</b>
-              <p class="grey">Nirman Soft · applied 2 Oct</p>
-            </div>
-            <span class="label label-red">Rejected</span>
-          </button>
+          <?php if(count($apps)==0) { ?>
+            <p class="grey">You have not applied for any job yet.</p>
+          <?php } ?>
 
         </div>
       </div>
@@ -97,25 +68,12 @@
       <!-- status timeline -->
       <div class="box small">
         <span class="small-title">STATUS TIMELINE</span>
-        <h2 id="appTitle">Frontend Developer</h2>
-        <p class="grey" id="appCompany">TechNova</p>
+        <h2 id="appTitle">Your application</h2>
+        <p class="grey" id="appCompany">Click an application on the left</p>
 
         <!-- this part is rebuilt by JavaScript when you click an application -->
-        <div class="timeline" id="timeline">
-          <div class="stage done"><div class="dot">✓</div> Applied</div>
-          <div class="line done"></div>
-          <div class="stage done"><div class="dot">✓</div> Under review</div>
-          <div class="line done"></div>
-          <div class="stage now"><div class="dot"></div> Shortlisted</div>
-          <div class="line"></div>
-          <div class="stage"><div class="dot"></div> Interview</div>
-          <div class="line"></div>
-          <div class="stage"><div class="dot"></div> Selected</div>
-        </div>
+        <div class="timeline" id="timeline"></div>
 
-        <div class="buttons">
-          <a href="job-details.php" class="btn btn-white">View job</a>
-        </div>
       </div>
 
     </div>
@@ -123,6 +81,6 @@
 
 </div>
 
-<script src="../../Logic/Job-Seeker.js"></script>
+<script src="../Job-Seeker.js?v=4"></script>
 </body>
 </html>

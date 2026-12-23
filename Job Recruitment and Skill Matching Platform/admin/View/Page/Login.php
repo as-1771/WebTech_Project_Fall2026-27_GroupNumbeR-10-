@@ -53,7 +53,7 @@
             </div>
             <p class="auth-link-text">No account? <a href="Register.php" class="auth-link">Register</a></p>
             <div class="back-btn-box">
-                <a href="../../../index.html" class="back-btn">Back</a>
+                <a href="../../../index.php" class="back-btn">Back</a>
             </div>
         </form>
     </div>

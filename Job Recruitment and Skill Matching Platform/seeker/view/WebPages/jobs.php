@@ -29,7 +29,7 @@
       <div class="avatar" id="userAvatar">RU</div>
       <div>
         <b id="userName"><?php echo $username; ?></b><br>
-        <a href="#" onclick="logout()">Log out</a>
+        <a href="../../controller/LogoutControl.php">Log out</a>
       </div>
     </div>
   </div>

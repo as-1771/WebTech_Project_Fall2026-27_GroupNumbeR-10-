@@ -973,6 +973,40 @@ function saveJob() {
 }
 
 
+// "Save job" with AJAX: saves or removes without reloading the page
+function saveJobAjax(jobId)
+{
+  let xhttp = new XMLHttpRequest();
+
+  // runs when PHP answers
+  xhttp.onreadystatechange = function()
+  {
+    if(this.readyState == 4 && this.status == 200)
+    {
+      let button = document.getElementById("saveBtn");
+
+      if(this.responseText == "saved")
+      {
+        button.innerText = "Saved (click to remove)";
+      }
+      else if(this.responseText == "removed")
+      {
+        button.innerText = "Save job";
+      }
+      else
+      {
+        window.location.href = "Login.php";
+      }
+    }
+  };
+
+  // send the job id to PHP
+  xhttp.open("POST", "../../controller/SaveJobAjax.php", true);
+  xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+  xhttp.send("job_id=" + jobId);
+}
+
+
 // ---------- APPLICATIONS PAGE ----------
 
 function showApp(button, title, company, status) {

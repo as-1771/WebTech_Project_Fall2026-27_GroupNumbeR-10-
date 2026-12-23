@@ -29,14 +29,14 @@
       <div class="avatar" id="userAvatar">RU</div>
       <div>
         <b id="userName"><?php echo $username; ?></b><br>
-        <a href="#" onclick="logout()">Log out</a>
+        <a href="../../controller/LogoutControl.php">Log out</a>
       </div>
     </div>
   </div>
 
   <!-- MAIN CONTENT -->
   <div class="main">
-    <a href="seeker-dashboard.php" class="back">← Back to jobs</a>
+    <a href="jobs.php" class="back">← Back to jobs</a>
 
     <?php if($ApplyError!=""){ ?>
         <div class="warning"><?php echo $ApplyError; ?></div>
@@ -103,14 +103,9 @@
             </form>
           <?php } ?>
 
-          <form action="" method="post">
-            <input type="hidden" name="job_id" value="<?php echo $job["id"]; ?>">
-            <?php if($saved) { ?>
-              <button type="submit" name="unsave" class="btn btn-line full-width">Saved (click to remove)</button>
-            <?php } else { ?>
-              <button type="submit" name="save" class="btn btn-line full-width">Save job</button>
-            <?php } ?>
-          </form>
+          <button type="button" class="btn btn-line full-width" id="saveBtn" onclick="saveJobAjax(<?php echo $job["id"]; ?>)">
+            <?php if($saved) { echo "Saved (click to remove)"; } else { echo "Save job"; } ?>
+          </button>
         </div>
 
       </div>
@@ -120,6 +115,6 @@
 
 </div>
 
-<script src="../Job-Seeker.js?v=4"></script>
+<script src="../Job-Seeker.js?v=7"></script>
 </body>
 </html>
